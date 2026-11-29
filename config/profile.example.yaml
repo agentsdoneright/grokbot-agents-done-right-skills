@@ -1,0 +1,62 @@
+# Tenant profile for GrokBot.
+# Agents create config/profile.yaml on first run (see AGENTS.md). Do not invent values.
+# Keep this example scrubbed: no real names, companies, accounts, or paths.
+
+operator:
+  first_name: <first-name>
+
+company:
+  name: <company-name>
+
+google_account: <you@example.com>
+
+repo:
+  url: https://github.com/<owner>/<repo>
+  branch: main
+  # quick_start = public clone (default bootstrap). customizable = private copy; required to push skill edits.
+  setup: quick_start
+
+drive:
+  # Parent Drive folder. Quick start suggests /Agents Done Right; operator may change.
+  root_path: /Agents Done Right
+  # Bookkeeping tree: {root_path}/{accounts_folder}/…
+  accounts_folder: Accounts
+  # Action logs (Sheets): {root_path}/{logs_folder}/…
+  logs_folder: Logs
+  # {YYYY} is the calendar year. {YYYYMM} is the statement month (or log month).
+  # {company_name} inside sheet_title_pattern comes from company.name.
+  # Accounts CSV: {root_path}/{accounts_folder}/{year_folder_pattern}/{extracts_folder}/{month_folder_pattern}/
+  # Accounts month: {root_path}/{accounts_folder}/{year_folder_pattern}/{month_folder_pattern}/
+  # New month: skill Drive-copies the versioned template ({templates.reconciliation_sheet_version} /
+  # {templates.reconciliation_version_folder_id} / {templates.reconciliation_sheet_id}) into the month folder,
+  # then copies lookup-tab data from the previous month when present.
+  year_folder_pattern: "{YYYY}"
+  month_folder_pattern: "Y{YYYYMM}"
+  extracts_folder: Extracts
+  sheet_title_pattern: "Y{YYYYMM}_{company_name}_Reconciliation"
+  sheet_tab: Bank Transactions
+  expenses_folder: Expenses
+  revenue_folder: Revenue
+  # Unfiled drop folders under Accounts root (agent moves matches into the month Expenses / Revenue folders).
+  unfiled_folder: Unfiled
+  unfiled_expense_invoices: Expense Invoices
+  unfiled_revenue_invoices: Revenue Invoices
+
+logging:
+  # off = no action logs. disk = local JSONL only.
+  # disk_and_sheet = local JSONL plus a daily Google Sheet under Logs.
+  destination: disk_and_sheet
+
+workspace:
+  # Repo-relative folder for disposable local files from the reconciliation tutorial.
+  # Easy cleanup: delete this directory.
+  # Also holds repo-update-state.yaml (daily Grok routine / Repo update check fingerprint).
+  # That state is local only — not written into this profile file.
+  local_path: agents-done-right
+
+custom:
+  # When true (default): after the agent creates a NEW skill, rule, or routine
+  # under custom/, it must run the save flow (private copy) once that create
+  # finishes — custom/ is source of truth. Set false to only offer save later.
+  # Missing key → treat as true. Operator may change via plain-language ask.
+  auto_save_new: true
