@@ -1,8 +1,8 @@
 ---
 name: Match invoices
-version: 1.3.0
+version: 1.4.0
 description: >-
-  Version 1.3.0. Use when the user wants to match paid invoices to bank statement
+  Version 1.4.0. Use when the user wants to match paid invoices to bank statement
   rows in their Google Sheets reconciliation workbook: Unfiled Drive folders
   first (Source=Drive), then email (Source=Email), then Manual chat uploads
   (Source=Manual) for expense Debits and revenue Credits. Fill the Summary tab
@@ -14,10 +14,10 @@ description: >-
   stacked Summary tables; format Summary data cells Arial 10 (not bold) with
   white / no fill background; highlight missing-invoice Bank rows in light red
   with agent-applied cell fills only (never conditional formatting; strip
-  conflicting CF rules); never flag Personal / Personal Expense rows (no
-  invoice needed); also exclude Categories.Invoice Required false, bank-fee
-  fallbacks, and Bank Notes with the operator no-invoice phrase. Requires
-  Import bank CSV and Categorise bank data first. If
+  conflicting CF rules); exclude Categories.Invoice Required false, bank-fee
+  fallbacks, and Bank Notes with the operator no-invoice phrase (Personal /
+  Personal Expense Category alone does **not** mean no invoice needed).
+  Requires Import bank CSV and Categorise bank data first. If
   `{workspace.local_path}/bookkeeping-test-session.yaml` is active, use fixture
   inbox/sent EMLs from that session instead of Gmail.
 ---
@@ -31,12 +31,13 @@ If you must save a PDF or scratch file **locally**, write it under `{workspace.l
 
 **No invoice needed (exclude from missing expense and missing revenue):** a Bank Debit or Credit needs no invoice when **any** of:
 
-1. **Personal (always):** Bank **Category** is `Personal`, `Personal expense`, or `Personal Expense` (case-insensitive). Personal transactions never require an invoice — do **not** list them as missing, do **not** light-red highlight them, and do **not** ask for a file, **even if** Categories.Invoice Required is still checked for that name.
-2. Its **Category** has **Invoice Required** unchecked / `FALSE` on the `Categories` tab (if the column is missing or the cell is blank, treat as **required** / true). The operator updates Invoice Required **manually** — do not flip it from Summary checkboxes.
-3. Category or Counterparty matches `bank fee` or `service fee` (case-insensitive).
-4. Bank **Notes** contains `No invoice needed (operator)` (case-insensitive). That phrase is written by **Apply spreadsheet updates** when the operator marked **No Invoice Needed** (or **Personal Expense**) on Summary and said they updated the spreadsheet.
+1. Its **Category** has **Invoice Required** unchecked / `FALSE` on the `Categories` tab (if the column is missing or the cell is blank, treat as **required** / true). The operator updates Invoice Required **manually** — do not flip it from Summary checkboxes.
+2. Category or Counterparty matches `bank fee` or `service fee` (case-insensitive).
+3. Bank **Notes** contains `No invoice needed (operator)` (case-insensitive). That phrase is written by **Apply spreadsheet updates** when the operator marked **No Invoice Needed** on Summary and said they updated the spreadsheet.
 
-Do **not** search email/Drive for those rows, do **not** list them as missing, do **not** light-red highlight them for missing invoices, and do **not** ask the operator for a file. (If an invoice already exists on the row, leave it.) Build a helper list of category names where Invoice Required is false for candidate evaluation; **also** exclude Bank rows whose Category matches Personal* and rows whose Notes match the phrase above — do not rely on Invoice Required alone.
+**Personal / Personal Expense** Category alone does **not** mean no invoice is needed. Those rows can still appear on Missing lists, be light-red highlighted, and receive invoice matches (including Manual uploads) unless one of the exclusions above applies. The Summary **Personal Expense** checkbox only sets Bank Category via Apply — it does not write the Notes phrase.
+
+Do **not** search email/Drive for no-invoice-needed rows, do **not** list them as missing, do **not** light-red highlight them for missing invoices, and do **not** ask the operator for a file. (If an invoice already exists on the row, leave it.) Build a helper list of category names where Invoice Required is false for candidate evaluation; **also** exclude rows whose Notes match the phrase above — do not rely on Invoice Required alone.
 
 **Unpaid Summary data** (**Unpaid Expense Invoices** and **Unpaid Revenue Invoices**) is owned by **Find Unpaid Invoices** ([`skills/unpaid-invoices/unpaid-invoices.md`](../unpaid-invoices/unpaid-invoices.md)) — do not invent unpaid rows here.
 
@@ -89,7 +90,7 @@ For every transactions-tab row with a Debit:
    - Write Notes only when something needs attention (amount mismatch, multi-charge invoice, date far off, receipt instead of invoice, addressee not `{company.name}` — or not `company_addressee_override` when a test session sets it — or uncertain match).
    - **Update `Counterparties` contact fields** for this Counterparty from the invoice (Email, Phone, Registration, Address). Prefer finance / billing / accounts emails. If values **changed**, overwrite and **inform the operator** (old → new). Never invent contact fields.
    - Right away, if the counterparty wasn't already in `Email matching`, or the rule needed changing, add or update its row with the rule that worked, without duplicates.
-5. Skip **no-invoice-needed** rows (Categories.Invoice Required false, plus Personal / Personal Expense / bank-fee fallbacks and Notes phrase — see top of this skill) unless an invoice is already linked. Do not search for or request invoices for those Debits.
+5. Skip **no-invoice-needed** rows (Categories.Invoice Required false, bank-fee fallbacks, and Notes phrase — see top of this skill) unless an invoice is already linked. Do not search for or request invoices for those Debits.
 6. Never send, reply to, or change any emails.
 7. Before reporting, re-read `Email matching` and confirm every **email** expense match has its rule saved there (Drive matches do not require an Email matching row).
 8. **Report (expenses):** the `{drive.expenses_folder}` folder link, the matches found (include **Source** counts: Drive / Email / Manual), any Notes written, Counterparties contact updates, and Debit rows still missing an invoice (Date, Counterparty, Debit) — **excluding** no-invoice-needed rows. When the operator uploads missing files, upload each to `{drive.expenses_folder}` with the same naming, put a filename-labeled hyperlink in Invoice (Clip overflow), fill VAT / Ref when known, set **Source = `Manual`**, and add a note if needed.
@@ -116,7 +117,7 @@ For every transactions-tab row with a Credit:
    - Set **Source = `Email`**.
    - Update `Counterparties` Email / Phone / Registration / Address from the client's details when present; if values changed, overwrite and **inform the operator**. Prefer finance / billing emails. Never invent values.
    - Seed / keep the Counterparty on `Counterparties`, `Counterparty-Match`, and `Counterparty-Category` — the Counterparty is the **paying client**, not `{company.name}`.
-6. Skip **no-invoice-needed** Credit rows (same rule as expenses — Invoice Required false / legacy fallbacks). Do not search for or request invoices for those Credits.
+6. Skip **no-invoice-needed** Credit rows (same rule as expenses — Invoice Required false / bank-fee fallbacks / Notes phrase). Do not search for or request invoices for those Credits.
 7. Never send, reply to, or change any emails.
 8. **Report (revenue):** the `{drive.revenue_folder}` folder link, credit matches found (include **Source** counts), Counterparties updates, and Credit rows still missing an invoice — **excluding** no-invoice-needed rows. When the operator uploads a missing invoice in chat, upload to `{drive.revenue_folder}`, set Invoice / VAT / Ref as known, and set **Source = `Manual`**.
 
@@ -147,7 +148,7 @@ The workbook template is expected to provide a **Summary** tab with table header
 
 Look for these titles and headers (case-insensitive; close wording is fine):
 
-- **Missing Expense Invoices** — columns: Date, Counterparty, Amount, Category, **No Invoice Needed** (checkbox), **Personal Expense** (checkbox), Note. Write **static values** for Date / Counterparty / Amount / Category from each Bank candidate; leave **No Invoice Needed**, **Personal Expense**, and Note empty. After writing candidates, ensure both checkbox columns have checkboxes on data rows. Those checkboxes are **passive** (no Apps Script side effects). When the operator says they have updated the spreadsheet, [`apply-spreadsheet-updates.md`](apply-spreadsheet-updates.md) reads the marks: **No Invoice Needed** → append `No invoice needed (operator)` on the matched Bank Notes; **Personal Expense** → set Bank Category to `Personal Expense` and append the same Notes phrase (personal never needs an invoice). Do **not** change Categories Invoice Required from these checkboxes. After that, Personal rows must leave Missing Expense and must not stay light-red.
+- **Missing Expense Invoices** — columns: Date, Counterparty, Amount, Category, **No Invoice Needed** (checkbox), **Personal Expense** (checkbox), Note. Write **static values** for Date / Counterparty / Amount / Category from each Bank candidate; leave **No Invoice Needed**, **Personal Expense**, and Note empty. After writing candidates, ensure both checkbox columns have checkboxes on data rows. Those checkboxes are **passive** (no Apps Script side effects). When the operator says they have updated the spreadsheet, [`apply-spreadsheet-updates.md`](apply-spreadsheet-updates.md) reads the marks: **No Invoice Needed** → append `No invoice needed (operator)` on the matched Bank Notes (row leaves Missing); **Personal Expense** → set Bank Category to `Personal Expense` only (does **not** clear Missing or write the Notes phrase). Do **not** change Categories Invoice Required from these checkboxes.
 - **Missing Revenue Invoices** — columns: Date, Counterparty, Amount, Category, **No Invoice Needed** (checkbox), Note. Write **static values** for Date / Counterparty / Amount / Category from each Bank candidate; leave **No Invoice Needed** and Note empty; ensure checkboxes on that column for data rows. **No Invoice Needed** is passive; Apply spreadsheet updates writes the Bank Notes phrase (Categories Invoice Required stays manual).
 - **Expenses by Category** — columns such as Category, Total, and Percentage (Totals stay live `SUMIF` formulas).
 - **Unpaid Expense Invoices** / **Unpaid Revenue Invoices** — owned by Find Unpaid Invoices for **data** (both blocks); leave empty shells in place when that skill has not run yet.
@@ -198,8 +199,8 @@ Before writing rows that will occupy **N** data rows under a table’s header:
 
 Evaluate which rows would appear before writing:
 
-- **Missing expense candidates:** Debit > 0 and Invoice blank, **excluding no-invoice-needed rows** (Personal / Personal expense / Personal Expense always; Categories.Invoice Required false; bank fee / service fee; Bank Notes containing `No invoice needed (operator)`). Never treat a Personal* Category Debit as missing.
-- **Missing revenue candidates:** Credit > 0 and Invoice blank, **excluding no-invoice-needed rows** (same rule; Personal* Credits likewise never missing).
+- **Missing expense candidates:** Debit > 0 and Invoice blank, **excluding no-invoice-needed rows** (Categories.Invoice Required false; bank fee / service fee; Bank Notes containing `No invoice needed (operator)`). Personal / Personal Expense Category alone does **not** exclude a Debit.
+- **Missing revenue candidates:** Credit > 0 and Invoice blank, **excluding no-invoice-needed rows** (same rule). Personal* Category alone does **not** exclude a Credit.
 
 Then:
 
@@ -232,13 +233,13 @@ Do **not** write data into the gap row. Do **not** leave a multi-row empty buffe
 
 #### Highlight missing-invoice rows on Bank Transactions
 
-After the Summary missing-invoice blocks are filled (or cleared), sync row highlighting on the **transactions tab** with **agent-applied cell fills only**. Do **not** create, prefer, or rely on **conditional formatting** for missing-invoice highlighting — CF re-paints rows (including Personal) after fills are cleared.
+After the Summary missing-invoice blocks are filled (or cleared), sync row highlighting on the **transactions tab** with **agent-applied cell fills only**. Do **not** create, prefer, or rely on **conditional formatting** for missing-invoice highlighting — CF re-paints rows after fills are cleared.
 
 Every Summary refresh (including re-runs after new matches), do this in order:
 
 1. **Strip conflicting CF.** Inspect conditional formatting on the transactions tab. **Delete** every rule that light-red / fills rows when Invoice is blank (or otherwise marks missing invoices), including duplicates. Leave unrelated conditional formatting alone.
 2. **Clear fills.** Clear light-red / `#FFCDD2` (or Sheets light-red equivalent) background fills on the **full reconciliation data columns** for all Bank data rows (Date through Source/Notes — not the raw CSV columns), so previously highlighted or no-invoice-needed rows are not left red.
-3. **Apply fills to current candidates only.** Set light-red fill (`#FFCDD2` or Sheets light-red equivalent) on those same reconciliation columns **only** for rows that are still a **missing expense candidate** or **missing revenue candidate**. Personal / Personal Expense rows must **never** be highlighted. Other no-invoice-needed rows (Invoice Required false / bank fees / Notes phrase) must **not** be highlighted either.
+3. **Apply fills to current candidates only.** Set light-red fill (`#FFCDD2` or Sheets light-red equivalent) on those same reconciliation columns **only** for rows that are still a **missing expense candidate** or **missing revenue candidate**. No-invoice-needed rows (Invoice Required false / bank fees / Notes phrase) must **not** be highlighted. Personal / Personal Expense Category alone does **not** block highlighting.
 4. **Verify:** highlighted bank rows must match Summary Missing Expense / Missing Revenue data rows. When a block has no data rows, no bank rows should remain highlighted for that missing type.
 
 #### Expenses by Category (formula-linked to Bank)
@@ -287,8 +288,8 @@ Skip this entire section when **nested**. When **standalone**:
 
 If any missing expense or revenue invoice candidates remain after Summary:
 
-1. **List them clearly** in the chat (Date, Counterparty, Debit or Credit), grouped as expenses vs revenue (no-invoice-needed rows excluded — Invoice Required false / Personal / Personal Expense / bank fees / Notes phrase).
-2. **Point to the Summary tab** — Missing Expense Invoices / Missing Revenue Invoices, and light-red highlights on Bank Transactions. They may tick **No Invoice Needed** or **Personal Expense** (passive marks); those apply when they say they have updated the spreadsheet.
+1. **List them clearly** in the chat (Date, Counterparty, Debit or Credit), grouped as expenses vs revenue (no-invoice-needed rows excluded — Invoice Required false / bank fees / Notes phrase).
+2. **Point to the Summary tab** — Missing Expense Invoices / Missing Revenue Invoices, and light-red highlights on Bank Transactions. They may tick **No Invoice Needed** (clears missing via Notes) or **Personal Expense** (sets Category only); those apply when they say they have updated the spreadsheet.
 3. **How to supply the files** — drop PDFs into this chat, or upload to Unfiled expense / revenue folders under `{drive.root_path}/{drive.accounts_folder}/{drive.unfiled_folder}/`.
 4. **Then re-run** on the same spreadsheet: match from Unfiled / chat (Source=`Drive` / `Manual`); **update Summary** (keep blocks; clear data when empty); clear highlights on matched rows; hand back again.
 

@@ -1,21 +1,21 @@
 ---
 name: Apply spreadsheet updates
-version: 1.2.0
+version: 1.3.0
 description: >-
-  Version 1.2.0. Use when the user says they have updated the categories or
+  Version 1.3.0. Use when the user says they have updated the categories or
   spreadsheet, finished editing the reconciliation spreadsheet, wants to sync
   mappings, apply spreadsheet updates, or update mappings after manual sheet
   changes: read passive Missing Expense / Missing Revenue checkbox marks (No
   Invoice Needed → Bank Notes; Personal Expense → Bank Category Personal
-  Expense plus the same Notes phrase, since personal never needs an invoice)
-  without changing Categories Invoice Required; snapshot Bank Transactions and
-  reference tabs; detect new or renamed categories and counterparties; clarify
-  rename vs new one at a time; sync Categories / Counterparty-* / Email
-  matching; then refresh Summary with static Missing Expense / Missing Revenue
-  rows and Expenses by Category SUMIF formulas, plus agent-applied light-red
-  cell fills (never conditional formatting; strip conflicting CF) so Personal /
-  no-invoice rows are not flagged. Does not import CSV or search email.
-  Requires an existing month sheet (Import + Categorise at least once).
+  Expense only — does not imply no invoice needed) without changing Categories
+  Invoice Required; snapshot Bank Transactions and reference tabs; detect new
+  or renamed categories and counterparties; clarify rename vs new one at a
+  time; sync Categories / Counterparty-* / Email matching; then refresh Summary
+  with static Missing Expense / Missing Revenue rows and Expenses by Category
+  SUMIF formulas, plus agent-applied light-red cell fills (never conditional
+  formatting; strip conflicting CF) so no-invoice-needed rows are not flagged.
+  Does not import CSV or search email. Requires an existing month sheet
+  (Import + Categorise at least once).
 ---
 # Apply spreadsheet updates
 
@@ -57,19 +57,18 @@ For each checked **No Invoice Needed** row (expense or revenue):
 3. Clear light-red missing-invoice highlight on that Bank row when you write the note (full reconciliation columns).
 4. Do **not** change `Categories` or **Invoice Required** for this mark.
 
-### 2c. Personal Expense → Bank Category (and no invoice needed)
+### 2c. Personal Expense → Bank Category only
 
-Personal expenses **never require an invoice**. For each checked **Personal Expense** row on **Missing Expense Invoices** only:
+For each checked **Personal Expense** row on **Missing Expense Invoices** only:
 
 1. Find the unique matching Bank **Debit** (Date + Counterparty + Amount). If zero or multiple matches, flag and skip.
 2. Set that Bank row’s **Category** to **`Personal Expense`**.
-3. Append the canonical Notes phrase `No invoice needed (operator)` if not already present (same append rules as §2b) — personal implies no invoice needed.
-4. Clear light-red missing-invoice highlight on that Bank row.
-5. Do **not** change Categories Invoice Required from this checkbox (operator owns that column). New `Personal Expense` category rows still get Invoice Required **FALSE** when added in §6 (seed default only).
+3. Do **not** append `No invoice needed (operator)` — Personal Category alone does **not** mean no invoice is needed. The row stays on Missing (and stays light-red) unless **No Invoice Needed** was also checked (§2b) or another no-invoice exclusion applies.
+4. Do **not** change Categories Invoice Required from this checkbox (operator owns that column). New `Personal Expense` category rows get Invoice Required **TRUE** when added in §6 (same default as other categories).
 
-If both checkboxes are checked on one expense row, apply §2c (category + note) once — do not duplicate the Notes phrase.
+If both checkboxes are checked on one expense row, apply §2c (Category) and §2b (Notes phrase) once each — Personal does not substitute for No Invoice Needed.
 
-Count categories set to Personal Expense and notes written for the final report.
+Count categories set to Personal Expense and Notes phrases written (from §2b only) for the final report.
 
 ## 3. Snapshot (read into memory — do not write yet)
 
@@ -115,7 +114,7 @@ After clarifications:
 
 ### Categories
 
-- **New:** append Category; set Type from Debit-only / Credit-only / blank-if-both (same rules as [`categorise-bank.md`](categorise-bank.md) section 3); set Invoice Required default **TRUE** for new rows, or **FALSE** for Personal / Personal expense / Personal Expense / bank-fee-like names. Do **not** overwrite Type or Invoice Required on existing unrelated rows.
+- **New:** append Category; set Type from Debit-only / Credit-only / blank-if-both (same rules as [`categorise-bank.md`](categorise-bank.md) section 3); set Invoice Required default **TRUE** for new rows (including Personal / Personal expense / Personal Expense), or **FALSE** only for bank-fee-like / service-fee names. Do **not** overwrite Type or Invoice Required on existing unrelated rows.
 - **Rename:** replace the Category string on `Categories`, `Counterparty-Category`, and any Bank rows still using the old spelling. Preserve Type and Invoice Required on that row.
 - **Never** set or clear Invoice Required from Summary **No Invoice Needed** / **Personal Expense** checkboxes — that column is **always** updated manually by the operator (except the default for brand-new category rows above).
 
@@ -132,7 +131,7 @@ Skip duplicate keys. Never invent invoices, amounts, or contact fields.
 
 ## 7. Refresh Summary (same run)
 
-After mappings are consistent, refresh Summary using the **keep blocks / static missing rows / Expenses by Category formulas / one-blank-row / Arial 10 white data** rules in [`match-invoices.md`](match-invoices.md) **section 4** (Summary-only path: Missing Expense, Missing Revenue, Expenses by Category). Write **static values** for Missing Expense / Missing Revenue candidate rows (no `FILTER`/`QUERY`); keep Expenses by Category Totals as live `SUMIF` formulas. Honour **no-invoice-needed** exclusions from match-invoices (Categories.Invoice Required false + Personal / Personal Expense / bank-fee fallbacks + Bank Notes containing `No invoice needed (operator)`) and do **not** write into checkbox columns (No Invoice Needed, Personal Expense). Re-ensure blank checkboxes on remaining candidate data rows. Do **not** invent unpaid rows (Find Unpaid Invoices owns those blocks).
+After mappings are consistent, refresh Summary using the **keep blocks / static missing rows / Expenses by Category formulas / one-blank-row / Arial 10 white data** rules in [`match-invoices.md`](match-invoices.md) **section 4** (Summary-only path: Missing Expense, Missing Revenue, Expenses by Category). Write **static values** for Missing Expense / Missing Revenue candidate rows (no `FILTER`/`QUERY`); keep Expenses by Category Totals as live `SUMIF` formulas. Honour **no-invoice-needed** exclusions from match-invoices (Categories.Invoice Required false + bank-fee fallbacks + Bank Notes containing `No invoice needed (operator)` — **not** Personal Category alone) and do **not** write into checkbox columns (No Invoice Needed, Personal Expense). Re-ensure blank checkboxes on remaining candidate data rows. Do **not** invent unpaid rows (Find Unpaid Invoices owns those blocks).
 
 **Bank missing-invoice highlights (required — agent fills only):** after Summary missing blocks are filled or cleared, follow match-invoices **Highlight missing-invoice rows on Bank Transactions** exactly:
 
@@ -141,7 +140,7 @@ After mappings are consistent, refresh Summary using the **keep blocks / static 
 3. **Apply** light-red fill only to current missing expense/revenue candidates (same exclusions as match-invoices).
 4. **Verify** highlighted Bank rows match Summary Missing Expense / Missing Revenue data rows.
 
-Rows that received §2 notes or Personal Expense category (or any Bank row already categorised Personal*) must **not** appear in Missing Expense / Missing Revenue and must **not** stay light-red on Bank Transactions.
+Rows that received §2b Notes (`No invoice needed (operator)`) must **not** appear in Missing Expense / Missing Revenue and must **not** stay light-red. Rows that only received §2c Personal Expense Category **remain** candidates (and stay light-red) when Invoice is still blank and no other no-invoice exclusion applies.
 
 Do **not** re-run full email/Unfiled invoice matching in this skill unless the operator also asked to match invoices.
 

@@ -10,6 +10,18 @@ in frontmatter (and the same value at the start of its `description`).
 
 ## [Unreleased]
 
+### Match invoices (1.4.0) / Apply spreadsheet updates (1.3.0) / Categorise (1.0.5)
+
+- **Personal / Personal Expense** Category no longer means no invoice needed.
+  Only **No Invoice Needed** (Bank Notes `No invoice needed (operator)`),
+  Categories **Invoice Required** false, and bank-fee / service-fee fallbacks
+  exclude rows from Missing / search / light-red.
+- Summary **Personal Expense** checkbox sets Bank Category only (no Notes
+  phrase). **No Invoice Needed** alone writes the Notes phrase.
+- New Personal* category rows seed **Invoice Required = TRUE** (same as other
+  categories); bank-fee / service-fee new rows still seed **FALSE**.
+- Docs and bookkeeping-test expected-results phrasing aligned.
+
 ### Match invoices (1.3.0) / Apply spreadsheet updates (1.2.0)
 
 - **Missing Expense Invoices** and **Missing Revenue Invoices** on Summary are

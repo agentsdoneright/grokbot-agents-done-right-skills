@@ -35,17 +35,17 @@ Reconcile Bank Statement Test also stages Phase 2 and runs Find Unpaid — use *
 
 - [ ] Four expense matches from recon inbox EMLs (Acme, Northwind, Brightline, Harbor) with **Source = `Email`**, Invoice hyperlinks (filename labels), PDFs under `{drive.expenses_folder}`
 - [ ] Two revenue matches from sent EMLs (Riverstone, Pixelforge) with **Source = `Email`**, PDFs under `{drive.revenue_folder}`
-- [ ] Unmatched expense Debits remain for Staples + City Rides + Metro Parking (Invoice Required false / bank fee / Personal have no invoice requirement)
+- [ ] Unmatched expense Debits remain for Staples + City Rides + Metro Parking (Invoice Required false / bank fee excluded from Missing; Personal Category alone does not exclude)
 - [ ] Unmatched revenue Credit remains for Client Payment / Acme (no sent EML)
 - [ ] Gmail was not used
-- [ ] **Summary — Missing Expense Invoices** lists Staples + City Rides + Metro Parking ($15.00) as static agent-written rows (Invoice Required false / bank fee / Personal excluded)
-- [ ] **Summary — Missing Expense Invoices** has No Invoice Needed + Personal Expense checkbox columns (passive marks; not written into by the agent; applied only via Apply spreadsheet updates)
+- [ ] **Summary — Missing Expense Invoices** lists Staples + City Rides + Metro Parking ($15.00) as static agent-written rows (Invoice Required false / bank fee excluded)
+- [ ] **Summary — Missing Expense Invoices** has No Invoice Needed + Personal Expense checkbox columns (passive marks; not written into by the agent; applied only via Apply spreadsheet updates — Personal sets Category only; No Invoice Needed writes Notes)
 - [ ] **Summary — Missing Revenue Invoices** lists the unmatched credit as static agent-written rows (No Invoice Needed checkbox column present; passive; not written into)
 - [ ] Exactly one blank row between each stacked Summary table (Missing Expense → Missing Revenue → Unpaid Expense → Unpaid Revenue); written rows did not overwrite lower titles or consume gap rows
 - [ ] Summary table **data** cells are Arial 10 regular (not bold / not title-sized) with white / none background (not header blue)
 - [ ] Summary table blocks are **kept** even when empty (title + headers); empty unpaid shells left intact
-- [ ] Matching Bank rows highlighted light red; Invoice Required false / bank fee / Personal not highlighted for missing invoices
-- [ ] **Categories** includes Invoice Required (new categories default checked / true)
+- [ ] Matching Bank rows highlighted light red; Invoice Required false / bank fee / Notes phrase not highlighted for missing invoices
+- [ ] **Categories** includes Invoice Required (new categories default checked / true, including Personal*)
 - [ ] **Expenses by Category** Totals are live `SUMIF`-style formulas; pie chart present/updated
 - [ ] Operator handback lists remaining missing invoices and points to Summary
 
