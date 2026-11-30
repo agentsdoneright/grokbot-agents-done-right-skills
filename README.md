@@ -28,6 +28,8 @@ If you are still unsure or uncertain about the effects of this tutorial, the saf
 
 ## Bootstrap
 
+New to Grok Bot? See the plain-language [Quick start setup](docs/quick-start-setup.mdx) guide (create a Bot, screenshots, recommended defaults).
+
 Paste this into a new Grok Bot chat:
 
 > Follow the public skills repo bootstrap: read `AGENTS.md` from `https://github.com/agentsdoneright/grokbot-agents-done-right-skills`, then lead me through Quick start setup. Do not invent profile values.

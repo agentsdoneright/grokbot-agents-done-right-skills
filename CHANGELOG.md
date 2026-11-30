@@ -10,6 +10,13 @@ in frontmatter (and the same value at the start of its `description`).
 
 ## [Unreleased]
 
+### Docs
+
+- Added **Quick start setup** guide for new Grok Bot users (create Bot, bootstrap,
+  Drive access, daily update check), with screenshots under `docs/images/quick-start/`.
+- `check-docs-links` ignores static image assets and accepts pages listed in this
+  repo’s `docs/docs.json` before the aggregate nav cache is republished.
+
 ### Find Unpaid Invoices (1.6.3) / unpaid-checkbox-dates.gs
 
 - Config **Today** and grace periods are resolved by **column-A label**, not fixed

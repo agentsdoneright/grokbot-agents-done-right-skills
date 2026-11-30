@@ -74,13 +74,49 @@ def normalize_path(href: str) -> str:
     return path
 
 
+_STATIC_ASSET_SUFFIXES = (
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".gif",
+    ".svg",
+    ".webp",
+    ".ico",
+    ".mp4",
+    ".webm",
+    ".pdf",
+)
+
+
 def is_internal_href(href: str) -> bool:
     if not href or href.startswith("#"):
         return False
     lower = href.casefold()
     if lower.startswith(("http://", "https://", "mailto:", "tel:")):
         return False
+    # Static files are not Mintlify nav paths (images, etc.).
+    path_only = urlsplit(href).path.casefold()
+    if path_only.endswith(_STATIC_ASSET_SUFFIXES):
+        return False
     return True
+
+
+def local_skills_pages(prefix: str) -> set[str]:
+    """Pages declared in this repo's docs/docs.json under destination_prefix."""
+    local_docs = DOCS_DIR / "docs.json"
+    if not local_docs.is_file():
+        return set()
+    raw_pages: set[str] = set()
+    collect_nav_pages((load_json(local_docs).get("navigation") or {}), raw_pages)
+    prefix = prefix.strip("/")
+    out: set[str] = set()
+    for page in raw_pages:
+        slug = page.lstrip("/")
+        if slug.startswith(prefix + "/") or slug == prefix:
+            out.add(normalize_path("/" + slug))
+        else:
+            out.add(normalize_path(f"/{prefix}/{slug}"))
+    return out
 
 
 def collect_nav_pages(node, out: set[str]) -> None:
@@ -530,6 +566,10 @@ def main(argv: list[str] | None = None) -> int:
     # Prefer lock from fetch module for repo/sha used when loading remote MDX.
     lock = nav.load_lock()
     prefix = lock.get("destination_prefix") or prefix
+
+    # Local docs.json may list new Skills pages before the aggregate nav cache
+    # is republished — treat those as valid when the MDX exists in this repo.
+    pages |= local_skills_pages(prefix)
 
     titles, real_pages, source_cache = build_title_index(pages, prefix, lock)
     by_label = titles_by_label(titles)

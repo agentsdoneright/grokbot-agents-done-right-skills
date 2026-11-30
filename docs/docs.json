@@ -6,6 +6,6 @@
     "primary": "#16A34A"
   },
   "navigation": {
-    "pages": ["reconciliation-tutorial"]
+    "pages": ["quick-start-setup", "reconciliation-tutorial"]
   }
 }

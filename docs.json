@@ -10,6 +10,7 @@
       {
         "group": "Skills",
         "pages": [
+          "docs/quick-start-setup",
           "docs/reconciliation-tutorial"
         ]
       }

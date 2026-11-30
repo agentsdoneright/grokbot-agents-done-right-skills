@@ -1,0 +1,130 @@
+---
+title: "Quick start setup"
+description: "Create a Grok Bot and run Quick start for bookkeeping helpers"
+---
+
+This guide walks you through setting up bookkeeping helpers in **xAI Grok Bot** from scratch. You do not need to be technical — most choices are buttons, and you can accept the recommended defaults.
+
+When you finish, your Bot will be connected to Google Drive and Sheets, with folders ready for Accounts and Logs. Then you can try a short sample demo or continue with the [Reconciliation tutorial](/reconciliation-tutorial).
+
+## What you need
+
+- An **xAI / Grok** account so you can open Grok and create a Bot
+- A **Google account** for Drive and Sheets (the Bot will ask for access during setup)
+
+<Tip>
+  If you feel unsure about using your main Google account, create a **new Google account** just for this tutorial. You can switch to your real work account later.
+</Tip>
+
+## Create a new Bot
+
+<Steps>
+  <Step title="Open Grok and click +">
+    Open Grok. Look at the **thin menu on the far left** of the screen. In the **lower** part of that menu, click the **"+"** button (it sits above the grid / apps icon).
+
+    ![Click the + button on the lower left menu to create a new Bot](/docs/images/quick-start/01-click-plus-new-bot.png)
+  </Step>
+
+  <Step title="Name your Bot and create it">
+    In the **Create new Bot** window:
+
+    1. Type a name — for example **Bookkeeping**
+    2. Optionally pick a shape and color so you can spot this Bot later
+    3. Click **Create**
+
+    ![Create new Bot window with name Bookkeeping](/docs/images/quick-start/02-create-bot.png)
+  </Step>
+</Steps>
+
+## Start Quick start
+
+You are now chatting with your new Bot. Paste this message exactly, then send it:
+
+> Follow the public skills repo bootstrap: read `AGENTS.md` from `https://github.com/agentsdoneright/grokbot-agents-done-right-skills`, then lead me through Quick start setup. Do not invent profile values.
+
+The Bot will explain what setup will do, then ask a few simple questions. **Nothing is created or changed until you say yes later.**
+
+<Note>
+  Unsure about pasting that message? First ask the Bot to **advise only** — it will explain what would happen and whether it looks safe, without running setup:
+
+  > Advise me what will happen if you follow the public skills repo bootstrap: `AGENTS.md` from `https://github.com/agentsdoneright/grokbot-agents-done-right-skills`. DO NOT RUN the bootstrap. Only advise me what the side effects will be.
+
+  When you are comfortable, paste the bootstrap message above to continue.
+</Note>
+
+![Bot starts Quick start and asks for your company name](/docs/images/quick-start/03-bootstrap-and-company.png)
+
+## Answer the setup questions
+
+<Steps>
+  <Step title="Company name">
+    When the Bot asks what your company is called, you can type **Demo Ltd** to begin with. That matches the examples in this guide. You can change the company name later.
+  </Step>
+
+  <Step title="Recommended settings">
+    The Bot shows a short table of recommended defaults:
+
+    | What | Recommended default | What it means |
+    | --- | --- | --- |
+    | Google Drive folder | `/Agents Done Right` | Where Accounts and Logs will live on your Drive |
+    | Activity log | Keep a simple log | Only while running bookkeeping skills — you can turn it off later |
+    | Scratch folder | `agents-done-right` | Temporary files on the computer; safe to delete later |
+
+    Click **Use recommended settings** unless you specifically want to change something.
+
+    ![Recommended settings table with Use recommended settings](/docs/images/quick-start/04-recommended-settings.png)
+  </Step>
+
+  <Step title="Say yes to set things up">
+    The Bot summarizes what will happen next (download the skills pack, save your settings, check Google Drive and Sheets, create Accounts and Logs). Click **Yes, set this up** when you are ready.
+
+    <Info>
+      Pasting the bootstrap message alone does **not** grant permission. Setup only runs after you choose **Yes, set this up**.
+    </Info>
+
+    ![Shall I go ahead — Yes, set this up or Not now](/docs/images/quick-start/05-permission-gate.png)
+  </Step>
+</Steps>
+
+## Grant Google Drive access
+
+When Google asks what Grok can access, leave the Drive options selected (or choose **Select all**), then click **Continue**.
+
+![Google sign-in screen asking for Drive access — click Continue](/docs/images/quick-start/06-google-drive-access.png)
+
+The Bot also checks that **Google Sheets** works. If either Drive or Sheets needs access, grant it when prompted and continue.
+
+## Daily update check
+
+After setup is verified, the Bot may offer a **daily routine** that checks whether the shared skills pack has updates. The default is every day at **9:00 AM** (in your Bot’s timezone).
+
+- Choose **Yes, daily at 9:00 AM** if that works for you
+- Or pick a different time, or skip the routine for now
+
+If there is an update later, the Bot will summarize it and **ask before upgrading** — it will not change your skills pack until you approve.
+
+![Set up the daily update check choices](/docs/images/quick-start/07-daily-update-check.png)
+
+## Confirm Quick start is ready
+
+You should see a short summary similar to this: your name, company (**Demo Ltd** if you used that), Drive folder `/Agents Done Right`, and your Google account. The Bot may also offer a short bookkeeping demo — you can try it now or skip and come back later.
+
+![Quick start is ready summary](/docs/images/quick-start/08-quick-start-ready.png)
+
+On Google Drive, you should see an **Agents Done Right** folder:
+
+![My Drive showing the Agents Done Right folder](/docs/images/quick-start/09-drive-root-folder.png)
+
+Inside it, **Accounts** (for bookkeeping files) and **Logs** (for activity logs):
+
+![Agents Done Right containing Accounts and Logs](/docs/images/quick-start/10-accounts-and-logs.png)
+
+## What to do next
+
+- If the Bot offers the **sample bookkeeping demo**, you can choose **Yes, show me the demo** for a guided practice run with sample data (no live bank CSV needed).
+- When you are ready for real monthly work, follow the [Reconciliation tutorial](/reconciliation-tutorial).
+
+You can also ask in chat, for example:
+
+- `Run Reconcile Bank Statement` or `Reconcile my bank statement for November`
+- After you edit categories in the spreadsheet: `I have updated the categories`
