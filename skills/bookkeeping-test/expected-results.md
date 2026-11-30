@@ -38,10 +38,10 @@ Reconcile Bank Statement Test also stages Phase 2 and runs Find Unpaid — use *
 - [ ] Unmatched expense Debits remain for Staples + City Rides + Metro Parking (Invoice Required false / bank fee / Personal have no invoice requirement)
 - [ ] Unmatched revenue Credit remains for Client Payment / Acme (no sent EML)
 - [ ] Gmail was not used
-- [ ] **Summary — Missing Expense Invoices** lists Staples + City Rides + Metro Parking ($15.00) (formula-driven; Invoice Required false / bank fee / Personal excluded)
-- [ ] **Summary — Missing Expense Invoices** has No Invoice Needed + Personal Expense checkbox columns (passive marks; formulas do not spill into them; applied only via Apply spreadsheet updates)
-- [ ] **Summary — Missing Revenue Invoices** lists the unmatched credit (No Invoice Needed checkbox column present; passive; not spilled into)
-- [ ] Exactly one blank row between each stacked Summary table (Missing Expense → Missing Revenue → Unpaid Expense → Unpaid Revenue); spills did not overwrite lower titles or consume gap rows
+- [ ] **Summary — Missing Expense Invoices** lists Staples + City Rides + Metro Parking ($15.00) as static agent-written rows (Invoice Required false / bank fee / Personal excluded)
+- [ ] **Summary — Missing Expense Invoices** has No Invoice Needed + Personal Expense checkbox columns (passive marks; not written into by the agent; applied only via Apply spreadsheet updates)
+- [ ] **Summary — Missing Revenue Invoices** lists the unmatched credit as static agent-written rows (No Invoice Needed checkbox column present; passive; not written into)
+- [ ] Exactly one blank row between each stacked Summary table (Missing Expense → Missing Revenue → Unpaid Expense → Unpaid Revenue); written rows did not overwrite lower titles or consume gap rows
 - [ ] Summary table **data** cells are Arial 10 regular (not bold / not title-sized) with white / none background (not header blue)
 - [ ] Summary table blocks are **kept** even when empty (title + headers); empty unpaid shells left intact
 - [ ] Matching Bank rows highlighted light red; Invoice Required false / bank fee / Personal not highlighted for missing invoices

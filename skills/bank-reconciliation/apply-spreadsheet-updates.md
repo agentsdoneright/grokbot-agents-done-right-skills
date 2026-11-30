@@ -1,8 +1,8 @@
 ---
 name: Apply spreadsheet updates
-version: 1.1.4
+version: 1.2.0
 description: >-
-  Version 1.1.4. Use when the user says they have updated the categories or
+  Version 1.2.0. Use when the user says they have updated the categories or
   spreadsheet, finished editing the reconciliation spreadsheet, wants to sync
   mappings, apply spreadsheet updates, or update mappings after manual sheet
   changes: read passive Missing Expense / Missing Revenue checkbox marks (No
@@ -11,11 +11,11 @@ description: >-
   without changing Categories Invoice Required; snapshot Bank Transactions and
   reference tabs; detect new or renamed categories and counterparties; clarify
   rename vs new one at a time; sync Categories / Counterparty-* / Email
-  matching; then refresh Summary missing-invoice and Expenses by Category
-  formulas and agent-applied light-red cell fills (never conditional formatting;
-  strip conflicting CF) so Personal / no-invoice rows are not flagged. Does not
-  import CSV or search email. Requires an existing month sheet (Import +
-  Categorise at least once).
+  matching; then refresh Summary with static Missing Expense / Missing Revenue
+  rows and Expenses by Category SUMIF formulas, plus agent-applied light-red
+  cell fills (never conditional formatting; strip conflicting CF) so Personal /
+  no-invoice rows are not flagged. Does not import CSV or search email.
+  Requires an existing month sheet (Import + Categorise at least once).
 ---
 # Apply spreadsheet updates
 
@@ -40,7 +40,7 @@ If `{workspace.local_path}/bookkeeping-test-session.yaml` exists and `active` is
 
 ## 2. Process Summary checkbox marks (before mapping sync / Summary refresh)
 
-Missing Expense / Missing Revenue **No Invoice Needed** and **Personal Expense** checkboxes are **passive** — they do not run Apps Script. Apply them here, **before** rewriting Summary formulas (which would clear checkbox state).
+Missing Expense / Missing Revenue **No Invoice Needed** and **Personal Expense** checkboxes are **passive** — they do not run Apps Script. Apply them here, **before** rewriting Summary missing rows / Expenses by Category formulas (which would clear checkbox state).
 
 ### 2a. Read checked rows
 
@@ -83,7 +83,7 @@ Read once **after** §2 Bank writes (so Personal Expense / Notes are reflected) 
 | `Counterparty-Match` | Counterparty ↔ Match |
 | `Counterparties` | Counterparty names (+ contact columns for preserve-only) |
 | `Email matching` | Counterparty keys (and rule columns for preserve-on-rename) |
-| Summary Missing Expense / Missing Revenue | Category / Counterparty only where cells are **static values** — ignore or flag FILTER/QUERY spill cells (operator edits there may not stick) |
+| Summary Missing Expense / Missing Revenue | Category / Counterparty from the static data rows (operator edits there are readable; Bank remains source of truth on conflict — see below) |
 
 Build sets/maps: unique Bank categories; unique Bank counterparties; Bank Counterparty→Category; reference category names; reference counterparties.
 
@@ -132,7 +132,7 @@ Skip duplicate keys. Never invent invoices, amounts, or contact fields.
 
 ## 7. Refresh Summary (same run)
 
-After mappings are consistent, refresh Summary using the **keep blocks / formulas / one-blank-row / Arial 10 white data** rules in [`match-invoices.md`](match-invoices.md) **section 4** (Summary-only path: Missing Expense, Missing Revenue, Expenses by Category). Honour **no-invoice-needed** exclusions from match-invoices (Categories.Invoice Required false + Personal / Personal Expense / bank-fee fallbacks + Bank Notes containing `No invoice needed (operator)`) and do **not** spill into checkbox columns (No Invoice Needed, Personal Expense). Re-ensure blank checkboxes on remaining candidate data rows. Do **not** invent unpaid rows (Find Unpaid Invoices owns those blocks).
+After mappings are consistent, refresh Summary using the **keep blocks / static missing rows / Expenses by Category formulas / one-blank-row / Arial 10 white data** rules in [`match-invoices.md`](match-invoices.md) **section 4** (Summary-only path: Missing Expense, Missing Revenue, Expenses by Category). Write **static values** for Missing Expense / Missing Revenue candidate rows (no `FILTER`/`QUERY`); keep Expenses by Category Totals as live `SUMIF` formulas. Honour **no-invoice-needed** exclusions from match-invoices (Categories.Invoice Required false + Personal / Personal Expense / bank-fee fallbacks + Bank Notes containing `No invoice needed (operator)`) and do **not** write into checkbox columns (No Invoice Needed, Personal Expense). Re-ensure blank checkboxes on remaining candidate data rows. Do **not** invent unpaid rows (Find Unpaid Invoices owns those blocks).
 
 **Bank missing-invoice highlights (required — agent fills only):** after Summary missing blocks are filled or cleared, follow match-invoices **Highlight missing-invoice rows on Bank Transactions** exactly:
 

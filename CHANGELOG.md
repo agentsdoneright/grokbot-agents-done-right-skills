@@ -10,6 +10,18 @@ in frontmatter (and the same value at the start of its `description`).
 
 ## [Unreleased]
 
+### Match invoices (1.3.0) / Apply spreadsheet updates (1.2.0)
+
+- **Missing Expense Invoices** and **Missing Revenue Invoices** on Summary are
+  filled with **static agent-written values** (Date, Counterparty, Amount,
+  Category) from evaluated Bank candidates — no `FILTER`/`QUERY` array spills.
+  Every Match / Apply Summary refresh clears prior data (and leftover formulas)
+  under the headers, then rewrites or clears. Checkbox columns stay empty and
+  passive.
+- **Expenses by Category** Totals remain live `SUMIF` formulas (unchanged).
+- Docs (`reconciliation-tutorial.mdx`) and bookkeeping-test expected results
+  aligned with static missing rows.
+
 ### Action recording (1.5.0) / deferred Sheet flush
 
 - Local JSONL appends happen as each action occurs. When

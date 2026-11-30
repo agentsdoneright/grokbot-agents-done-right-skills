@@ -1,23 +1,25 @@
 ---
 name: Match invoices
-version: 1.2.4
+version: 1.3.0
 description: >-
-  Version 1.2.4. Use when the user wants to match paid invoices to bank statement
+  Version 1.3.0. Use when the user wants to match paid invoices to bank statement
   rows in their Google Sheets reconciliation workbook: Unfiled Drive folders
   first (Source=Drive), then email (Source=Email), then Manual chat uploads
   (Source=Manual) for expense Debits and revenue Credits. Fill the Summary tab
-  with live formulas for Missing Expense Invoices, Missing Revenue Invoices, and
-  Expenses by Category (SUMIF Totals against Bank Transactions); never delete a
+  with static values for Missing Expense Invoices and Missing Revenue Invoices
+  (agent-written candidate rows — no FILTER/QUERY) and live SUMIF formulas for
+  Expenses by Category Totals against Bank Transactions; never delete a
   Summary table block when empty — keep title and headers, clear data only;
-  insert sheet rows before spills; keep exactly one blank row between stacked
-  Summary tables; format Summary data cells Arial 10 (not bold) with white /
-  no fill background; highlight missing-invoice Bank rows in light red with
-  agent-applied cell fills only (never conditional formatting; strip conflicting
-  CF rules); never flag Personal / Personal Expense rows (no invoice needed);
-  also exclude Categories.Invoice Required false, bank-fee fallbacks, and Bank
-  Notes with the operator no-invoice phrase. Requires Import bank CSV and
-  Categorise bank data first. If `{workspace.local_path}/bookkeeping-test-session.yaml`
-  is active, use fixture inbox/sent EMLs from that session instead of Gmail.
+  insert sheet rows before writing data; keep exactly one blank row between
+  stacked Summary tables; format Summary data cells Arial 10 (not bold) with
+  white / no fill background; highlight missing-invoice Bank rows in light red
+  with agent-applied cell fills only (never conditional formatting; strip
+  conflicting CF rules); never flag Personal / Personal Expense rows (no
+  invoice needed); also exclude Categories.Invoice Required false, bank-fee
+  fallbacks, and Bank Notes with the operator no-invoice phrase. Requires
+  Import bank CSV and Categorise bank data first. If
+  `{workspace.local_path}/bookkeeping-test-session.yaml` is active, use fixture
+  inbox/sent EMLs from that session instead of Gmail.
 ---
 # Match invoices to bank transactions
 
@@ -34,7 +36,7 @@ If you must save a PDF or scratch file **locally**, write it under `{workspace.l
 3. Category or Counterparty matches `bank fee` or `service fee` (case-insensitive).
 4. Bank **Notes** contains `No invoice needed (operator)` (case-insensitive). That phrase is written by **Apply spreadsheet updates** when the operator marked **No Invoice Needed** (or **Personal Expense**) on Summary and said they updated the spreadsheet.
 
-Do **not** search email/Drive for those rows, do **not** list them as missing, do **not** light-red highlight them for missing invoices, and do **not** ask the operator for a file. (If an invoice already exists on the row, leave it.) Build a helper list of category names where Invoice Required is false for use in `FILTER`/`QUERY` / candidate evaluation; **also** exclude Bank rows whose Category matches Personal* and rows whose Notes match the phrase above — do not rely on Invoice Required alone.
+Do **not** search email/Drive for those rows, do **not** list them as missing, do **not** light-red highlight them for missing invoices, and do **not** ask the operator for a file. (If an invoice already exists on the row, leave it.) Build a helper list of category names where Invoice Required is false for candidate evaluation; **also** exclude Bank rows whose Category matches Personal* and rows whose Notes match the phrase above — do not rely on Invoice Required alone.
 
 **Unpaid Summary data** (**Unpaid Expense Invoices** and **Unpaid Revenue Invoices**) is owned by **Find Unpaid Invoices** ([`skills/unpaid-invoices/unpaid-invoices.md`](../unpaid-invoices/unpaid-invoices.md)) — do not invent unpaid rows here.
 
@@ -122,9 +124,9 @@ Then fill the Summary tab (section 4).
 
 ## 4. Fill the Summary tab
 
-Run this after invoice matching (sections 2–3) so the Invoice column is up to date — including **every re-run** after the operator supplies more invoices (section 5). If the operator later asks only to refresh Summary, re-read the current transactions tab and Categories Type values and apply the keep-blocks and formula rules below (including clearing or refilling Expenses by Category data when needed — never delete the table block).
+Run this after invoice matching (sections 2–3) so the Invoice column is up to date — including **every re-run** after the operator supplies more invoices (section 5). If the operator later asks only to refresh Summary, re-read the current transactions tab and Categories Type values and apply the keep-blocks, static missing-row, and Expenses by Category formula rules below (including clearing or refilling Expenses by Category data when needed — never delete the table block).
 
-**After new matches:** rows that now have an Invoice must **disappear** from Missing Expense / Missing Revenue (live `FILTER`/`QUERY` formulas do this automatically when Invoice is filled). Re-evaluate candidates; apply **Keep blocks; clear data when empty** below. Clear light-red highlights on newly matched bank rows.
+**After new matches:** rows that now have an Invoice must **disappear** from Missing Expense / Missing Revenue. Re-evaluate candidates from the current Bank + Categories state; **clear** prior Missing Expense / Missing Revenue data (and any leftover formulas) under the headers, then **rewrite** static candidate rows (or leave headers only when empty). Apply **Keep blocks; clear data when empty** below. Clear light-red highlights on newly matched bank rows.
 
 ### Keep blocks; clear data when empty (final Summary state)
 
@@ -145,9 +147,9 @@ The workbook template is expected to provide a **Summary** tab with table header
 
 Look for these titles and headers (case-insensitive; close wording is fine):
 
-- **Missing Expense Invoices** — columns: Date, Counterparty, Amount, Category, **No Invoice Needed** (checkbox), **Personal Expense** (checkbox), Note. Live formulas fill Date / Counterparty / Amount (and Category / Note if formula-driven) **without** spilling into **No Invoice Needed** or **Personal Expense**; after writing candidates, ensure both checkbox columns have checkboxes on data rows. Those checkboxes are **passive** (no Apps Script side effects). When the operator says they have updated the spreadsheet, [`apply-spreadsheet-updates.md`](apply-spreadsheet-updates.md) reads the marks: **No Invoice Needed** → append `No invoice needed (operator)` on the matched Bank Notes; **Personal Expense** → set Bank Category to `Personal Expense` and append the same Notes phrase (personal never needs an invoice). Do **not** change Categories Invoice Required from these checkboxes. After that, Personal rows must leave Missing Expense and must not stay light-red.
-- **Missing Revenue Invoices** — columns: Date, Counterparty, Amount, Category, **No Invoice Needed** (checkbox), Note. Live formulas fill Date / Counterparty / Amount (and Category / Note if needed) **without** spilling into No Invoice Needed; ensure checkboxes on that column for data rows. **No Invoice Needed** is passive; Apply spreadsheet updates writes the Bank Notes phrase (Categories Invoice Required stays manual).
-- **Expenses by Category** — columns such as Category, Total, and Percentage.
+- **Missing Expense Invoices** — columns: Date, Counterparty, Amount, Category, **No Invoice Needed** (checkbox), **Personal Expense** (checkbox), Note. Write **static values** for Date / Counterparty / Amount / Category from each Bank candidate; leave **No Invoice Needed**, **Personal Expense**, and Note empty. After writing candidates, ensure both checkbox columns have checkboxes on data rows. Those checkboxes are **passive** (no Apps Script side effects). When the operator says they have updated the spreadsheet, [`apply-spreadsheet-updates.md`](apply-spreadsheet-updates.md) reads the marks: **No Invoice Needed** → append `No invoice needed (operator)` on the matched Bank Notes; **Personal Expense** → set Bank Category to `Personal Expense` and append the same Notes phrase (personal never needs an invoice). Do **not** change Categories Invoice Required from these checkboxes. After that, Personal rows must leave Missing Expense and must not stay light-red.
+- **Missing Revenue Invoices** — columns: Date, Counterparty, Amount, Category, **No Invoice Needed** (checkbox), Note. Write **static values** for Date / Counterparty / Amount / Category from each Bank candidate; leave **No Invoice Needed** and Note empty; ensure checkboxes on that column for data rows. **No Invoice Needed** is passive; Apply spreadsheet updates writes the Bank Notes phrase (Categories Invoice Required stays manual).
+- **Expenses by Category** — columns such as Category, Total, and Percentage (Totals stay live `SUMIF` formulas).
 - **Unpaid Expense Invoices** / **Unpaid Revenue Invoices** — owned by Find Unpaid Invoices for **data** (both blocks); leave empty shells in place when that skill has not run yet.
 
 If a named range exists for one of these (a name containing `MissingExpense`, `MissingRevenue`, or `ExpensesByCategory`, or similar), use it as the start of that table. If the Summary tab is missing, add a minimal tab named `Summary` with the expected block titles and headers — no decorative formatting. Prefer keeping the template’s empty titled tables rather than omitting them.
@@ -160,34 +162,39 @@ When refreshing Summary in this skill:
 - Do **not** restyle or overwrite unpaid blocks that already have data rows.
 - Do **not** delete an unpaid block that has **no data rows** — leave the shell for the unpaid skill.
 
-### Fill with live formulas
+### Fill Summary data (static missing rows; formula Expenses by Category)
 
-Write **formulas** (FILTER, QUERY, SUMIF, SUMIFS, ARRAYFORMULA, or equivalent) that read the transactions tab and `Categories`. Do **not** paste static snapshot totals or missing-invoice rows. Keep the template's number and date formats. For **Percentage**, use number format `0%`.
+Two paths:
+
+1. **Missing Expense Invoices / Missing Revenue Invoices:** write **static values** only. Do **not** write `FILTER`, `QUERY`, `ARRAYFORMULA`, or any array spill into those tables. On every refresh: **clear** prior data **and any leftover formulas** under the headers, then paste candidate rows (or leave headers only when empty).
+2. **Expenses by Category:** write live `SUMIF` / Percentage **formulas** that read the transactions tab (see below). Do **not** paste static snapshot totals there.
+
+Keep the template's number and date formats. For **Percentage**, use number format `0%`.
 
 Find Date, Counterparty, Category, Credit, Debit, and Invoice by header name. Transaction data starts on the first row below that header row.
 
 #### Summary data style — Arial 10, white background
 
-After writing any Summary **data** rows (including spilled `FILTER`/`QUERY` output, rows created by sheet inserts, and Expenses by Category category rows), set those data cells to:
+After writing any Summary **data** rows (including static missing-invoice rows, rows created by sheet inserts, and Expenses by Category category rows), set those data cells to:
 
 - **Font:** Arial, size **10**, **not bold**
 - **Background:** **white** / none (clear fill) — **never** leave the light-blue header fill on data rows
 
-Inserted sheet rows often inherit the header row’s blue background; always clear that fill on the data range after insert/write. Do **not** leave spill/paste inheritance from title styles (titles are often Arial 14 bold). Leave title and header-row styling as in the template. Apply this every Summary refresh.
+Inserted sheet rows often inherit the header row’s blue background; always clear that fill on the data range after insert/write. Do **not** leave paste inheritance from title styles (titles are often Arial 14 bold). Leave title and header-row styling as in the template. Apply this every Summary refresh.
 
 #### Insert rows — never overwrite Summary content below
 
-**Hard rule:** when any Summary table receives data (a spilling `FILTER`/`QUERY`, static rows, or growing category rows), **insert new sheet rows** so titles, headers, and tables below shift down. **Never** write or spill into cells that already hold another block’s title, headers, or data — and **never** consume the mandatory blank gap row between tables (see below).
+**Hard rule:** when any Summary table receives data (static missing rows or growing category rows), **insert new sheet rows** so titles, headers, and tables below shift down. **Never** write into cells that already hold another block’s title, headers, or data — and **never** consume the mandatory blank gap row between tables (see below).
 
-Before writing a formula or rows that will occupy **N** data rows under a table’s header:
+Before writing rows that will occupy **N** data rows under a table’s header:
 
-1. Count **N** (candidate rows, or known spill height for this run).
+1. Count **N** (candidate rows, or category rows for this run).
 2. Look at what currently sits immediately under that header. If fewer than **N** empty rows exist **before** the required one-blank-row gap and the next Summary block title, **insert** enough blank rows so there are at least **N** empty rows for the data **plus** one empty gap row **plus** the next block intact.
-3. Only then write the live formula or paste/fill the data rows.
+3. Only then paste/fill the data rows (static values for missing invoices; formulas for Expenses by Category Totals/Percentages).
 4. Apply **Arial 10 regular** and **white / none** background fill to the data range (clear any inherited blue).
-5. **Re-read** the Summary tab. Confirm exactly one blank row before each following block title. If any lower title is corrupted, truncated, sharing a cell with spilled data, or missing its gap, insert more rows and rewrite — treat overwrite as a failed step.
+5. **Re-read** the Summary tab. Confirm exactly one blank row before each following block title. If any lower title is corrupted, truncated, sharing a cell with written data, or missing its gap, insert more rows and rewrite — treat overwrite as a failed step.
 
-#### Missing invoice blocks (keep; fill or clear)
+#### Missing invoice blocks (keep; fill or clear — static values)
 
 Evaluate which rows would appear before writing:
 
@@ -197,10 +204,10 @@ Evaluate which rows would appear before writing:
 Then:
 
 - **Always keep** the **Missing Expense Invoices** title and headers (create them only if the Summary tab is missing that block entirely).
-- If there is **at least one** missing expense candidate: fill with live `FILTER`/`QUERY` (or equivalent) formulas for Date, Counterparty, and Amount (Debit) — and Category / Note when those columns are formula-driven. **Do not** spill into **No Invoice Needed** or **Personal Expense**; insert/ensure checkbox data validation on both checkbox columns for each candidate data row. Exclude no-invoice-needed rows (Invoice Required false + legacy fallbacks + Notes phrase) from the formula.
+- If there is **at least one** missing expense candidate: **clear** any prior data or leftover formulas under the headers, then write **one static row per candidate**: Date, Counterparty, Amount (= Debit), Category from the Bank row. Leave **No Invoice Needed**, **Personal Expense**, and Note empty. Insert/ensure checkbox data validation on both checkbox columns for each candidate data row. Do **not** write formulas into these cells.
 - If there are **no** missing expense candidates: **clear** any data or formula rows under the headers, but **keep** the title and headers.
-- Same rules for **Missing Revenue Invoices** (Amount = Credit): do **not** spill into **No Invoice Needed**; ensure checkboxes on that column for data rows; exclude no-invoice-needed rows.
-- On a later Summary refresh, refill or clear under the existing headers — do not delete and recreate the block. Keep the two missing-invoice blocks stacked with exactly one blank row between them (see below).
+- Same rules for **Missing Revenue Invoices** (Amount = Credit): write static Date / Counterparty / Amount / Category; leave **No Invoice Needed** and Note empty; ensure checkboxes on that column for data rows; exclude no-invoice-needed rows.
+- On a later Summary refresh, clear and rewrite (or clear only) under the existing headers — do not delete and recreate the block. Keep the two missing-invoice blocks stacked with exactly one blank row between them (see below).
 
 #### Exactly one blank row between stacked Summary tables
 
@@ -217,10 +224,10 @@ Do **not** write data into the gap row. Do **not** leave a multi-row empty buffe
 **Required order** (row inserts first):
 
 1. Count missing-expense candidates **Ne** and missing-revenue candidates **Nr** (either may be 0).
-2. **Before** writing the expense `FILTER`/`QUERY` (when **Ne** ≥ 1), insert sheet rows under the Missing Expense header so there is room for **Ne** spilled rows **and** one blank row **and** the full Missing Revenue (and lower) blocks without colliding.
-3. When **Ne** ≥ 1, write the expense live formula and set data cells to **Arial 10 regular** with **white / none** fill; when **Ne** = 0, clear data under the expense headers. Re-read and confirm Missing Revenue title has exactly one blank above it.
-4. **Before** writing the revenue formula (when **Nr** ≥ 1), ensure **Nr** empty rows exist under the Missing Revenue header **plus** one blank before Unpaid Expense; insert rows if needed.
-5. When **Nr** ≥ 1, write the revenue live formula and set data cells to **Arial 10 regular** with **white / none** fill; when **Nr** = 0, clear data under the revenue headers. Re-read and confirm Unpaid Expense title still has exactly one blank above it.
+2. **Before** writing expense rows (when **Ne** ≥ 1), insert sheet rows under the Missing Expense header so there is room for **Ne** data rows **and** one blank row **and** the full Missing Revenue (and lower) blocks without colliding.
+3. When **Ne** ≥ 1, clear prior data/formulas under the expense headers, write **Ne** static rows, and set data cells to **Arial 10 regular** with **white / none** fill; when **Ne** = 0, clear data under the expense headers. Re-read and confirm Missing Revenue title has exactly one blank above it.
+4. **Before** writing revenue rows (when **Nr** ≥ 1), ensure **Nr** empty rows exist under the Missing Revenue header **plus** one blank before Unpaid Expense; insert rows if needed.
+5. When **Nr** ≥ 1, clear prior data/formulas under the revenue headers, write **Nr** static rows, and set data cells to **Arial 10 regular** with **white / none** fill; when **Nr** = 0, clear data under the revenue headers. Re-read and confirm Unpaid Expense title still has exactly one blank above it.
 6. On a later Summary refresh, repeat if candidate counts grew. When a block has zero rows, clear its data but keep title/headers and every one-blank-row gap in the stack.
 
 #### Highlight missing-invoice rows on Bank Transactions
@@ -270,7 +277,7 @@ Keep **one** embedded pie chart on the Summary tab titled **Expenses by Category
 
 **Standalone** (this skill is the top-level request): flush the Logs Sheet once per [`rules/action-recording/action-recording.md`](../../rules/action-recording/action-recording.md) (JSONL already written live), then post the report in chat.
 
-Include: locations used; for **each** Summary block whether **filled** or left **empty** (headers only — never deleted); empty unpaid shells left intact; row **inserts** used; exactly one blank row between each stacked Summary table (Missing Expense → Missing Revenue → Unpaid Expense → Unpaid Revenue); Summary data cells Arial 10 regular with white / none background; Bank light-red highlights match Summary missing data rows; Expenses by Category Totals are `SUMIF`-style formulas when filled; missing expense/revenue rows; Type mismatches; pie created or updated in place.
+Include: locations used; for **each** Summary block whether **filled** or left **empty** (headers only — never deleted); empty unpaid shells left intact; row **inserts** used; exactly one blank row between each stacked Summary table (Missing Expense → Missing Revenue → Unpaid Expense → Unpaid Revenue); Summary data cells Arial 10 regular with white / none background; Missing Expense / Missing Revenue are **agent-written static values** (refreshed on Match / Apply — not live formulas); Bank light-red highlights match Summary missing data rows; Expenses by Category Totals are `SUMIF`-style formulas when filled; missing expense/revenue rows; Type mismatches; pie created or updated in place.
 
 ## 5. Final step: hand back to the user
 
@@ -289,4 +296,4 @@ If there are **no** missing invoices, say so and skip the supply/re-run ask.
 
 ### Sheet edits
 
-Tell the operator: they may update Category names, Category Type, Counterparty names, or tick Summary **No Invoice Needed** / **Personal Expense**; when finished, say so in chat (or ask to **Apply spreadsheet updates** — [`apply-spreadsheet-updates.md`](apply-spreadsheet-updates.md)) so checkbox marks and mappings stay consistent and Summary formulas / highlights refresh. Re-run **Match invoices** when they have new invoice files to attach.
+Tell the operator: they may update Category names, Category Type, Counterparty names, or tick Summary **No Invoice Needed** / **Personal Expense**; when finished, say so in chat (or ask to **Apply spreadsheet updates** — [`apply-spreadsheet-updates.md`](apply-spreadsheet-updates.md)) so checkbox marks and mappings stay consistent and Summary missing lists / Expenses by Category formulas / highlights refresh. Re-run **Match invoices** when they have new invoice files to attach.
