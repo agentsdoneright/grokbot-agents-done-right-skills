@@ -96,7 +96,6 @@ Session sent includes recon revenue EMLs **plus**:
 - [ ] Northpeak Systems (`DC-2403`, `$1250.00`) appears on **Unpaid Revenue Invoices** as report **`unpaid`** (outside 10 working-day revenue grace); sheet Status `unpaid`; Reminder Sent unchecked; Date Reminder Sent blank; Invoice link under month Revenue when uploaded
 - [ ] Unpaid Expense / Unpaid Revenue blocks kept (title/headers); Invoice links filename-labeled
 - [ ] Unpaid data cells Arial 10 regular with white / none background; exactly one blank row between last Unpaid Expense data row and Unpaid Revenue title
-- [ ] Checkbox date-stamp Apps Script ensured (or failure reported with static-date backstop)
 
 ---
 

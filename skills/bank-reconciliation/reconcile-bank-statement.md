@@ -1,8 +1,8 @@
 ---
 name: Reconcile Bank Statement
-version: 1.1.0
+version: 1.1.2
 description: >-
-  Version 1.1.0. Use when the user wants to reconcile a bank statement in one go
+  Version 1.1.2. Use when the user wants to reconcile a bank statement in one go
   (Reconcile Bank Statement, monthly reconcile, full bank reconciliation): run
   Import bank CSV, then Categorise bank data, then Match invoices, then Find
   Unpaid Invoices on the same month sheet. Does not stage test fixtures — for
@@ -19,8 +19,8 @@ Thin wrapper: run these skills **in order** on the same statement month. Read ea
 3. [`match-invoices.md`](match-invoices.md) — expense/revenue matching + Summary + handback  
 4. [`../unpaid-invoices/unpaid-invoices.md`](../unpaid-invoices/unpaid-invoices.md) — Unpaid Expense / Unpaid Revenue Summary tables  
 
-Post a short milestone in chat after each step (sheet link, row counts / matches as that skill requires). Do not invent amounts or invoices.
+**Milestones (required):** after **each** of the four steps completes — before starting the next — follow [`rules/action-recording/action-recording.md`](../../rules/action-recording/action-recording.md) **Milestones (progress + flush)** (flush pending action logs to JSONL and, when `{logging.destination}` is `disk_and_sheet`, the Logs Sheet; emit a short `milestone` label such as `import_complete`), then post a short progress line in chat (sheet link + that step’s counts / matches). Do **not** silence progress until the final summary. Do not invent amounts or invoices.
 
-**Operator tone:** keep the final handback non-technical. Do **not** mention Apps Script, `.gs` files, or paste-into-Extensions instructions when Import section 1b found the checkbox script already present (or fixed it silently). Include unpaid counts / unpaid table highlights from step 4 in the final summary.
+**Operator tone:** keep the final handback non-technical. Do **not** mention Apps Script or `.gs` files. Include unpaid counts / unpaid table highlights from step 4 in the final summary.
 
 If `{workspace.local_path}/bookkeeping-test-session.yaml` is already `active`, leave it for the child skills; do not rewrite phases here.

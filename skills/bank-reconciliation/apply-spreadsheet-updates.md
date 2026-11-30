@@ -1,8 +1,8 @@
 ---
 name: Apply spreadsheet updates
-version: 1.1.2
+version: 1.1.3
 description: >-
-  Version 1.1.2. Use when the user says they have updated the categories or
+  Version 1.1.3. Use when the user says they have updated the categories or
   spreadsheet, finished editing the reconciliation spreadsheet, wants to sync
   mappings, apply spreadsheet updates, or update mappings after manual sheet
   changes: read passive Missing Expense / Missing Revenue checkbox marks (No
@@ -146,6 +146,8 @@ Rows that received §2 notes or Personal Expense category (or any Bank row alrea
 Do **not** re-run full email/Unfiled invoice matching in this skill unless the operator also asked to match invoices.
 
 ## 8. Report and stop
+
+Before the operator-facing report: flush action logs per [`rules/action-recording/action-recording.md`](../../rules/action-recording/action-recording.md) **Milestones (progress + flush)** (`apply_complete`), then post the report in chat.
 
 In plain language (no Apps Script / `.gs` talk):
 

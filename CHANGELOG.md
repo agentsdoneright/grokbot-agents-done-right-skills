@@ -10,6 +10,23 @@ in frontmatter (and the same value at the start of its `description`).
 
 ## [Unreleased]
 
+### Action recording (1.4.0) / milestone progress
+
+- Major skill milestones must flush pending action logs to local JSONL and (when
+  `disk_and_sheet`) the Logs Sheet, emit a short `milestone` event, then post
+  operator-visible chat progress. End-of-turn / end-of-run-only Sheet batching
+  for completed milestones is disallowed.
+- Reconcile Bank Statement **1.1.2**, test orchestrators **1.3.2**, Guided Demo
+  **1.3.1**, and child skills Import **1.2.3** / Categorise **1.0.3** / Match
+  **1.2.3** / Apply **1.1.3** / Find Unpaid **1.6.5** require Report-section
+  milestone flush + chat.
+
+### Import bank CSV (1.2.2) / Find Unpaid Invoices (1.6.4) / Reconcile Bank Statement (1.1.1)
+
+- Removed runtime Apps Script ensure/install steps. Drive copies of the shared
+  template already carry the bound Paid / Reminder Sent script; agents assume it
+  is present and do not inspect or replace it on Import or Find Unpaid runs.
+
 ### Bookkeeping Guided Demo (1.3.0) / test fixtures
 
 - Phase 1 / Phase 3 bank CSVs add **Metro Parking** (`METRO PARKING *PMT`,

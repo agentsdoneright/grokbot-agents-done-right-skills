@@ -1,5 +1,5 @@
 ---
-version: 1.3.0
+version: 1.4.0
 ---
 # Action recording
 
@@ -17,7 +17,7 @@ Read `config/profile.yaml` for `{workspace.local_path}`, `{drive.*}`, `{logging.
 | `disk` | Local JSONL only |
 | `disk_and_sheet` | Local JSONL and a daily Google Sheet under Logs |
 
-If `{logging.destination}` is missing, treat it as `disk_and_sheet` (same as `config/profile.example.yaml`). If it is `off`, skip the rest of this rule.
+If `{logging.destination}` is missing, treat it as `disk_and_sheet` (same as `config/profile.example.yaml`). If it is `off`, skip recording and log-flush steps below — skills must still post **chat** milestones (this rule does not suppress operator-facing progress).
 
 ## When to record
 
@@ -25,7 +25,25 @@ If `{logging.destination}` is missing, treat it as `disk_and_sheet` (same as `co
 
 **Do not** apply this rule to ordinary general-purpose chat, Quick start / bootstrap alone, Customizable setup alone, or other work that is not driven by a file under `skills/` — even though this file sits under `rules/`.
 
-When destination is `off`, skip recording even during skill runs.
+When destination is `off`, skip recording even during skill runs (chat milestones still apply via the active skill).
+
+## Milestones (progress + flush)
+
+**Major milestones** are:
+
+- Completion of each **child skill** in an orchestrator (e.g. Import → Categorise → Match → Find Unpaid)
+- Completion of a standalone skill’s **Report** / handback step (and any other top-level numbered work section the skill marks as a progress point)
+- Explicit Report / staging-complete steps in test or guided-demo orchestrators
+
+At every major milestone:
+
+1. If `{logging.destination}` is not `off`:
+   1. Append any still-buffered action events to local JSONL (if not already written). Destination `disk` or `disk_and_sheet`.
+   2. If `disk_and_sheet`, append those pending rows to that day’s Action Log Sheet **before** moving on.
+   3. Emit one sanitized `milestone` event: `outcome`, `guidance`, and a short label such as `import_complete` / `categorise_complete` / `phase1_staged` — **no** free-text chat body (see Sanitization). Write that event to JSONL and, when enabled, the Sheet with the flush.
+2. Then post the operator-facing progress message in chat (per the active skill). Do **not** wait until the whole multi-skill run finishes to show progress.
+
+Agents may buffer Sheet rows only **within** a milestone phase. They **must not** wait until the whole multi-skill run or the whole turn finishes to write JSONL or Sheet rows for completed milestones.
 
 ## Guidance provenance (every event)
 
@@ -45,6 +63,7 @@ When several skills/rules apply, use the primary one driving the action.
 - Shell: secret-scrubbed command string, exit/outcome — strip tokens, passwords, API keys
 - Browser: `scheme://host/path` plus page title — **strip query strings and credentials**
 - Computer use: action count, screenshot count, duration — **no screenshots, clicks, or typed text**
+- Milestone: short label (e.g. `import_complete`) — **no** chat message body
 
 **Never store:** tool arguments, file paths, message content, screenshots, clicks, typed text, credentials, or URLs with query/fragment secrets.
 
@@ -86,7 +105,7 @@ Example event:
 }
 ```
 
-Map the same fields into the Sheet columns from the template (see below).
+Map the same fields into the Sheet columns from the template (see below). For `milestone` events, put the short label in `tool_name` (or leave tool columns blank and rely on `event` = `milestone` plus guidance) — keep columns aligned with the template; do not add free-text chat.
 
 ## Google Sheet — only when `{logging.destination}` is `disk_and_sheet`
 
@@ -107,7 +126,7 @@ If `disk_and_sheet`:
 
 | ts | event | outcome | tool_namespace | tool_name | shell_scrubbed | browser_url | browser_title | computer_actions | computer_screenshots | computer_duration_ms | guidance_kind | guidance_id | guidance_version |
 
-5. Same sanitization as local JSONL. You may batch Sheet appends at end of turn if connector latency requires it, but do not drop events.
+5. Same sanitization as local JSONL. Flush pending Sheet rows at each **major milestone** (see Milestones above). Do not drop events. Do **not** defer completed-milestone rows until end of turn or end of a multi-skill run.
 
 ## Self-logging
 

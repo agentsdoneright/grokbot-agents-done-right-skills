@@ -1,8 +1,8 @@
 ---
 name: Bookkeeping Guided Demo
-version: 1.3.0
+version: 1.3.1
 description: >-
-  Version 1.3.0. Use when Quick start just finished and the operator agrees to a
+  Version 1.3.1. Use when Quick start just finished and the operator agrees to a
   bookkeeping demonstration, or when they ask to be guided through the sample
   bookkeeping test flow. Walks them through Reconcile Bank Statement Test,
   a sheet-edit practice (No Invoice Needed + category change via Apply
@@ -16,6 +16,8 @@ description: >-
 Coach a **new** Grok Bot operator through the **two** sample bookkeeping test bundles **in order**, with a short sheet-edit practice after the first reconcile. Read [`config/profile.yaml`](../../config/profile.yaml) and [`config/product.yaml`](../../config/product.yaml) when you need Drive paths, company name, or `{github.public_skills_repo_url}`. Ground observations in [`expected-results.md`](expected-results.md) — paraphrase for newcomers; do not dump the raw checklist.
 
 **Do not** invent amounts, invoices, or Drive links. **Do not** run a test bundle until the operator sends that prompt (or a clear equivalent). Between steps, give the exact paste text in a copyable block and **wait**. Prefer clickable choices / buttons when the platform supports them.
+
+Long demo segments inherit milestone chat progress and action-log flush from the child test/reconcile skills and [`rules/action-recording/action-recording.md`](../../rules/action-recording/action-recording.md) — you do not need to restate every coaching beat as a log milestone.
 
 ## When this skill starts
 

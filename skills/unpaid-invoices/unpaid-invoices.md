@@ -1,8 +1,8 @@
 ---
 name: Find Unpaid Invoices
-version: 1.6.3
+version: 1.6.5
 description: >-
-  Version 1.6.3. Use when the user wants to Find Unpaid Invoices — find unpaid
+  Version 1.6.5. Use when the user wants to Find Unpaid Invoices — find unpaid
   expense invoices in their inbox and unpaid revenue invoices in Sent, list
   invoices not yet settled by bank Debit/Credit on the current or previous month
   sheets, refresh Summary Unpaid Expense Invoices and Unpaid Revenue Invoices,
@@ -10,15 +10,15 @@ description: >-
   Expense Invoice grace period, Revenue Invoice grace period). Expense Status:
   Status `paid` when checkbox true, else grace pending, else unpaid; ticking Paid
   clears Note. Revenue Status via Reminder Sent then grace pending then unpaid. Paid /
-  Reminder Sent stamp Date Paid / Date Reminder Sent as static dates via Apps
-  Script — never TODAY() formulas. Formats
-  unpaid data as Arial 10 with white / none background and keeps one blank row
-  between Unpaid Expense and Unpaid Revenue. Requires Import bank CSV and
-  Categorise bank data (and usually Match invoices / Reconcile Bank Statement)
-  for the months being read. Never deletes Summary table blocks when empty —
-  keeps title/headers and clears data only. If
-  `{workspace.local_path}/bookkeeping-test-session.yaml` is active, use that
-  session’s today and fixture inbox/sent EMLs instead of Gmail.
+  Reminder Sent stamp Date Paid / Date Reminder Sent as static dates via the
+  sheet’s bound Apps Script (copied with the template) — never TODAY() formulas.
+  Do not inspect or install Apps Script at runtime. Formats unpaid data as Arial
+  10 with white / none background and keeps one blank row between Unpaid Expense
+  and Unpaid Revenue. Requires Import bank CSV and Categorise bank data (and
+  usually Match invoices / Reconcile Bank Statement) for the months being read.
+  Never deletes Summary table blocks when empty — keeps title/headers and clears
+  data only. If `{workspace.local_path}/bookkeeping-test-session.yaml` is active,
+  use that session’s today and fixture inbox/sent EMLs instead of Gmail.
 ---
 # Find Unpaid Invoices
 
@@ -68,20 +68,6 @@ Session setup is owned by [`skills/bookkeeping-test/bookkeeping-test.md`](../boo
 2. At least one of **current calendar month** or **previous calendar month** reconciliation sheets exists on Drive (named from `{drive.sheet_title_pattern}`), with categorised Debit/Credit rows. If **neither** exists, **stop** and tell the operator to run Import bank CSV and Categorise bank data first. When a test session is active, that means the Nov 2024 sheet from those skills after Test Phase 1 (and after Phase 3 re-import when settling Cobalt / Northpeak).
 3. Scope is **expense (inbox) and revenue (Sent)**. Fill both unpaid Summary blocks as described below.
 
-## 0. Ensure checkbox date-stamp Apps Script (quiet unless broken)
-
-Paid / Reminder Sent must stamp **Date Paid** / **Date Reminder Sent** as **static** dates on click (not `TODAY()` formulas). Agent source of truth — **both** files under [`skills/bank-reconciliation/scripts/`](../bank-reconciliation/scripts/) (`summary-on-edit.gs`, `unpaid-checkbox-dates.gs`). Maintainers: [`scripts/README.md`](../bank-reconciliation/scripts/README.md). Missing Expense / Missing Revenue checkboxes are passive — do **not** reinstall personal/no-invoice script files.
-
-Drive copies of `{templates.reconciliation_sheet_id}` only mirror the template’s bound project. A project that only has `function myFunction() {}` is **broken** — replace it. Import **section 1b** should already have checked this; verify again here.
-
-On every unpaid run against the target workbook (after it is a **native Google Sheet**):
-
-1. Read those `.gs` files from the repo.
-2. If the bound project already has working `onEdit` (dispatcher calling unpaid only) + `handleUnpaidCheckboxEdit_` / `setDateDmmm_` / Paid and Reminder Sent behavior: **leave it**. Say **nothing** about scripts in chat. Remove leftover personal/no-invoice script files if present.
-3. If missing/outdated (no project, empty, only `myFunction`, still dispatching personal/no-invoice handlers, missing unpaid functions, or still hardcoding `Config!B1`/`B2`/`B3` instead of looking up **Today** / grace labels): create or **replace** both files via Apps Script API / `clasp` / editor write so they match the repo; delete obsolete personal/no-invoice files. Do this silently when you can. Expected unpaid behavior: Paid → Date Paid + clear Note + Status `paid`; Reminder Sent → Date Reminder Sent; stamps `d-mmm` from the Config **Today** label when set, else sheet calendar today.
-4. If install/update fails: rely on the **safety backstop** in section 8. In the operator report use **plain language only** (e.g. “If ticking Paid doesn’t fill in the date, tell me and I’ll help”). **Never** tell the operator to open Apps Script, paste a `.gs` file, or look under `skills/…`. Do not invent a `TODAY()` formula as a substitute.
-5. Maintainers (not operator chat): after fixing a month sheet, also update the shared template for `{templates.reconciliation_sheet_version}` at `{templates.reconciliation_sheet_url}` (inside `{templates.reconciliation_version_folder_id}`) so the next new-month copy is not blank.
-
 ## 1. Resolve months, sheets, and email window
 
 - **Today** = the run date in the operator’s locale (calendar date), unless a test session sets `today`.
@@ -95,7 +81,7 @@ On every unpaid run against the target workbook (after it is a **native Google S
 - **Target workbook** for Summary writes and Expenses / Revenue uploads: the **most recent available** month sheet (prefer current month when it exists).
 - Ensure `{drive.expenses_folder}` and `{drive.revenue_folder}` exist **inside that spreadsheet’s month folder** (create once if missing).
 - Ensure the target workbook has a **Config** tab and write today / expense grace / revenue grace into the **value cells beside those labels** (see Config table above) before Status formulas are written.
-- Run **section 0** (ensure Apps Script) on the target workbook.
+- Assume the workbook’s bound Apps Script (Paid / Reminder Sent date stamps) came with the template Drive copy — do **not** inspect, install, or replace it.
 
 ## 2. Read existing Unpaid Expense and Unpaid Revenue rows (if any)
 
@@ -296,6 +282,8 @@ Match invoices owns Missing / Expenses-by-Category Summary updates; **this skill
 
 ## 9. Report (chat)
 
+Before the operator-facing report: flush action logs per [`rules/action-recording/action-recording.md`](../../rules/action-recording/action-recording.md) **Milestones (progress + flush)** (`unpaid_complete`), then post the report in chat.
+
 Include:
 
 - Target sheet link and which month sheets were read; note any missing month.
@@ -303,6 +291,6 @@ Include:
 - Expense counts: **settled**, **pending** (grace), **`paid`** (checkbox, awaiting bank), **unpaid**.
 - Revenue counts: **settled**, **pending** (grace), **Reminder Sent**, **unpaid**.
 - Lists for unpaid vs pending / paid / Reminder Sent: Date, Counterparty, Amount, Ref, Paid or Reminder Sent, and sheet Status / date columns (formula results / static dates).
-- In plain language: after paying a vendor, tick **Paid**; after chasing a client, tick **Reminder Sent**. Rows drop when the matching bank line appears and this skill is re-run. Do **not** mention Apps Script or `.gs` files when section 0 found them already correct (or you fixed them silently). Only if install failed: one plain line that dates may not auto-fill on tick and they can ask for help — no technical paths.
+- In plain language: after paying a vendor, tick **Paid**; after chasing a client, tick **Reminder Sent**. Rows drop when the matching bank line appears and this skill is re-run. Keep the handback non-technical — do **not** mention Apps Script or `.gs` files.
 - Month `{drive.expenses_folder}` / `{drive.revenue_folder}` links and filename-labeled Invoice links.
 - When a test session is active, confirm Gmail was not used and the transactions tab was not modified by this skill.
