@@ -1,8 +1,8 @@
 ---
 name: Match invoices
-version: 1.2.3
+version: 1.2.4
 description: >-
-  Version 1.2.3. Use when the user wants to match paid invoices to bank statement
+  Version 1.2.4. Use when the user wants to match paid invoices to bank statement
   rows in their Google Sheets reconciliation workbook: Unfiled Drive folders
   first (Source=Drive), then email (Source=Email), then Manual chat uploads
   (Source=Manual) for expense Debits and revenue Credits. Fill the Summary tab
@@ -266,11 +266,15 @@ Keep **one** embedded pie chart on the Summary tab titled **Expenses by Category
 
 ### Report (Summary)
 
-Before the operator-facing report: flush action logs per [`rules/action-recording/action-recording.md`](../../rules/action-recording/action-recording.md) **Milestones (progress + flush)** (`match_complete`), then post the report in chat.
+**Nested** (invoked by Reconcile / a test orchestrator that continues): skip chat Report and §5 handback; optional `match_complete` milestone to local JSONL only; continue to the parent’s next step (still complete Summary work above).
+
+**Standalone** (this skill is the top-level request): flush the Logs Sheet once per [`rules/action-recording/action-recording.md`](../../rules/action-recording/action-recording.md) (JSONL already written live), then post the report in chat.
 
 Include: locations used; for **each** Summary block whether **filled** or left **empty** (headers only — never deleted); empty unpaid shells left intact; row **inserts** used; exactly one blank row between each stacked Summary table (Missing Expense → Missing Revenue → Unpaid Expense → Unpaid Revenue); Summary data cells Arial 10 regular with white / none background; Bank light-red highlights match Summary missing data rows; Expenses by Category Totals are `SUMIF`-style formulas when filled; missing expense/revenue rows; Type mismatches; pie created or updated in place.
 
 ## 5. Final step: hand back to the user
+
+Skip this entire section when **nested**. When **standalone**:
 
 ### Missing invoices (required when any remain)
 

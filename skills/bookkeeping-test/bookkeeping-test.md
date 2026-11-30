@@ -1,8 +1,8 @@
 ---
 name: Bookkeeping test
-version: 1.2.0
+version: 1.2.1
 description: >-
-  Version 1.2.0. Use when the user wants to stage bookkeeping test fixtures only
+  Version 1.2.1. Use when the user wants to stage bookkeeping test fixtures only
   (phase 1 / 2 / 3), or debug sample data setup. Preferred operator entry points
   are the bundles: Reconcile Bank Statement Test (Phases 1+2) and Update Bank
   Statement Test. Find Unpaid Invoices Test remains for Phase 2 alone. This skill

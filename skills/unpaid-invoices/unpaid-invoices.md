@@ -1,8 +1,8 @@
 ---
 name: Find Unpaid Invoices
-version: 1.6.5
+version: 1.6.6
 description: >-
-  Version 1.6.5. Use when the user wants to Find Unpaid Invoices — find unpaid
+  Version 1.6.6. Use when the user wants to Find Unpaid Invoices — find unpaid
   expense invoices in their inbox and unpaid revenue invoices in Sent, list
   invoices not yet settled by bank Debit/Credit on the current or previous month
   sheets, refresh Summary Unpaid Expense Invoices and Unpaid Revenue Invoices,
@@ -282,7 +282,9 @@ Match invoices owns Missing / Expenses-by-Category Summary updates; **this skill
 
 ## 9. Report (chat)
 
-Before the operator-facing report: flush action logs per [`rules/action-recording/action-recording.md`](../../rules/action-recording/action-recording.md) **Milestones (progress + flush)** (`unpaid_complete`), then post the report in chat.
+**Nested** (invoked by Reconcile / a test orchestrator that continues): skip chat Report; optional `unpaid_complete` milestone to local JSONL only; continue to the parent’s final handback.
+
+**Standalone** (this skill is the top-level request): flush the Logs Sheet once per [`rules/action-recording/action-recording.md`](../../rules/action-recording/action-recording.md) (JSONL already written live), then post the report in chat.
 
 Include:
 

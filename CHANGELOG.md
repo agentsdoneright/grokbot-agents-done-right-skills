@@ -10,16 +10,26 @@ in frontmatter (and the same value at the start of its `description`).
 
 ## [Unreleased]
 
-### Action recording (1.4.0) / milestone progress
+### Action recording (1.5.0) / deferred Sheet flush
 
-- Major skill milestones must flush pending action logs to local JSONL and (when
-  `disk_and_sheet`) the Logs Sheet, emit a short `milestone` event, then post
-  operator-visible chat progress. End-of-turn / end-of-run-only Sheet batching
-  for completed milestones is disallowed.
-- Reconcile Bank Statement **1.1.2**, test orchestrators **1.3.2**, Guided Demo
-  **1.3.1**, and child skills Import **1.2.3** / Categorise **1.0.3** / Match
-  **1.2.3** / Apply **1.1.3** / Find Unpaid **1.6.5** require Report-section
-  milestone flush + chat.
+- Local JSONL appends happen as each action occurs. When
+  `disk_and_sheet`, the Logs Action Log Sheet is flushed **once** at the end of
+  the outermost skill run (before the final handback) — not after each child or
+  staging step. Mid-run chat handoffs for progress/logging are not required.
+- Reconcile Bank Statement **1.1.3**, test orchestrators **1.3.3**, Guided Demo
+  **1.3.2**, and child skills Import **1.2.4** / Categorise **1.0.4** / Match
+  **1.2.4** / Apply **1.1.4** / Find Unpaid **1.6.6**: continuous nested runs;
+  nested children skip chat Report; standalone skills flush Sheet once at their
+  own Report.
+
+### Spreadsheet Config by label (rule 1.0.0) / Bookkeeping test (1.2.1)
+
+- New standing rule `rules/spreadsheet-config-by-label.md`: resolve Config and
+  similar sheet settings by column-A label (tables by header/title), never by
+  fixed cell addresses; absolute `Config!$B$n` only after label lookup at write
+  time.
+- `expected-results.md` Phase 2 / Phase 3 Config and Lumen grace checks use
+  **label = value** (Today / expense grace / revenue grace), not `B2`/`B3`.
 
 ### Import bank CSV (1.2.2) / Find Unpaid Invoices (1.6.4) / Reconcile Bank Statement (1.1.1)
 

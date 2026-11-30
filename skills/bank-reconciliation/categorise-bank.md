@@ -1,8 +1,8 @@
 ---
 name: Categorise bank data
-version: 1.0.3
+version: 1.0.4
 description: >-
-  Version 1.0.3. Use when the user wants to categorise bank transactions already
+  Version 1.0.4. Use when the user wants to categorise bank transactions already
   imported into their Google Sheets reconciliation workbook: fill Date,
   Counterparty, Category, Credit, and Debit from the raw CSV columns, seed
   Categories (including Type and Invoice Required default true) and Counterparty
@@ -63,7 +63,10 @@ Skip writing a row when the same key already exists (month-2 copies already have
 
 - Read back the filled range: the row count should match the CSV, dates should display as d-mmm, and SUM(Credit) and SUM(Debit) should equal the CSV's total in and total out.
 - Confirm the four reference tabs from section 3 have data rows consistent with Bank (not header-only after a first fill).
-- Before the operator-facing report: flush action logs per [`rules/action-recording/action-recording.md`](../../rules/action-recording/action-recording.md) **Milestones (progress + flush)** (`categorise_complete`), then post the report in chat.
+**Nested** (invoked by Reconcile / a test orchestrator that continues): skip chat Report and the Match-next suggestion; optional `categorise_complete` milestone to local JSONL only; continue to the parent’s next step.
+
+**Standalone** (this skill is the top-level request): after verify, flush the Logs Sheet once per [`rules/action-recording/action-recording.md`](../../rules/action-recording/action-recording.md) (JSONL already written live), then post the report in chat:
+
 - Report the file link, the totals, the category counts, that the reference tabs were seeded or updated for new counterparties, and any guesses (new counterparties, unsure categories).
 - Suggest running **Match invoices** ([`match-invoices.md`](match-invoices.md)) when the operator wants invoice matching / Summary.
 

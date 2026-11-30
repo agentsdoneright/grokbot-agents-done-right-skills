@@ -1,5 +1,5 @@
 ---
-version: 1.4.0
+version: 1.5.0
 ---
 # Action recording
 
@@ -17,7 +17,7 @@ Read `config/profile.yaml` for `{workspace.local_path}`, `{drive.*}`, `{logging.
 | `disk` | Local JSONL only |
 | `disk_and_sheet` | Local JSONL and a daily Google Sheet under Logs |
 
-If `{logging.destination}` is missing, treat it as `disk_and_sheet` (same as `config/profile.example.yaml`). If it is `off`, skip recording and log-flush steps below — skills must still post **chat** milestones (this rule does not suppress operator-facing progress).
+If `{logging.destination}` is missing, treat it as `disk_and_sheet` (same as `config/profile.example.yaml`). If it is `off`, skip recording and Sheet flush below — skills still post their **final** chat handback only (this rule does not invent mid-run progress).
 
 ## When to record
 
@@ -25,25 +25,27 @@ If `{logging.destination}` is missing, treat it as `disk_and_sheet` (same as `co
 
 **Do not** apply this rule to ordinary general-purpose chat, Quick start / bootstrap alone, Customizable setup alone, or other work that is not driven by a file under `skills/` — even though this file sits under `rules/`.
 
-When destination is `off`, skip recording even during skill runs (chat milestones still apply via the active skill).
+When destination is `off`, skip recording even during skill runs (final chat handback still applies via the active skill).
 
-## Milestones (progress + flush)
+## Disk vs Sheet timing
 
-**Major milestones** are:
+### Local JSONL — write as actions happen
 
-- Completion of each **child skill** in an orchestrator (e.g. Import → Categorise → Match → Find Unpaid)
-- Completion of a standalone skill’s **Report** / handback step (and any other top-level numbered work section the skill marks as a progress point)
-- Explicit Report / staging-complete steps in test or guided-demo orchestrators
+When destination is `disk` or `disk_and_sheet`, append each sanitized event to local JSONL **immediately** after the action (no end-of-run batching for disk).
 
-At every major milestone:
+Optional short `milestone` events (e.g. `import_complete` / `phase1_staged`) may be written to JSONL when a child or staging step completes — metadata only, **no** free-text chat body. They do **not** trigger a Sheet flush or a chat handoff.
 
-1. If `{logging.destination}` is not `off`:
-   1. Append any still-buffered action events to local JSONL (if not already written). Destination `disk` or `disk_and_sheet`.
-   2. If `disk_and_sheet`, append those pending rows to that day’s Action Log Sheet **before** moving on.
-   3. Emit one sanitized `milestone` event: `outcome`, `guidance`, and a short label such as `import_complete` / `categorise_complete` / `phase1_staged` — **no** free-text chat body (see Sanitization). Write that event to JSONL and, when enabled, the Sheet with the flush.
-2. Then post the operator-facing progress message in chat (per the active skill). Do **not** wait until the whole multi-skill run finishes to show progress.
+### Google Sheet — once at end of outermost run
 
-Agents may buffer Sheet rows only **within** a milestone phase. They **must not** wait until the whole multi-skill run or the whole turn finishes to write JSONL or Sheet rows for completed milestones.
+When destination is `disk_and_sheet`, **buffer** Sheet rows in memory while the run is in progress. Append all pending rows to that day’s Action Log Sheet in **one** flush at the end of the **outermost** active skill run — immediately **before** the final operator-facing chat handback.
+
+Do **not** flush the Sheet after each child skill, staging step, or mid-run milestone. Do not split a multi-step run into chat handoffs just to update logs or post progress.
+
+When destination is `disk`, never create or update Drive Logs folders or Sheets.
+
+### Chat
+
+This rule does **not** require mid-run progress messages. Operator-facing updates are owned by the active skill (final handback for orchestrators; Report only when a skill is the top-level request — see each skill).
 
 ## Guidance provenance (every event)
 
@@ -116,17 +118,18 @@ If `{logging.destination}` is `disk`, write local JSONL only; do **not** create 
 If `disk_and_sheet`:
 
 1. Ensure `{drive.root_path}/{drive.logs_folder}/{drive.year_folder_pattern}/{drive.month_folder_pattern}/` exists.
-2. **One workbook per day.** On the first action of that UTC day:
+2. **One workbook per day.** On the first action of that UTC day that needs a Sheet row:
    - Upload a **copy** of `rules/action-recording/Action_Log.xlsx` into that month’s Logs folder.
    - Rename the Drive file to `{YYYY-MM-DD}_Action_Log` (or `{YYYY-MM-DD}_{company.name}_Action_Log`).
    - Convert that `.xlsx` to a **native Google Sheet** so Sheets tools can edit it.
    - Keep the template’s header row and formatting; do not create a blank sheet from scratch.
-3. Later events the same day: append rows to that day’s Sheet. A new day → a new workbook from a fresh template copy (and a new month folder when the month changes).
+   - Workbook creation may happen at end-of-run flush if no Sheet existed yet; JSONL has already been written live.
+3. Later events the same day: append rows to that day’s Sheet (at the single end-of-run flush). A new day → a new workbook from a fresh template copy (and a new month folder when the month changes).
 4. Append one data row per event under the existing headers (do not duplicate the header row). Columns match the template:
 
 | ts | event | outcome | tool_namespace | tool_name | shell_scrubbed | browser_url | browser_title | computer_actions | computer_screenshots | computer_duration_ms | guidance_kind | guidance_id | guidance_version |
 
-5. Same sanitization as local JSONL. Flush pending Sheet rows at each **major milestone** (see Milestones above). Do not drop events. Do **not** defer completed-milestone rows until end of turn or end of a multi-skill run.
+5. Same sanitization as local JSONL. **Flush all pending Sheet rows once** at the end of the outermost skill run (see **Disk vs Sheet timing**). Do not drop events. Do not flush after each child skill or staging step.
 
 ## Self-logging
 

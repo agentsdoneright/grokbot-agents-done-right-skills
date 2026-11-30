@@ -6,11 +6,12 @@ This repo holds **optional** bookkeeping skills (bank reconciliation, Drive / Sh
 
 **All agents must follow every file under [`rules/`](rules/).** These are standing requirements for this workspace, not optional and not limited to skill runs. Read and obey them whenever this `AGENTS.md` applies:
 
-- [`rules/action-recording/action-recording.md`](rules/action-recording/action-recording.md) — while a skill under `skills/` is active, record sanitized action metadata unless `{logging.destination}` is `off` (`disk` = local JSONL; `disk_and_sheet` = local + Drive Logs Sheet from `rules/action-recording/Action_Log.xlsx`). Does **not** apply to ordinary chat or Quick start alone.
+- [`rules/action-recording/action-recording.md`](rules/action-recording/action-recording.md) — while a skill under `skills/` is active, record sanitized action metadata unless `{logging.destination}` is `off` (`disk` = local JSONL as actions happen; `disk_and_sheet` = same JSONL plus one Logs Sheet flush at end of the outermost skill run from `rules/action-recording/Action_Log.xlsx`). Does **not** apply to ordinary chat or Quick start alone.
 - [`rules/sync-to-repo.md`](rules/sync-to-repo.md) — when and how to save skill/rule/config changes
 - [`rules/tutorial-workspace.md`](rules/tutorial-workspace.md) — local staging under `{workspace.local_path}/` and Drive Accounts/Logs layout
 - [`rules/generalise-skills.md`](rules/generalise-skills.md) — keep tenant values in profile/product config; version skills and rules
 - [`rules/custom-source-of-truth.md`](rules/custom-source-of-truth.md) — Customizable: source of truth for new/extended skills, rules, and routines is `custom/`; auto-save new custom artifacts when `{custom.auto_save_new}` is true (default)
+- [`rules/spreadsheet-config-by-label.md`](rules/spreadsheet-config-by-label.md) — resolve Config and similar sheet settings by column-A label (and tables by header/title), never by fixed cell addresses
 
 Also obey any mirrored overrides under [`custom/rules/`](custom/rules/) when present — **custom wins** on conflict with stock `rules/`.
 
@@ -45,7 +46,7 @@ When a skill is active, use these from the profile:
 - Local staging: `{workspace.local_path}`
 - Repo setup: `{repo.setup}` (`quick_start` or `customizable`)
 - Custom overlays: `{custom.auto_save_new}` (`true` by default — missing key means true). Operator may change it in plain language (e.g. “turn off auto-save for new custom skills”); update `config/profile.yaml` only — never commit the profile.
-- Tone for skill work: concise, milestone updates on long jobs, no invented numbers or invoices
+- Tone for skill work: concise; long multi-step skill runs stay quiet until the final handback (no mid-run step handoffs); no invented numbers or invoices
 - Statement CSV path: `{drive.root_path}/{drive.accounts_folder}/{drive.year_folder_pattern}/{drive.extracts_folder}/{drive.month_folder_pattern}/` (fill `{YYYY}` / `{YYYYMM}` from the statement month)
 
 ## Quick start initiation
@@ -166,7 +167,7 @@ When the operator asks to run a skill (e.g. bank reconciliation):
 1. Confirm Quick start (or Customizable) is verified; if not, run Quick start initiation first.
 2. Read `config/profile.yaml`, `config/product.yaml` when the skill needs `{docs.*}` / `{github.*}` / `{templates.*}`, and the matching stock file under `skills/`. Then, if a mirrored file exists under `custom/skills/` (same relative path, e.g. `custom/skills/bank-reconciliation/match-invoices.md`), read it too and **apply it on top** — custom instructions win on conflict; otherwise follow the stock skill. If only a custom skill exists (brand-new), use that alone.
 3. Keep obeying all of [`rules/`](rules/) (see **Rules (global)** above), plus any mirrored [`custom/rules/`](custom/rules/) overrides (custom wins); load profile values the skill needs.
-4. Use Drive / Sheets connectors for `{company.name}` as `{google_account}` as the skill requires. Use Gmail only when the skill needs **live** email search and no bookkeeping test session is active — before the first Gmail call, probe the connector; if it fails, explain how to grant access in plain language and **stop that email path** (do not invent matches). Keep `{operator.first_name}` posted at milestones during heavy work.
+4. Use Drive / Sheets connectors for `{company.name}` as `{google_account}` as the skill requires. Use Gmail only when the skill needs **live** email search and no bookkeeping test session is active — before the first Gmail call, probe the connector; if it fails, explain how to grant access in plain language and **stop that email path** (do not invent matches). On long multi-step runs, keep going quietly and address `{operator.first_name}` in the final handback (not after each child step).
 
 ## Custom overlays (`custom/`)
 

@@ -1,8 +1,8 @@
 ---
 name: Import bank CSV
-version: 1.2.3
+version: 1.2.4
 description: >-
-  Version 1.2.3. Use when the user wants to import or paste the latest bank
+  Version 1.2.4. Use when the user wants to import or paste the latest bank
   statement CSV into their Google Sheets reconciliation workbook: prepare the
   month Drive folders, create each new month sheet by Drive-copying the
   version-matched shared template (`{templates.reconciliation_sheet_version}` /
@@ -67,7 +67,10 @@ If no active session file, resolve the statement month from the operator (or las
 
 ## 4. Report and stop
 
-- Before the operator-facing report: flush action logs per [`rules/action-recording/action-recording.md`](../../rules/action-recording/action-recording.md) **Milestones (progress + flush)** (`import_complete`), then post the report in chat.
+**Nested** (invoked by Reconcile / a test orchestrator that continues): skip chat Report and the “run Categorise next” line; optional `import_complete` milestone to local JSONL only; continue to the parent’s next step.
+
+**Standalone** (this skill is the top-level request): after work completes, flush the Logs Sheet once per [`rules/action-recording/action-recording.md`](../../rules/action-recording/action-recording.md) (JSONL already written live), then post the report in chat:
+
 - Report the sheet link, the Extracts CSV used, and the imported row count.
 - Confirm reconciliation columns were left untouched.
 - Keep the handback non-technical — do **not** mention Apps Script or `.gs` files.

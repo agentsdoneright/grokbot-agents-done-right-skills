@@ -1,8 +1,8 @@
 ---
 name: Apply spreadsheet updates
-version: 1.1.3
+version: 1.1.4
 description: >-
-  Version 1.1.3. Use when the user says they have updated the categories or
+  Version 1.1.4. Use when the user says they have updated the categories or
   spreadsheet, finished editing the reconciliation spreadsheet, wants to sync
   mappings, apply spreadsheet updates, or update mappings after manual sheet
   changes: read passive Missing Expense / Missing Revenue checkbox marks (No
@@ -147,7 +147,9 @@ Do **not** re-run full email/Unfiled invoice matching in this skill unless the o
 
 ## 8. Report and stop
 
-Before the operator-facing report: flush action logs per [`rules/action-recording/action-recording.md`](../../rules/action-recording/action-recording.md) **Milestones (progress + flush)** (`apply_complete`), then post the report in chat.
+**Nested** (invoked by an orchestrator that continues): skip chat Report; optional `apply_complete` milestone to local JSONL only; continue to the parent’s next step.
+
+**Standalone** (typical — this skill is the top-level request): flush the Logs Sheet once per [`rules/action-recording/action-recording.md`](../../rules/action-recording/action-recording.md) (JSONL already written live), then post the report in chat.
 
 In plain language (no Apps Script / `.gs` talk):
 

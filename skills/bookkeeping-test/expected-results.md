@@ -87,12 +87,12 @@ Session sent includes recon revenue EMLs **plus**:
 - `skills/unpaid-invoices/test-data/emails/sent/03-northpeak-dc-2403.eml` (sent 2024-11-08)
 
 - [ ] Today treated as `2024-11-25`; `email_after` = `2024-10-01`; expense grace = 4 working days; revenue grace = 10 working days
-- [ ] Config labels: **Expense Invoice grace period (working days)** / **Revenue Invoice grace period (working days)**; `B2=4`, `B3=10`
+- [ ] Config (by column-A label, not fixed `Bn`): **Today** = `2024-11-25`; **Expense Invoice grace period (working days)** = `4`; **Revenue Invoice grace period (working days)** = `10`
 - [ ] Gmail was not used; transactions tab was **not** modified by unpaid skill
 - [ ] Recon expense EMLs settle against existing Nov Debits (not listed as unpaid)
 - [ ] Recon sent EMLs (Riverstone, Pixelforge) settle against existing Nov Credits (not listed as unpaid revenue)
 - [ ] Cobalt Mail (`CM-4418`, `$88.00`) appears on **Unpaid Expense Invoices** as report **`unpaid`** (outside grace); sheet Status formula `unpaid`; Paid unchecked; no grace Note; **Date Paid** blank (not a `TODAY()` formula)
-- [ ] Lumen Analytics (`LA-3301`, `$156.40`) appears as report **`pending`** (grace); **Note** = `Pending as invoice received less than 4 working days`; sheet Status formula `pending` (Config B2 grace); Paid unchecked
+- [ ] Lumen Analytics (`LA-3301`, `$156.40`) appears as report **`pending`** (grace); **Note** = `Pending as invoice received less than 4 working days`; sheet Status formula `pending` (Config **Expense Invoice grace period (working days)**); Paid unchecked
 - [ ] Northpeak Systems (`DC-2403`, `$1250.00`) appears on **Unpaid Revenue Invoices** as report **`unpaid`** (outside 10 working-day revenue grace); sheet Status `unpaid`; Reminder Sent unchecked; Date Reminder Sent blank; Invoice link under month Revenue when uploaded
 - [ ] Unpaid Expense / Unpaid Revenue blocks kept (title/headers); Invoice links filename-labeled
 - [ ] Unpaid data cells Arial 10 regular with white / none background; exactly one blank row between last Unpaid Expense data row and Unpaid Revenue title
@@ -120,6 +120,6 @@ Extracts contain the payment CSV (includes Cobalt Mail debit `-88.00` and Northp
 
 - [ ] Cobalt invoice **settled** (dropped from Unpaid Expense Invoices) against the new Debit
 - [ ] Northpeak invoice **settled** (dropped from Unpaid Revenue Invoices) against the new Credit
-- [ ] Lumen Analytics (`LA-3301`, `$156.40`) **still pending** (grace, unmatched); Note still the expense grace text; sheet Status formula `pending` (Config B2 grace)
+- [ ] Lumen Analytics (`LA-3301`, `$156.40`) **still pending** (grace, unmatched); Note still the expense grace text; sheet Status formula `pending` (Config **Expense Invoice grace period (working days)**)
 - [ ] Gmail not used; Find Unpaid Invoices did not invent Bank rows (Import/Categorise/Match added or updated them)
 - [ ] Unpaid Expense block kept with the Lumen row still present; Unpaid Revenue block kept (empty shell or no Northpeak row); Arial 10 white-background data; one blank row before Unpaid Revenue
