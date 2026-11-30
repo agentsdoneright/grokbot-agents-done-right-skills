@@ -5,6 +5,7 @@ Use after each **test bundle** (or after the live skills that follow a staged ph
 | Bundle | Checklist section |
 | --- | --- |
 | **Reconcile Bank Statement Test** | After Phase 1 **and** After Phase 2 (bundle stages both) |
+| **Guided demo Step 1a** (Apply spreadsheet updates) | After Apply spreadsheet updates |
 | **Find Unpaid Invoices Test** | After Phase 2 (standalone only) |
 | **Update Bank Statement Test** | After Phase 3 |
 
@@ -34,10 +35,10 @@ Reconcile Bank Statement Test also stages Phase 2 and runs Find Unpaid — use *
 
 - [ ] Four expense matches from recon inbox EMLs (Acme, Northwind, Brightline, Harbor) with **Source = `Email`**, Invoice hyperlinks (filename labels), PDFs under `{drive.expenses_folder}`
 - [ ] Two revenue matches from sent EMLs (Riverstone, Pixelforge) with **Source = `Email`**, PDFs under `{drive.revenue_folder}`
-- [ ] Unmatched expense Debits remain for Staples + City Rides (Invoice Required false / bank fee / Personal have no invoice requirement)
+- [ ] Unmatched expense Debits remain for Staples + City Rides + Metro Parking (Invoice Required false / bank fee / Personal have no invoice requirement)
 - [ ] Unmatched revenue Credit remains for Client Payment / Acme (no sent EML)
 - [ ] Gmail was not used
-- [ ] **Summary — Missing Expense Invoices** lists Staples + City Rides (formula-driven; Invoice Required false / bank fee / Personal excluded)
+- [ ] **Summary — Missing Expense Invoices** lists Staples + City Rides + Metro Parking ($15.00) (formula-driven; Invoice Required false / bank fee / Personal excluded)
 - [ ] **Summary — Missing Expense Invoices** has No Invoice Needed + Personal Expense checkbox columns (passive marks; formulas do not spill into them; applied only via Apply spreadsheet updates)
 - [ ] **Summary — Missing Revenue Invoices** lists the unmatched credit (No Invoice Needed checkbox column present; passive; not spilled into)
 - [ ] Exactly one blank row between each stacked Summary table (Missing Expense → Missing Revenue → Unpaid Expense → Unpaid Revenue); spills did not overwrite lower titles or consume gap rows
@@ -48,16 +49,28 @@ Reconcile Bank Statement Test also stages Phase 2 and runs Find Unpaid — use *
 - [ ] **Expenses by Category** Totals are live `SUMIF`-style formulas; pie chart present/updated
 - [ ] Operator handback lists remaining missing invoices and points to Summary
 
+### After Apply spreadsheet updates (guided demo Step 1a)
+
+Operator ticked **No Invoice Needed** for Metro Parking on Summary Missing Expense, changed Harbor Tools **Category** to **Office Supplies** on Bank Transactions, then ran Apply spreadsheet updates (`I have updated the spreadsheet`).
+
+- [ ] Metro Parking Bank **Notes** contain `No invoice needed (operator)`
+- [ ] Metro Parking is **not** listed on **Summary — Missing Expense Invoices**; light-red cleared on that Bank row
+- [ ] Harbor Tools Bank **Category** is **Office Supplies**
+- [ ] `Categories` includes **Office Supplies** (Type Expense) when seeded as new; counterparty mappings consistent
+- [ ] Staples + City Rides still on Missing Expense; Acme credit still on Missing Revenue
+- [ ] Gmail unused; Apply did not import CSV or search email
+
 ### After optional manual attach (guided demo Step 1b)
 
-Operator downloaded the three PDFs from `skills/bank-reconciliation/test-data/manual-invoices/` on the public repo, dropped them into chat, and re-ran Match invoices (Manual path).
+Operator downloaded the three PDFs from `skills/bank-reconciliation/test-data/manual-invoices/` on the public repo, dropped them into chat, and re-ran Match invoices (Manual path). Metro Parking is **not** in that attach set.
 
 - [ ] Staples Debit matched with **Source = `Manual`**; Invoice filename-labeled under `{drive.expenses_folder}`
 - [ ] City Rides Debit matched with **Source = `Manual`**; Invoice under Expenses
 - [ ] Acme client Credit matched with **Source = `Manual`**; Invoice under `{drive.revenue_folder}` (DC-2404)
 - [ ] **Summary — Missing Expense Invoices** no longer lists Staples or City Rides (clear data or empty under headers)
+- [ ] Metro Parking stays off Missing Expense when Notes still contain `No invoice needed (operator)`
 - [ ] **Summary — Missing Revenue Invoices** no longer lists the Acme client credit
-- [ ] Light-red highlights cleared on those three Bank rows
+- [ ] Light-red highlights cleared on those three Bank rows (Staples, City Rides, Acme)
 - [ ] Gmail still unused; files were not taken from fixture inbox/sent EMLs
 
 ---
@@ -102,6 +115,7 @@ Extracts contain the payment CSV (includes Cobalt Mail debit `-88.00` and Northp
 - [ ] Cobalt Mail Debit matched to its invoice when present in the fixture inbox / Expenses; Invoice link set on the Bank row
 - [ ] Northpeak Systems Credit matched to DC-2403 when present in sent fixtures / Revenue; Invoice link set on the Bank row when matched
 - [ ] Staples + City Rides (and unmatched Acme credit) remain missing where still unmatched; Summary refreshed with one-blank-row gaps and Arial 10 white-background data
+- [ ] Metro Parking stays off Missing Expense when Bank Notes still contain `No invoice needed (operator)` (not re-flagged)
 
 ### Find Unpaid Invoices
 

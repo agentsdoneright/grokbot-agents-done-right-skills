@@ -10,6 +10,18 @@ in frontmatter (and the same value at the start of its `description`).
 
 ## [Unreleased]
 
+### Bookkeeping Guided Demo (1.3.0) / test fixtures
+
+- Phase 1 / Phase 3 bank CSVs add **Metro Parking** (`METRO PARKING *PMT`,
+  −$15.00) as a bank-only Missing Expense (no PDF / no EML) for **No Invoice
+  Needed** practice.
+- Guided demo **Step 1a**: tick No Invoice Needed on Metro Parking, change
+  Harbor Tools Category to **Office Supplies**, then paste
+  `I have updated the spreadsheet` (Apply spreadsheet updates).
+- `expected-results.md`, Reconcile Bank Statement Test **1.3.1**, and Update
+  Bank Statement Test **1.3.1** recaps aligned with the new Missing row and
+  Apply practice.
+
 ### Docs
 
 - Added **Quick start setup** guide for new Grok Bot users (create Bot, bootstrap,

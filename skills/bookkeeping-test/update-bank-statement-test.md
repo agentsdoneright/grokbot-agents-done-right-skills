@@ -1,8 +1,8 @@
 ---
 name: Update Bank Statement Test
-version: 1.3.0
+version: 1.3.1
 description: >-
-  Version 1.3.0. Use when the user wants Update Bank Statement Test. Runs
+  Version 1.3.1. Use when the user wants Update Bank Statement Test. Runs
   bookkeeping-test Phase 3 (stage bank-statement-with-payment.csv into Extracts),
   then Import bank CSV, Categorise bank data, Match invoices, and Find Unpaid
   Invoices. Does not run Reconcile Bank Statement as a single wrapper. Requires
@@ -25,7 +25,7 @@ Session file `{workspace.local_path}/bookkeeping-test-session.yaml` must be `act
 5. **Find Unpaid Invoices** — [`../unpaid-invoices/unpaid-invoices.md`](../unpaid-invoices/unpaid-invoices.md) (Cobalt and Northpeak should settle; Lumen stays grace-pending).
 6. **Report**:
    - Share the **target reconciliation spreadsheet link** (never invent a Drive URL).
-   - Give 3–6 plain-language “look here” bullets aligned with [`expected-results.md`](expected-results.md) § After Phase 3 (e.g. Cobalt Debit + Northpeak Credit imported and matched; Cobalt dropped from Unpaid Expense; Northpeak dropped from Unpaid Revenue; Lumen still pending with grace Note; Summary refreshed; Gmail unused).
+   - Give 3–6 plain-language “look here” bullets aligned with [`expected-results.md`](expected-results.md) § After Phase 3 (e.g. Cobalt Debit + Northpeak Credit imported and matched; Cobalt dropped from Unpaid Expense; Northpeak dropped from Unpaid Revenue; Lumen still pending with grace Note; Metro Parking stays off Missing when Notes still say no invoice needed; Summary refreshed; Gmail unused).
    - Point at that checklist section for a fuller verify list.
    - Say **demo complete** for this sample path (no further test paste required). If the operator is mid–guided demo, the guided-demo skill owns finale cleanup messaging.
 
