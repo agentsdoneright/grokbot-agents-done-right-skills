@@ -10,6 +10,16 @@ in frontmatter (and the same value at the start of its `description`).
 
 ## [Unreleased]
 
+### Docs — Reconciliation demo
+
+- New **Reconciliation demo** page (`docs/reconciliation-demo.mdx`): plain-language
+  walkthrough of the sample bookkeeping demo with all attached screenshots (Drive
+  layout, Summary / Bank Transactions, hidden reference tabs and Config, sheet
+  edits, download/attach sample invoices, Update Bank Statement Test, Action Log).
+  Linked from Quick start What to do next and from the Reconciliation tutorial
+  “Try with test data” section; listed in `docs.json` / `docs/docs.json` between
+  Quick start and the live tutorial.
+
 ### Bookkeeping test — leave test mode (demo + Reconcile gate)
 
 - **Bookkeeping test (1.2.2):** documented **Leave test mode** — set session

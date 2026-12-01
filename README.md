@@ -65,7 +65,9 @@ Full skill list (including sub-skills) → [`skills/README.md`](skills/README.md
 
 ## Try with test data
 
-After Quick start finishes, the agent **offers to guide** you through a short bookkeeping demonstration using these **two** prompts. You can also paste them yourself **in order** (each stages sample data then runs the matching live skills). Do not use your live inbox CSV for these. Reconcile Bank Statement Test includes Find Unpaid Invoices (and the unpaid sample emails).
+After Quick start finishes, the agent **offers to guide** you through a short bookkeeping demonstration. Screenshot walkthrough (Drive folders, spreadsheet tabs including hidden Config / lookup sheets, download and attach sample invoices): [Reconciliation demo](docs/reconciliation-demo.mdx).
+
+You can also paste these **two** prompts yourself **in order** (each stages sample data then runs the matching live skills). Do not use your live inbox CSV for these. Reconcile Bank Statement Test includes Find Unpaid Invoices (and the unpaid sample emails).
 
 > Run Reconcile Bank Statement Test
 

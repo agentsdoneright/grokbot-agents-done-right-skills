@@ -1,0 +1,296 @@
+---
+title: "Reconciliation demo"
+description: "Practice bank reconciliation with sample data — no live bank CSV or Gmail"
+---
+
+This guide walks you through the **sample bookkeeping demo** after Quick start. You practice with fixed **November 2024** data. You do **not** need a real bank export, and the demo does **not** search or change your live Gmail.
+
+Finish [Quick start setup](./quick-start-setup) first. When you are ready for a **real** month later, use the [Reconciliation tutorial](./reconciliation-tutorial).
+
+<Note>
+  Your Bot’s exact wording may look different from these screenshots. Language-model agents sample their next words with a bit of randomness, so phrasing can vary while the steps and button choices stay the same. Treat the screenshots as examples of the flow, not a word-for-word script.
+</Note>
+
+## What you will practice
+
+In this demo you will:
+
+1. Run a full **sample reconcile** (categorise bank lines, match invoices from sample emails, fill unpaid lists)
+2. Mark a parking fee as **No Invoice Needed** and change a **Category** in the sheet
+3. Tell the Bot you updated the spreadsheet so it applies those edits
+4. **Download** three sample invoice PDFs and **attach** them in chat
+5. Run a **sample payment update** so some unpaid invoices clear
+
+## Start the demo
+
+After Quick start finishes, the Bot often offers a short demonstration. Choose **Yes, show me the demo** (or ask anytime: show the bookkeeping demo).
+
+When the Bot asks you to start, paste this exactly:
+
+```text
+Run Reconcile Bank Statement Test
+```
+
+The Bot builds a November 2024 practice spreadsheet on your Google Drive, categorises sample bank lines, matches invoices from **sample** emails (not your live inbox), and fills the Summary and unpaid tables. It then coaches a short sheet-edit practice.
+
+![Demo welcome, first reconcile command, results, and sheet-edit coaching](/docs/images/reconciliation-demo/01-demo-welcome-and-reconcile.png)
+
+<Info>
+  What the agent just did: created or filled the practice workbook, linked invoices it found in sample email, and left a few bank lines **intentionally missing** invoices so you can practice No Invoice Needed and manual attach next.
+</Info>
+
+## Where files land on Google Drive
+
+Open **Agents Done Right** on Drive. Under **Accounts** you should see a **2024** year folder for this demo.
+
+### Activity log (Logs)
+
+If you kept activity logging during Quick start, under **Agents Done Right → Logs** the agent writes an **Action Log** spreadsheet for the day. Every action the agent performs while skills run is recorded in this log spreadsheet — useful for transparency, not something you edit.
+
+![Action Log file in the Logs month folder](/docs/images/reconciliation-demo/02-logs-action-log-file.png)
+
+![Action Log sheet showing connector calls and milestones](/docs/images/reconciliation-demo/03-action-log-sheet.png)
+
+### Sample bank CSV
+
+Under **Accounts → 2024 → Extracts → Y202411**, the agent places a sample `bank-statement.csv`. That is the pretend bank export for November 2024 — you do not download or upload it yourself during the demo; the agent already imported it into the sheet.
+
+![Sample bank-statement.csv in the Extracts folder](/docs/images/reconciliation-demo/04-extracts-bank-statement-csv.png)
+
+<Note>
+  In a **live** month (not this demo), you either export the bank statement yourself and give that CSV to the agent when you run the skill, or you can automate downloading the statement **exactly into this Extracts folder** for the month so the agent can pick it up from there.
+</Note>
+
+### Month folder and practice spreadsheet
+
+Under **Accounts → 2024 → Y202411** you get:
+
+- An **Expenses** folder
+- A **Revenue** folder
+- The Google Sheet **Y202411_Demo Ltd_Reconciliation** (name includes your company from Quick start)
+
+![Month folder with Expenses, Revenue, and the reconciliation spreadsheet](/docs/images/reconciliation-demo/05-month-folder-y202411.png)
+
+### Expenses and Revenue PDFs
+
+After the first reconcile, **Expenses** holds PDFs it found attached to the sample emails and were matched for bills (and there are also some unpaid invoices that it found in the sample emails). **Revenue** holds PDFs for funds received from clients (and some invoices that were sent but remain unpaid by clients).
+
+![Expense invoice PDFs filed in the month Expenses folder](/docs/images/reconciliation-demo/06-expenses-folder-pdfs.png)
+
+![Revenue invoice PDFs filed in the month Revenue folder](/docs/images/reconciliation-demo/07-revenue-folder-pdfs.png)
+
+## Open the practice spreadsheet — day-to-day tabs
+
+Open the sheet link the Bot sends (or open **Y202411_…_Reconciliation** from the month folder).
+
+### Summary
+
+The **Summary** tab is your dashboard:
+
+- **Expenses by Category** — totals and a pie chart
+- **Missing Expense / Missing Revenue Invoices** — bank lines still without an invoice (Metro Parking, Staples, City Rides, Acme payment on purpose)
+- **Unpaid Expense / Unpaid Revenue Invoices** — bills or client invoices not yet matched to a bank payment (for example Cobalt Mail unpaid, Lumen Analytics pending, Northpeak Systems unpaid)
+
+![Summary tab after the first reconcile with missing and unpaid lists](/docs/images/reconciliation-demo/08-summary-after-reconcile.png)
+
+### Bank Transactions
+
+**Bank Transactions** has two side-by-side areas:
+
+- **Processed Transactions** (left) — cleaned Date, Counterparty, Category, Credit/Debit, VAT, Ref, Invoice link, Source, Notes
+- **Bank Extract** (right, often grey) — the raw sample bank lines the agent imported
+
+Rows highlighted in **light red** still need an invoice (or a No Invoice Needed mark). Click a blue name in the **Invoice** column to preview the PDF on Drive.
+
+![Bank Transactions with missing rows highlighted and an invoice preview](/docs/images/reconciliation-demo/09-bank-transactions-invoice-preview.png)
+
+Opening the preview fully shows a normal tax invoice (here, Pixelforge Studio). The agent read amounts like these when it filled VAT and Ref.
+
+![Pixelforge Studio invoice PDF opened from Drive](/docs/images/reconciliation-demo/10-pixelforge-invoice-pdf.png)
+
+### Counterparties
+
+An address book of vendors and clients. The agent adds rows and fills Email, Phone, Registration, and Address when it reads invoices.
+
+![Counterparties tab with contact details from invoices](/docs/images/reconciliation-demo/11-counterparties-tab.png)
+
+### Categories
+
+Allowed category names, whether each is **Expense** or **Revenue**, and whether an **Invoice Required** checkbox is ticked. Bank Fees is unchecked so the agent does not chase a fee invoice.
+
+![Categories tab with Type and Invoice Required](/docs/images/reconciliation-demo/12-categories-tab.png)
+
+## Reference and hidden tabs
+
+Some tabs stay **hidden** at first so everyday use stays simple. The agent still fills and reads them. To show every tab in Google Sheets: click the **All sheets** (hamburger) control next to the sheet tabs.
+
+![Categories tab with the All sheets menu — hidden tabs appear greyed out](/docs/images/reconciliation-demo/13-categories-all-sheets-menu.png)
+
+Unhide a tab from that menu if you want to look (right-click → Unhide, or select it from the list depending on Sheets UI). You usually do not need to edit these during the demo.
+
+### Counterparty-Match
+
+Maps messy bank text (for example `ACME CLOUD *SUB`) to a clean counterparty name (`Acme Cloud`). That is how the agent recognises merchants on the extract.
+
+![Counterparty-Match tab mapping bank merchant text to clean names](/docs/images/reconciliation-demo/14-counterparty-match-tab.png)
+
+### Counterparty-Category
+
+Maps each clean name to a category (for example Acme Cloud → Software Subscriptions). After you change a category on Bank Transactions and apply updates, this tab should stay in sync.
+
+![Counterparty-Category tab mapping names to categories](/docs/images/reconciliation-demo/15-counterparty-category-tab.png)
+
+### Email matching
+
+Rules the agent uses when searching for invoices by email: counterparty, sender address, subject keywords, and whether it expects a PDF attachment. In the demo it uses **sample** emails; for live months it can use Gmail with your permission.
+
+![Email matching tab with sender and subject keyword rules](/docs/images/reconciliation-demo/16-email-matching-tab.png)
+
+### Config
+
+Small settings the sheet and unpaid logic use:
+
+- **Version** — template version of the workbook
+- **Today** — normally blank; during the demo it is fixed (for example `25-Nov`) so unpaid “grace period” maths stay consistent
+- **Expense / Revenue Invoice grace period** — working days before an unpaid bill is treated as overdue (this is why Lumen Analytics can show as **pending**)
+
+![Config tab with Version, Today, and grace periods](/docs/images/reconciliation-demo/17-config-tab.png)
+
+## Practice sheet edits
+
+The Bot asks you to make two edits, then tell it you are done.
+
+<Steps>
+  <Step title="Mark Metro Parking as No Invoice Needed">
+    On **Summary → Missing Expense Invoices**, tick **No Invoice Needed** for **Metro Parking** ($15.00). Parking fees often have no formal invoice.
+  </Step>
+  <Step title="Change Harbor Tools category">
+    On **Bank Transactions**, find **Harbor Tools** (−$32.99). Change its **Category** from Software Subscriptions to **Office Supplies**.
+
+    ![Bank Transactions with Harbor Tools category selected for editing](/docs/images/reconciliation-demo/18-bank-transactions-edit-harbor-tools.png)
+  </Step>
+  <Step title="Tell the Bot you updated the sheet">
+    Paste exactly:
+
+    ```text
+    I have updated the spreadsheet
+    ```
+
+    The Bot runs **Apply spreadsheet updates**: writes a No Invoice Needed note for Metro Parking, removes it from Missing, updates Harbor Tools mappings, and refreshes Summary.
+  </Step>
+</Steps>
+
+After Apply, the chat confirms Metro Parking and Harbor Tools, lists what is still missing, and offers sample PDFs for the remaining gaps.
+
+![Chat after Apply spreadsheet updates with sample invoice download links](/docs/images/reconciliation-demo/20-chat-apply-updates-and-sample-links.png)
+
+Bank Transactions mid-flow may still show pink rows for Staples, City Rides, and Acme until you attach those PDFs. Notes such as “No invoice needed” appear where you marked them.
+
+![Bank Transactions after sheet updates with remaining highlights](/docs/images/reconciliation-demo/21-bank-transactions-mid-flow.png)
+
+**Counterparty-Category** after the edits should show Harbor Tools under **Office Supplies** (and may show Staples as Personal Expense if that checkbox was used).
+
+![Counterparty-Category after Harbor Tools and related edits](/docs/images/reconciliation-demo/22-counterparty-category-after-edits.png)
+
+## Download and attach sample invoices
+
+Some invoices never arrive by email. In real life you download or scan a PDF and send it in chat. The demo gives three public sample files.
+
+<Steps>
+  <Step title="Choose to attach the samples">
+    When the Bot asks, choose **Yes, I’ll attach them** (or follow the same steps if you paste the command yourself).
+  </Step>
+  <Step title="Download the three PDFs">
+    In the chat, click the Bot’s links for the missing invoices (Staples $64.20, City Rides $18.75, and Acme revenue $2,500.00). Each link opens the PDF. Download each file to your computer.
+
+    ![Chat with sample invoice links for the missing PDFs](/docs/images/reconciliation-demo/24-attach-files-menu.png)
+
+    ![Staples sample invoice PDF in the browser with download control](/docs/images/reconciliation-demo/23-staples-sample-pdf-download.png)
+
+    <Note>
+      This step simulates invoices that were never sent in an email. In a real month you might need to find them yourself — for example by downloading a PDF from a vendor’s website — then give those files to the agent.
+    </Note>
+  </Step>
+  <Step title="Attach the files in chat">
+    In the Bot chat, click **+** next to the message box, then **Attach files** (or drag the three PDFs into the chat).
+
+    ![Confirm attach instructions with Attach files menu](/docs/images/reconciliation-demo/25-confirm-attach-and-attach-menu.png)
+  </Step>
+  <Step title="Ask the Bot to match them">
+    Send the three files with this message:
+
+    ```text
+    Match the invoices I just attached
+    ```
+
+    The agent files them under month **Expenses** or **Revenue**, sets **Source = Manual** on those bank rows, and clears those lines from the Missing lists. Metro Parking stays off Missing because of your No Invoice Needed note.
+
+    ![Chat with three PDFs attached, match confirmation, and next Update step](/docs/images/reconciliation-demo/28-chat-match-attached-invoices.png)
+  </Step>
+</Steps>
+
+After manual match, Bank Transactions should show Invoice links and **Manual** (or Email) in Source, with fewer pink rows.
+
+![Bank Transactions after matching the attached invoices](/docs/images/reconciliation-demo/29-bank-transactions-after-manual-match.png)
+
+### Unfiled invoices (for later)
+
+**Accounts → Unfiled** has **Expense Invoices** and **Revenue Invoices**. In a live month the agent looks here first when matching — so you do not always need to attach files in chat.
+
+You can add automations that send invoice files into these folders; the agent will pick them up on the next reconciliation run.
+
+<Note>
+  These folders are also handy when you are away from your computer. From your phone, drop a file into Unfiled (Expense or Revenue). For example, photograph a receipt and save or share that image into the right folder — the agent can match it later without you attaching it in chat.
+</Note>
+
+![Unfiled Expense Invoices and Revenue Invoices folders](/docs/images/reconciliation-demo/26-unfiled-folders.png)
+
+Summary after the update: missing lists empty (or nearly empty), Cobalt marked paid where applicable, Lumen still pending, Northpeak cleared from unpaid revenue when paid.
+
+![Summary after the payment update step](/docs/images/reconciliation-demo/27-summary-after-update.png)
+
+## Review unpaid invoices (manual)
+
+On **Summary**, scroll to **Unpaid Expense Invoices** and **Unpaid Revenue Invoices**. These lists are for bills you still owe and invoices clients still owe you. You can update them by hand while you work through payments and follow-ups.
+
+- **Unpaid Expense Invoices — Paid:** When you pay a bill, tick **Paid**. The sheet automatically fills **Date Paid** with today, so you have a record of when you marked it.
+- **Unpaid Revenue Invoices — Reminder Sent:** When you chase a client, tick **Reminder Sent**. The sheet can record that you sent a reminder (and when), so you know who you have already followed up with.
+
+![Summary unpaid tables with Paid and Reminder Sent checkboxes](/docs/images/reconciliation-demo/27-summary-after-update.png)
+
+<Note>
+  Ticking **Reminder Sent** only records the checkbox (and date) on the sheet. This skills pack does **not** send reminder emails for you. That behaviour is easy to add later as a custom extension if you want the Bot to send those messages.
+</Note>
+
+## Final sample step — payment update
+
+This step simulates **extra bank transactions that arrive later in the month**. You do not have to wait until month-end to reconcile — you can run the process as often as you like (for example daily). When new payments show up on the bank side, invoices that were already found in your inbox (or that you sent to clients) and marked **unpaid** can now be matched and cleared.
+
+When the Bot is ready, paste:
+
+```text
+Run Update Bank Statement Test
+```
+
+The demo imports a small sample “later payments” CSV. **Cobalt Mail** and **Northpeak Systems** leave the unpaid lists (they now have matching bank activity). **Lumen Analytics** stays **pending** (still inside the grace period / no matching payment in the sample).
+
+![Chat after Update Bank Statement Test with paid items and live prompts](/docs/images/reconciliation-demo/32-chat-update-test-complete.png)
+
+After the full demo path (including the payment update), Summary looks like a clean dashboard: missing tables empty of data rows, and only genuine unpaid leftovers such as Lumen.
+
+![Summary after the full demo with missing lists empty](/docs/images/reconciliation-demo/30-summary-after-full-demo.png)
+
+Final Bank Transactions view: categorised lines, invoice links, Notes where needed, and Bank Extract still on the right for comparison.
+
+![Final Bank Transactions tab after the full demo](/docs/images/reconciliation-demo/31-bank-transactions-final.png)
+
+## Finish
+
+When the Bot asks if you are done with the sample demo, choose **Yes, I’m done** if you want to leave **test mode** (so live months no longer use the November 2024 fixtures). It will remind you of the everyday prompts:
+
+- **Reconcile Bank Statement:** `Run Reconcile Bank Statement` or `Reconcile my bank statement for November`
+- **Apply spreadsheet updates:** `I have updated the categories` or `I have updated the spreadsheet`
+
+For a full live-month walkthrough (export your own CSV, Unfiled, Gmail), continue with the [Reconciliation tutorial](./reconciliation-tutorial).
+
+To undo setup entirely later, see [How to remove everything](./remove-everything). It is also fine to delete only the demo **2024** folder under Accounts if you want to remove sample data and keep Quick start.
