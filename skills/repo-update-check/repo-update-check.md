@@ -15,7 +15,7 @@ description: >-
 
 Read [`config/profile.yaml`](../../config/profile.yaml) for `{workspace.local_path}` and `{repo.setup}` / `{repo.url}` / `{repo.branch}`. Read [`config/product.yaml`](../../config/product.yaml) for `{github.public_skills_repo_url}`, `{github.public_skills_repo_owner}`, `{github.public_skills_repo_name}`.
 
-**Triggers:** the **daily Grok routine** created at Quick start; or the operator asks to “check for repo updates”, “check for source updates”, “upgrade the skills pack”, or similar.
+**Triggers:** the **daily Grok routine** offered at Quick start Done (if the operator accepts); or the operator asks to “check for repo updates”, “check for source updates”, “upgrade the skills pack”, or similar.
 
 **What an upgrade updates:** the **whole public source tree** in this checkout — `skills/`, `rules/`, `AGENTS.md`, `README.md`, `CHANGELOG.md`, `docs/`, committed `config/` (e.g. `product.yaml`, `profile.example.yaml`), Apps Script under skills, and other tracked files from the public repo. **Never** overwrite or commit `config/profile.yaml`. **Never** delete or overwrite operator content under `custom/` (skills, rules, routines overlays) — treat `custom/` as operator-owned.
 

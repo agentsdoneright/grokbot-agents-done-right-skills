@@ -5,7 +5,9 @@ description: "Create a Grok Bot and run Quick start for bookkeeping helpers"
 
 This guide walks you through setting up bookkeeping helpers in **xAI Grok Bot** from scratch. You do not need to be technical — most choices are buttons, and you can accept the recommended defaults.
 
-When you finish, your Bot will be connected to Google Drive and Sheets, with folders ready for Accounts and Logs. Then you can try a short sample demo or continue with the [Reconciliation tutorial](/reconciliation-tutorial).
+When you finish, your Bot will be connected to Google Drive and Sheets, with folders ready for Accounts and Logs. Then you can try a short sample demo or continue with the [Reconciliation tutorial](./reconciliation-tutorial).
+
+Setup also **installs the shared skills pack** onto your Grok Bot (so it can run the bookkeeping helpers). You can browse that pack on GitHub: [skills on GitHub](https://github.com/agentsdoneright/grokbot-agents-done-right-skills/tree/main/skills). When you want to undo setup later — skills, Google access, Drive folders, and related files — follow [How to remove everything](./remove-everything).
 
 ## What you need
 
@@ -55,7 +57,7 @@ The Bot will explain what setup will do, then ask a few simple questions. **Noth
 ![Quick start overview — nothing happens until you say yes](/docs/images/quick-start/03a-bootstrap-nothing-until-yes.png)
 
 <Note>
-  When you say yes to setup, the Bot **downloads (saves) the shared skills pack** from the public GitHub repo onto your agent so it can run bookkeeping helpers. You can review those skills any time here: [skills on GitHub](https://github.com/agentsdoneright/grokbot-agents-done-right-skills/tree/main/skills). Further details and descriptions of what each skill does are in the [Reconciliation tutorial](/reconciliation-tutorial).
+  When you say yes to setup, the Bot saves that skills pack onto the agent (same pack linked at the top of this page). Further details and descriptions of what each skill does are in the [Reconciliation tutorial](./reconciliation-tutorial).
 </Note>
 
 <Note>
@@ -170,9 +172,22 @@ If you already finished Quick start on an older Bot and this skill is missing, a
 
 > Save the Agents Done Right skill from AGENTS.md Quick start
 
-## Daily update check
+## Confirm Quick start is ready
 
-After setup is verified, the Bot may offer a **daily routine** that checks whether the shared skills pack has updates. The default is every day at **9:00 AM** (in your Bot’s timezone).
+You should see a short summary similar to this: your name, company (**Demo Ltd** if you used that), Drive folder `/Agents Done Right`, and your Google account. The Bot should also confirm that the **Agents Done Right** skill is saved so later chats can find the pack.
+
+Then it lists the **major skills** ready to use (not every sub-step):
+
+- **Reconcile Bank Statement** — import CSV → categorise → match invoices → find unpaid
+- **Apply spreadsheet updates** — after you edit categories or Summary checkboxes
+
+For the complete catalog (including sub-skills and tests), it should point you at the [skills folder on GitHub](https://github.com/agentsdoneright/grokbot-agents-done-right-skills/tree/main/skills).
+
+![Quick start is ready summary](/docs/images/quick-start/08-quick-start-ready.png)
+
+### Daily update check
+
+Next, the Bot offers a **daily routine** that checks whether the shared skills pack has updates — only if you want it. The default is every day at **9:00 AM** (in your Bot’s timezone).
 
 - Choose **Yes, daily at 9:00 AM** if that works for you
 - Or pick a different time, or skip the routine for now
@@ -185,11 +200,9 @@ The point of this routine is so you are **notified when new skills are added** (
 
 ![Set up the daily update check choices](/docs/images/quick-start/07-daily-update-check.png)
 
-## Confirm Quick start is ready
+### Customise later
 
-You should see a short summary similar to this: your name, company (**Demo Ltd** if you used that), Drive folder `/Agents Done Right`, and your Google account. The Bot should also confirm that the **Agents Done Right** skill is saved so later chats can find the pack. It may also offer a short bookkeeping demo — you can try it now or skip and come back later.
-
-![Quick start is ready summary](/docs/images/quick-start/08-quick-start-ready.png)
+The Bot should also mention that you can **customise the skills** to your liking. Whenever you want that, just say so in chat — it will guide you through doing it with **version control**. You do not need to set that up during Quick start.
 
 On Google Drive, open **Agents Done Right**. Inside it you should see **Accounts** (for bookkeeping files) and **Logs** (for activity logs):
 
@@ -198,7 +211,8 @@ On Google Drive, open **Agents Done Right**. Inside it you should see **Accounts
 ## What to do next
 
 - If the Bot offers the **sample bookkeeping demo**, you can choose **Yes, show me the demo** for a guided practice run with sample data (no live bank CSV needed).
-- When you are ready for real monthly work, follow the [Reconciliation tutorial](/reconciliation-tutorial).
+- When you are ready for real monthly work, follow the [Reconciliation tutorial](./reconciliation-tutorial).
+- To undo setup later (skills pack, Google access, Drive folders), see [How to remove everything](./remove-everything).
 
 You can also ask in chat, for example:
 

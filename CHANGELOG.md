@@ -10,6 +10,25 @@ in frontmatter (and the same value at the start of its `description`).
 
 ## [Unreleased]
 
+### Quick start — post-setup skills list and soft customise invite
+
+- After Quick start verify, the agent lists the **major** skills (Reconcile Bank
+  Statement, Apply spreadsheet updates), links the GitHub skills folder for the
+  full catalog, offers the optional daily update-check routine, and soft-invites
+  customisation via version control (no GitHub / “Customizable” pitch at that
+  moment). Repo-update state is still written in D.11; routine creation moves to
+  the Done step after the operator accepts. Docs and README match.
+
+### Docs — How to remove everything
+
+- New **How to remove everything** page (`docs/remove-everything.mdx`): revoke
+  Grok Linked apps access, trash `/Agents Done Right`, paste the workspace-delete
+  message, plus routines/scratch notes. Linked from Quick start intro / What to
+  do next and from the Reconciliation tutorial Clean up section; listed in
+  `docs.json` after the tutorial.
+- Quick start intro now states that setup installs the shared skills pack (with
+  GitHub skills link) and points to the clean-up page.
+
 ### Docs — Quick start screenshots and Drive assurance
 
 - Refreshed Quick start setup screenshots (Connect → Google OAuth →

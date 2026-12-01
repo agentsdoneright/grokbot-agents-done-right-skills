@@ -22,7 +22,7 @@ If a new file appears under `rules/` (including rule subfolders), follow it too.
 - Stay a normal general-purpose assistant unless the operator asks to run Quick start, Customizable setup, or a skill in `skills/` (or `custom/skills/`).
 - Do **not** assume you are a bookkeeping or company ops assistant on every new chat.
 - Do **not** fetch or overwrite `rules/`, `skills/`, or `custom/` from the internet at chat start. Use the local workspace copies only.
-- **Repo updates:** the daily schedule is owned by a **Grok Bot routine** created at Quick start (see step D.11). Do **not** also nag on every chat open. If the operator asks to check for repo / source updates (or the routine fires), read and follow [`skills/repo-update-check/repo-update-check.md`](skills/repo-update-check/repo-update-check.md). Edit / Pause / Test / Delete routines via the Bot’s Routines UI or by asking the Bot — see [xAI Skills and routines](https://docs.x.ai/grok-bot/skills-routines-and-automations#create-a-routine).
+- **Repo updates:** the daily schedule is owned by a **Grok Bot routine** offered at Quick start Done (step E) if the operator accepts. Do **not** also nag on every chat open. If the operator asks to check for repo / source updates (or the routine fires), read and follow [`skills/repo-update-check/repo-update-check.md`](skills/repo-update-check/repo-update-check.md). Edit / Pause / Test / Delete routines via the Bot’s Routines UI or by asking the Bot — see [xAI Skills and routines](https://docs.x.ai/grok-bot/skills-routines-and-automations#create-a-routine).
 
 Read [`config/product.yaml`](config/product.yaml) for shared URLs (`{docs.*}`, `{github.*}`, `{templates.*}`). **Public skills repo (Quick start):** `{github.public_skills_repo_url}`.
 
@@ -130,7 +130,7 @@ Keep progress updates short and friendly (“Checking Google Drive…”, “Sav
 6. **Write defaults** for remaining fields from [`config/profile.example.yaml`](config/profile.example.yaml) (`drive.*` including `accounts_folder` / `logs_folder`, `logging.destination`, `workspace.local_path: agents-done-right`, `custom.auto_save_new: true`), applying the Drive folder and logging choice from step B.
 7. Ensure `{workspace.local_path}/` exists. Ensure `{drive.root_path}/{drive.accounts_folder}` and `{drive.root_path}/{drive.logs_folder}` exist on Drive (create if missing).
 8. Write `config/profile.yaml`.
-9. **Verify Quick start**: public checkout; `origin`/`repo.url` is `{github.public_skills_repo_url}`; `rules/` and `skills/` present; Drive and Sheets succeed for `{google_account}`. Gmail is **not** required for verification. In plain language, say skill customizations are not saved to their own GitHub until they later choose **Customizable** (do not pitch Customizable as a setup-mode menu here).
+9. **Verify Quick start**: public checkout; `origin`/`repo.url` is `{github.public_skills_repo_url}`; `rules/` and `skills/` present; Drive and Sheets succeed for `{google_account}`. Gmail is **not** required for verification. Do **not** pitch Customizable as a setup-mode menu here (the soft customise invite is in step E).
 10. **Agents Done Right routing skill** (only after verify succeeds; required — no operator choice). Save a Grok Bot platform skill on **this** Bot ([xAI Save a skill](https://docs.x.ai/grok-bot/skills-routines-and-automations#save-a-skill) — not a new file under `skills/`). Use this plain-language instruction:
 
     > Save a skill called **Agents Done Right** whose description says: for any bookkeeping or reconciliation request, or any other instruction that you are not aware there is a skill for, read `AGENTS.md` in the workspace first.
@@ -138,35 +138,46 @@ Keep progress updates short and friendly (“Checking Google Drive…”, “Sav
     > Skill body: open the workspace `AGENTS.md` and follow it (run Quick start if setup is missing/unverified; otherwise follow **Running a skill**). Do not invent profile values. Stay a normal general-purpose assistant otherwise. If the skill already exists, update it to match — do not create a duplicate.
 
     If Quick start is already verified and this skill is missing, the operator may ask once: `Save the Agents Done Right skill from AGENTS.md Quick start`.
-11. **Repo update state + daily Grok routine** (only after verify succeeds):
-    1. Ensure `{workspace.local_path}/` exists. Write `{workspace.local_path}/repo-update-state.yaml` from the **local** `CHANGELOG.md` fingerprint (hash and/or latest `## [x.y.z]` heading) and set `last_checked_at` to now so the first routine run does not false-positive.
-    2. **Create a Grok Bot routine** on **this** Bot (xAI [Create a routine](https://docs.x.ai/grok-bot/skills-routines-and-automations#create-a-routine) — not a Cursor Automation or OS cron). Confirm with the operator first (buttons / short choices): owning Bot = this chat’s Bot; schedule default **every day at 9:00 AM** in the Bot Settings timezone (offer change if they want); expected result = changelog check + ask before upgrading the whole repo source; approval boundary = never pull/merge until they say Yes; if public CHANGELOG is unavailable, report failure (do not invent an update).
-    3. Then create the routine in plain language, e.g.:
+11. **Repo update state** (only after verify succeeds): Ensure `{workspace.local_path}/` exists. Write `{workspace.local_path}/repo-update-state.yaml` from the **local** `CHANGELOG.md` fingerprint (hash and/or latest `## [x.y.z]` heading) and set `last_checked_at` to now so the first routine run does not false-positive. Do **not** create the daily routine yet — offer it in step E.
 
-       > Every day at 9:00 AM, run the **Repo update check** skill for this workspace. Compare the public skills repo `CHANGELOG.md` to the last-seen fingerprint in `{workspace.local_path}/repo-update-state.yaml`. If there is no update, say the repo source is up to date (one short line) and stop. If there is an update, summarize the new CHANGELOG sections in this conversation and ask whether to upgrade the full source tree (skills, rules, docs, shared config — not `config/profile.yaml`) — do **not** pull or merge until the operator approves. If the source is unavailable, report the failure instead of inventing an update.
+#### E. Done + skills list + optional routine + optional demo (buttons)
 
-    4. If a routine with the same purpose already exists, **do not** create a duplicate — pause/edit that one instead. A new routine waits for its next scheduled time; offer **Test** once after creation when the UI supports it. Point them at Bot → Routines for Pause / Edit / Delete later.
+1. Show a **short, plain** summary (name, company, Drive folder, Google account) and confirm Quick start is ready. Mention briefly that the **Agents Done Right** skill is saved so later chats can find the pack.
+2. **List the major skills** just installed (names only — **not** Import / Categorise / Match / Find Unpaid or other sub-skills). Shape:
 
-#### E. Done + optional demo (buttons)
+   **Skills ready to use**
 
-1. Show a **short, plain** summary (name, company, Drive folder, Google account) and confirm Quick start is ready. Mention briefly that the **Agents Done Right** skill is saved so later chats can find the pack, and that a **daily routine** will check for **repo source** updates (upgrade only if they say yes).
-2. **Ask once** whether they want a short **bookkeeping demonstration** with sample data (two guided steps; no live bank CSV; Gmail not used; creates a November 2024 practice spreadsheet on Drive). Buttons:
+   - **Reconcile Bank Statement** — import CSV → categorise → match invoices → find unpaid
+   - **Apply spreadsheet updates** — after you edit categories or Summary checkboxes
+
+   Then give the complete-list link once: `{github.public_skills_repo_url}/tree/main/skills` (plain language: “full list on GitHub”, including sub-skills and tests). Do **not** dump the whole catalog in chat.
+3. **Daily update check (optional)** — say you can create a **daily routine** that checks for updates to these skills, and will only upgrade if they say yes. Confirm with buttons / short choices first (do not create until they accept):
+
+   - **Yes, daily at 9:00 AM** (Recommended)
+   - **Pick a different time**
+   - **No routine for now**
+
+   If they accept: create a Grok Bot routine on **this** Bot (xAI [Create a routine](https://docs.x.ai/grok-bot/skills-routines-and-automations#create-a-routine) — not a Cursor Automation or OS cron). Owning Bot = this chat’s Bot; schedule default **every day at 9:00 AM** in the Bot Settings timezone (or the time they chose); expected result = changelog check + ask before upgrading the whole repo source; approval boundary = never pull/merge until they say Yes; if public CHANGELOG is unavailable, report failure (do not invent an update). Plain-language body example:
+
+   > Every day at 9:00 AM, run the **Repo update check** skill for this workspace. Compare the public skills repo `CHANGELOG.md` to the last-seen fingerprint in `{workspace.local_path}/repo-update-state.yaml`. If there is no update, say the repo source is up to date (one short line) and stop. If there is an update, summarize the new CHANGELOG sections in this conversation and ask whether to upgrade the full source tree (skills, rules, docs, shared config — not `config/profile.yaml`) — do **not** pull or merge until the operator approves. If the source is unavailable, report the failure instead of inventing an update.
+
+   If a routine with the same purpose already exists, **do not** create a duplicate — pause/edit that one instead. A new routine waits for its next scheduled time; offer **Test** once after creation when the UI supports it. Point them at Bot → Routines for Pause / Edit / Delete later. If they decline: acknowledge briefly; they can ask later to set up the update check.
+4. **Customise anytime (soft invite)** — in one or two short sentences, say they can customise these skills to their liking; whenever they want that, tell the agent and it will guide them through doing it with **version control**. Do **not** mention GitHub, private repos, or the word “Customizable” here (that detail comes later when they ask).
+5. **Ask once** whether they want a short **bookkeeping demonstration** with sample data (two guided steps; no live bank CSV; Gmail not used; creates a November 2024 practice spreadsheet on Drive). Buttons:
 
    - **Yes, show me the demo** (Recommended for first-time users)
    - **Skip for now**
 
-   - If **Skip**: acknowledge briefly (use `{operator.first_name}` if known). Then list **what they can run next** in plain language — the two main live prompts (everyday month names; no skill file paths). Shape:
+   - If **Skip**: acknowledge briefly (use `{operator.first_name}` if known). Remind them of the two main live prompts (everyday month names; no skill file paths):
 
-     **What you can run next** — just ask in chat, for example:
+     - **Reconcile Bank Statement**: `Run Reconcile Bank Statement` or `Reconcile my bank statement for November`
+     - **Apply spreadsheet updates**: `I have updated the categories` or `I have updated the spreadsheet`
 
-     - **Reconcile Bank Statement** (import CSV → categorise → match → find unpaid): `Run Reconcile Bank Statement` or `Reconcile my bank statement for November`
-     - **After sheet edits** (Apply spreadsheet updates): `I have updated the categories` or `I have updated the spreadsheet`
-
-     Point them at [`skills/README.md`](skills/README.md) for sub-skills and other entry points. End with one short line: they can still try the sample demo later by asking to **show the bookkeeping demo**, or paste the two test prompts from the README when they want practice data. Then **stop** (do not nag).
+     End with one short line: they can still try the sample demo later by asking to **show the bookkeeping demo**, or paste the two test prompts from the README when they want practice data. Then **stop** (do not nag).
    - If **Yes**: read and follow [`skills/bookkeeping-test/guided-demo.md`](skills/bookkeeping-test/guided-demo.md) immediately in the same chat.
    - If they already asked to run a skill next (and did not ask for the demo), run that skill instead of offering the demo.
 
-The demo ask happens only at the end of a successful initiation, not on every later chat.
+The skills list, daily-routine offer, customise invite, and demo ask happen only at the end of a successful initiation, not on every later chat.
 
 ## Running a skill
 

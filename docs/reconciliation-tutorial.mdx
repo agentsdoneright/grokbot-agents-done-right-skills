@@ -16,7 +16,7 @@ This tutorial walks through a monthly bank reconciliation using a Grok Bot agent
 ## Prerequisites
 
 <Callout color="#FFC107">
-  Before you start, complete **Quick start** with Grok Bot. New to Grok? Follow the step-by-step [Quick start setup](/quick-start-setup) guide (create a Bot, paste the bootstrap prompt, accept recommended defaults, connect Drive / Sheets). Gmail is requested later only when you run a live skill that searches email (not required for the sample demo).
+  Before you start, complete **Quick start** with Grok Bot. New to Grok? Follow the step-by-step [Quick start setup](./quick-start-setup) guide (create a Bot, paste the bootstrap prompt, accept recommended defaults, connect Drive / Sheets). Gmail is requested later only when you run a live skill that searches email (not required for the sample demo).
 
   Prerequisites after Quick start:
 
@@ -223,3 +223,7 @@ If any invoices are still missing:
 4. When they have done that, re-run **Match invoices** on the **same** spreadsheet (Unfiled → Source=`Drive`; chat upload → Source=`Manual`). **Update Summary** so newly matched rows leave the Missing Expense / Missing Revenue data rows (keep the table blocks; clear data when empty), clear light-red highlights on those Bank rows, and hand back again.
 
 Also tell the operator they may update Category names, Category Type, or Counterparty names directly on the spreadsheet. When they are finished, they should let the agent know (or ask to **Sync spreadsheet mappings**) so mappings and Summary stay consistent. Re-run **Match invoices** when they have new invoice files to attach.
+
+## Clean up
+
+Finished with the sample demo or want to undo Quick start entirely? Follow [How to remove everything](./remove-everything) (revoke Google access, trash the Drive folder, delete the skills pack from the Bot).
