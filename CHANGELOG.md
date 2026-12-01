@@ -10,6 +10,18 @@ in frontmatter (and the same value at the start of its `description`).
 
 ## [Unreleased]
 
+### Bookkeeping test — leave test mode (demo + Reconcile gate)
+
+- **Bookkeeping test (1.2.2):** documented **Leave test mode** — set session
+  `active: false` and blank Config **Today** (label-based) on the session month
+  sheet.
+- **Guided demo (1.3.3):** Finale asks once if they are done; on yes, runs Leave
+  test mode, then reminds live prompts; on not yet, leaves the session active.
+- **Reconcile Bank Statement (1.1.4):** before the child chain, if a test session
+  is active and the request is not clearly Test/Demo (or nested under a test
+  orchestrator), inform the operator and ask whether to disable; on yes, Leave
+  test mode then continue as live.
+
 ### Quick start — post-setup skills list and soft customise invite
 
 - After Quick start verify, the agent lists the **major** skills (Reconcile Bank

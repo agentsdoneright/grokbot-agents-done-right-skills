@@ -73,6 +73,8 @@ After Quick start finishes, the agent **offers to guide** you through a short bo
 
 After the first test, the guided demo walks you through marking **No Invoice Needed** on the sample **Metro Parking** bank line, changing a **Category** on Bank Transactions, then pasting `I have updated the spreadsheet`. It can also optionally walk you through downloading sample **missing** invoices (Staples, City Rides, Acme) from `skills/bank-reconciliation/test-data/manual-invoices/` on this repo and dropping them into chat to practice a manual attach.
 
+When the demo finishes, the agent asks if you are done and, if you say yes, **turns off test mode** (deactivates the local session file and blanks Config **Today** on the sample month sheet). Starting live **Reconcile Bank Statement** while test mode is still on also prompts to disable it, unless you clearly asked for a Test/Demo run.
+
 Compare results to `skills/bookkeeping-test/expected-results.md`.
 
 ## Clean up the workspace

@@ -1,15 +1,16 @@
 ---
 name: Bookkeeping test
-version: 1.2.1
+version: 1.2.2
 description: >-
-  Version 1.2.1. Use when the user wants to stage bookkeeping test fixtures only
+  Version 1.2.2. Use when the user wants to stage bookkeeping test fixtures only
   (phase 1 / 2 / 3), or debug sample data setup. Preferred operator entry points
   are the bundles: Reconcile Bank Statement Test (Phases 1+2) and Update Bank
   Statement Test. Find Unpaid Invoices Test remains for Phase 2 alone. This skill
   stages Drive CSVs and writes `{workspace.local_path}/bookkeeping-test-session.yaml`
   so Import, Categorise, Match invoices, and Find Unpaid Invoices use Nov 2024
-  and local EML inboxes. Does not itself import, categorise, match, or find
-  unpaid — only sets up data unless a bundle skill continues after staging.
+  and local EML inboxes. Includes Leave test mode (deactivate session + blank
+  Config Today). Does not itself import, categorise, match, or find unpaid —
+  only sets up data unless a bundle skill continues after staging.
 ---
 # Bookkeeping test (phased setup)
 
@@ -51,7 +52,16 @@ payment_csv_staged: false
 
 - `inbox_emls` / `sent_emls`: repo-relative globs or paths. Expand globs when listing files; do not include `sent/` under inbox.
 - Fixture paths are committed sample data — not disposable `{workspace.local_path}` copies (except the session yaml itself).
-- To end testing, set `active: false` (or delete the file) when the operator asks to leave test mode.
+
+## Leave test mode
+
+When the operator confirms they are done with the sample/demo (or asks to leave test mode / disable test mode), do **all** of the following. Guided demo Finale and Reconcile Bank Statement (live gate) call this section.
+
+1. **Deactivate the session.** Set `active: false` in `{workspace.local_path}/bookkeeping-test-session.yaml` (prefer keeping the file so phase history remains). Deleting the file is acceptable if the operator asks to remove it.
+2. **Blank Config Today on the session month sheet.** Using session `statement_year` / `statement_month` (fixture default `2024` / `202411`), open that month’s reconciliation workbook under `{drive.root_path}/{drive.accounts_folder}`. On the **Config** tab, find the row whose column-A label is **Today** and clear column B (**blank** — empty cell, not `=TODAY()`). Resolve by label, never by a fixed cell address. Unpaid Status formulas already treat blank/0 Today as `TODAY()`.
+3. **Confirm** in one short plain-language line that sample/test mode is off.
+
+Do not invent Drive links. If the month sheet cannot be found or Config cannot be updated, still deactivate the session and say Config **Today** could not be cleared.
 
 ## Which phase to run
 

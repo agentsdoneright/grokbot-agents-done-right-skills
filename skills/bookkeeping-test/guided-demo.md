@@ -1,15 +1,16 @@
 ---
 name: Bookkeeping Guided Demo
-version: 1.3.2
+version: 1.3.3
 description: >-
-  Version 1.3.2. Use when Quick start just finished and the operator agrees to a
+  Version 1.3.3. Use when Quick start just finished and the operator agrees to a
   bookkeeping demonstration, or when they ask to be guided through the sample
   bookkeeping test flow. Walks them through Reconcile Bank Statement Test,
   a sheet-edit practice (No Invoice Needed + category change via Apply
   spreadsheet updates), optional manual missing-invoice attach, and Update Bank
   Statement Test one paste at a time with newcomer-friendly spreadsheet
-  explanations and the live sheet link after each run. Does not auto-run
-  segments in one go.
+  explanations and the live sheet link after each run. After the finale, asks
+  whether to leave test mode (deactivate session + blank Config Today). Does
+  not auto-run segments in one go.
 ---
 # Bookkeeping Guided Demo
 
@@ -113,6 +114,16 @@ Run Update Bank Statement Test
 When Step 2 is done:
 
 1. Congratulate them — the sample bookkeeping flow is complete.
-2. For a **real** month: deactivate or delete `{workspace.local_path}/bookkeeping-test-session.yaml`, then paste `Run Reconcile Bank Statement` (includes Find Unpaid Invoices) — see the README live prompts. They can still run `Find my unpaid invoices` alone later if they only need an unpaid refresh.
-3. **Optional cleanup:** it is fine to **delete the `2024` Drive folder** created by this demo (under the Accounts tree / `{drive.root_path}` layout from Quick start). That removes the sample year data only; it is not required.
+2. **Ask once** whether they are done with the sample/demo (prefer buttons). Explain plainly that to use live bookkeeping the agent **must disable test mode** (stops using the Nov 2024 sample fixtures and the fixed Config **Today** date). Choices:
+
+   - **Yes, I’m done** (Recommended) → follow **Leave test mode** in [`bookkeeping-test.md`](bookkeeping-test.md) (set session `active: false` + blank Config **Today** on the session month sheet). Then remind the two main live prompts (everyday month names; no skill file paths):
+
+     - **Reconcile Bank Statement**: `Run Reconcile Bank Statement` or `Reconcile my bank statement for November`
+     - **Apply spreadsheet updates**: `I have updated the categories` or `I have updated the spreadsheet`
+
+     They can still run `Find my unpaid invoices` alone later if they only need an unpaid refresh.
+
+   - **Not yet** → leave the session active; say they can ask anytime to turn off test mode; do **not** nag.
+
+3. **Optional cleanup** (only after they leave test mode, or if they ask): it is fine to **delete the `2024` Drive folder** created by this demo (under the Accounts tree / `{drive.root_path}` layout from Quick start). That removes the sample year data only; it is not required.
 4. Stop unless they ask for something else. Do not nag them to start a live month.

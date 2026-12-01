@@ -18,7 +18,7 @@ The wrapper runs these in order. You can also ask for any one alone:
 
 ## Test / demo
 
-- **[Bookkeeping Guided Demo](bookkeeping-test/guided-demo.md)** — coach through the two sample prompts after Quick start (plus No Invoice Needed / category Apply practice and optional manual PDF attach).
+- **[Bookkeeping Guided Demo](bookkeeping-test/guided-demo.md)** — coach through the two sample prompts after Quick start (plus No Invoice Needed / category Apply practice and optional manual PDF attach); asks to leave test mode at the end.
 - **[Reconcile Bank Statement Test](bookkeeping-test/reconcile-bank-statement-test.md)** — stage fixtures then run full Reconcile (includes unpaid sample emails).
 - **[Update Bank Statement Test](bookkeeping-test/update-bank-statement-test.md)** — stage payment CSV then import → categorise → match → find unpaid. Run after Reconcile Test.
 - **[Find Unpaid Invoices Test](bookkeeping-test/find-unpaid-invoices-test.md)** — optional standalone unpaid fixture + Find Unpaid (default demo path uses Reconcile Test instead).
