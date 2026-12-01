@@ -10,6 +10,14 @@ in frontmatter (and the same value at the start of its `description`).
 
 ## [Unreleased]
 
+### Quick start — Agents Done Right routing skill
+
+- After Quick start verify, the Bot must save a Grok Bot platform skill named
+  **Agents Done Right** (description routes bookkeeping / reconciliation / unknown
+  skill requests to reading workspace `AGENTS.md` first). Idempotent update if it
+  already exists; not a new file under `skills/`. Daily repo-update routine is now
+  step D.11. Docs and README include a re-save one-liner for existing Bots.
+
 ### Match invoices (1.4.0) / Apply spreadsheet updates (1.3.0) / Categorise (1.0.5)
 
 - **Personal / Personal Expense** Category no longer means no invoice needed.

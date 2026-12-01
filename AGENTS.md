@@ -22,7 +22,7 @@ If a new file appears under `rules/` (including rule subfolders), follow it too.
 - Stay a normal general-purpose assistant unless the operator asks to run Quick start, Customizable setup, or a skill in `skills/` (or `custom/skills/`).
 - Do **not** assume you are a bookkeeping or company ops assistant on every new chat.
 - Do **not** fetch or overwrite `rules/`, `skills/`, or `custom/` from the internet at chat start. Use the local workspace copies only.
-- **Repo updates:** the daily schedule is owned by a **Grok Bot routine** created at Quick start (see step D.10). Do **not** also nag on every chat open. If the operator asks to check for repo / source updates (or the routine fires), read and follow [`skills/repo-update-check/repo-update-check.md`](skills/repo-update-check/repo-update-check.md). Edit / Pause / Test / Delete routines via the Bot’s Routines UI or by asking the Bot — see [xAI Skills and routines](https://docs.x.ai/grok-bot/skills-routines-and-automations#create-a-routine).
+- **Repo updates:** the daily schedule is owned by a **Grok Bot routine** created at Quick start (see step D.11). Do **not** also nag on every chat open. If the operator asks to check for repo / source updates (or the routine fires), read and follow [`skills/repo-update-check/repo-update-check.md`](skills/repo-update-check/repo-update-check.md). Edit / Pause / Test / Delete routines via the Bot’s Routines UI or by asking the Bot — see [xAI Skills and routines](https://docs.x.ai/grok-bot/skills-routines-and-automations#create-a-routine).
 
 Read [`config/product.yaml`](config/product.yaml) for shared URLs (`{docs.*}`, `{github.*}`, `{templates.*}`). **Public skills repo (Quick start):** `{github.public_skills_repo_url}`.
 
@@ -76,6 +76,7 @@ In plain language, say you will help them set up bookkeeping helpers that work w
 3. Create a small local settings file and a scratch folder for temporary files.
 4. Check that Google Drive and Sheets are connected (read-only checks).
 5. Create two folders on their Google Drive for Accounts and Logs (under the Drive folder they accept).
+6. Save a helper skill so new chats know to open the instructions file (`AGENTS.md`) for bookkeeping.
 
 Then collect the only free-text you need before defaults:
 
@@ -108,7 +109,7 @@ Then continue. Do not open a long form.
 
 #### C. Permission gate (required — buttons)
 
-Summarize again in one short paragraph what will happen next (download skills if needed, write the settings file, create the scratch folder, check Google Drive and Sheets access, create Accounts and Logs on Drive). Do **not** mention Gmail here. Then **wait** for a button choice:
+Summarize again in one short paragraph what will happen next (download skills if needed, write the settings file, create the scratch folder, check Google Drive and Sheets access, create Accounts and Logs on Drive, save a helper skill so new chats know to open the instructions file). Do **not** mention Gmail here. Then **wait** for a button choice:
 
 - **Yes, set this up** (Recommended)
 - **Not now**
@@ -130,7 +131,14 @@ Keep progress updates short and friendly (“Checking Google Drive…”, “Sav
 7. Ensure `{workspace.local_path}/` exists. Ensure `{drive.root_path}/{drive.accounts_folder}` and `{drive.root_path}/{drive.logs_folder}` exist on Drive (create if missing).
 8. Write `config/profile.yaml`.
 9. **Verify Quick start**: public checkout; `origin`/`repo.url` is `{github.public_skills_repo_url}`; `rules/` and `skills/` present; Drive and Sheets succeed for `{google_account}`. Gmail is **not** required for verification. In plain language, say skill customizations are not saved to their own GitHub until they later choose **Customizable** (do not pitch Customizable as a setup-mode menu here).
-10. **Repo update state + daily Grok routine** (only after verify succeeds):
+10. **Agents Done Right routing skill** (only after verify succeeds; required — no operator choice). Save a Grok Bot platform skill on **this** Bot ([xAI Save a skill](https://docs.x.ai/grok-bot/skills-routines-and-automations#save-a-skill) — not a new file under `skills/`). Use this plain-language instruction:
+
+    > Save a skill called **Agents Done Right** whose description says: for any bookkeeping or reconciliation request, or any other instruction that you are not aware there is a skill for, read `AGENTS.md` in the workspace first.
+    >
+    > Skill body: open the workspace `AGENTS.md` and follow it (run Quick start if setup is missing/unverified; otherwise follow **Running a skill**). Do not invent profile values. Stay a normal general-purpose assistant otherwise. If the skill already exists, update it to match — do not create a duplicate.
+
+    If Quick start is already verified and this skill is missing, the operator may ask once: `Save the Agents Done Right skill from AGENTS.md Quick start`.
+11. **Repo update state + daily Grok routine** (only after verify succeeds):
     1. Ensure `{workspace.local_path}/` exists. Write `{workspace.local_path}/repo-update-state.yaml` from the **local** `CHANGELOG.md` fingerprint (hash and/or latest `## [x.y.z]` heading) and set `last_checked_at` to now so the first routine run does not false-positive.
     2. **Create a Grok Bot routine** on **this** Bot (xAI [Create a routine](https://docs.x.ai/grok-bot/skills-routines-and-automations#create-a-routine) — not a Cursor Automation or OS cron). Confirm with the operator first (buttons / short choices): owning Bot = this chat’s Bot; schedule default **every day at 9:00 AM** in the Bot Settings timezone (offer change if they want); expected result = changelog check + ask before upgrading the whole repo source; approval boundary = never pull/merge until they say Yes; if public CHANGELOG is unavailable, report failure (do not invent an update).
     3. Then create the routine in plain language, e.g.:
@@ -141,7 +149,7 @@ Keep progress updates short and friendly (“Checking Google Drive…”, “Sav
 
 #### E. Done + optional demo (buttons)
 
-1. Show a **short, plain** summary (name, company, Drive folder, Google account) and confirm Quick start is ready. Mention briefly that a **daily routine** will check for **repo source** updates (upgrade only if they say yes).
+1. Show a **short, plain** summary (name, company, Drive folder, Google account) and confirm Quick start is ready. Mention briefly that the **Agents Done Right** skill is saved so later chats can find the pack, and that a **daily routine** will check for **repo source** updates (upgrade only if they say yes).
 2. **Ask once** whether they want a short **bookkeeping demonstration** with sample data (two guided steps; no live bank CSV; Gmail not used; creates a November 2024 practice spreadsheet on Drive). Buttons:
 
    - **Yes, show me the demo** (Recommended for first-time users)

@@ -84,7 +84,7 @@ The Bot will explain what setup will do, then ask a few simple questions. **Noth
   </Step>
 
   <Step title="Say yes to set things up">
-    The Bot summarizes what will happen next (download the skills pack, save your settings, check Google Drive and Sheets, create Accounts and Logs). Click **Yes, set this up** when you are ready.
+    The Bot summarizes what will happen next (download the skills pack, save your settings, check Google Drive and Sheets, create Accounts and Logs, save a helper skill so new chats know to open the instructions file). Click **Yes, set this up** when you are ready.
 
     <Info>
       Pasting the bootstrap message alone does **not** grant permission. Setup only runs after you choose **Yes, set this up**.
@@ -101,6 +101,14 @@ When Google asks what Grok can access, leave the Drive options selected (or choo
 ![Google sign-in screen asking for Drive access — click Continue](/docs/images/quick-start/06-google-drive-access.png)
 
 The Bot also checks that **Google Sheets** works. If either Drive or Sheets needs access, grant it when prompted and continue.
+
+## Agents Done Right skill
+
+After setup is verified, the Bot also saves a Grok Bot skill called **Agents Done Right**. Its description tells new chats: for bookkeeping or reconciliation, or any request where the Bot is not sure a skill exists, read `AGENTS.md` in the workspace first. That way later conversations can find the skills pack without pasting the bootstrap message again.
+
+If you already finished Quick start on an older Bot and this skill is missing, ask once:
+
+> Save the Agents Done Right skill from AGENTS.md Quick start
 
 ## Daily update check
 
@@ -119,7 +127,7 @@ The point of this routine is so you are **notified when new skills are added** (
 
 ## Confirm Quick start is ready
 
-You should see a short summary similar to this: your name, company (**Demo Ltd** if you used that), Drive folder `/Agents Done Right`, and your Google account. The Bot may also offer a short bookkeeping demo — you can try it now or skip and come back later.
+You should see a short summary similar to this: your name, company (**Demo Ltd** if you used that), Drive folder `/Agents Done Right`, and your Google account. The Bot should also confirm that the **Agents Done Right** skill is saved so later chats can find the pack. It may also offer a short bookkeeping demo — you can try it now or skip and come back later.
 
 ![Quick start is ready summary](/docs/images/quick-start/08-quick-start-ready.png)
 
