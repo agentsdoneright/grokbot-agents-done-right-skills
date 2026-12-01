@@ -10,6 +10,13 @@ in frontmatter (and the same value at the start of its `description`).
 
 ## [Unreleased]
 
+### Leave test mode — keep practice Config dates; suggest folder delete
+
+- **Bookkeeping test (1.3.1) / Guided demo (1.5.1):** Leave test mode only
+  deactivates the session — **do not** blank Config **Today** on Nov/Dec
+  practice sheets. Finale suggests deleting the November and December sample
+  Drive month folders and shares real folder links. README / demo docs aligned.
+
 ### Import — seed prior unpaid onto new month Summary
 
 - **Import bank CSV (1.3.0):** on **new** month only, after lookup-tab overlay,
@@ -23,11 +30,11 @@ in frontmatter (and the same value at the start of its `description`).
 
 ### Guided demo — coach December + auto leave test mode
 
-- **Guided demo (1.5.0):** after November Update, required bridge into December;
-  Step 3 talks the operator through the December reconcile (carryover, Lumen
-  settlement, Orbit/Cascade missing). Finale **automatically** runs Leave test
-  mode (no “are you done?” ask). README / skills README / reconciliation-demo
-  aligned.
+- **Guided demo (1.5.0 / 1.5.1):** after November Update, required bridge into
+  December; Step 3 talks the operator through the December reconcile. Finale
+  **automatically** runs Leave test mode (no “are you done?” ask). 1.5.1 keeps
+  practice Config dates and suggests deleting Nov/Dec sample Drive folders with
+  links (see Leave test mode section above).
 
 ### Find Unpaid / Match — prior-month unpaid settlement
 

@@ -1,18 +1,18 @@
 ---
 name: Bookkeeping test
-version: 1.3.0
+version: 1.3.1
 description: >-
-  Version 1.3.0. Use when the user wants to stage bookkeeping test fixtures only
+  Version 1.3.1. Use when the user wants to stage bookkeeping test fixtures only
   (phase 1 / 2 / 3 / 4), or debug sample data setup. Preferred operator entry
   points are the bundles: Reconcile Bank Statement Test (Phases 1+2), Update Bank
   Statement Test (Phase 3), and Reconcile Bank Statement Test for December
   (Phase 4). Find Unpaid Invoices Test remains for Phase 2 alone. This skill
   stages Drive CSVs and writes `{workspace.local_path}/bookkeeping-test-session.yaml`
   so Import, Categorise, Match invoices, and Find Unpaid Invoices use Nov/Dec
-  2024 and local EML inboxes. Includes Leave test mode (deactivate session +
-  blank Config Today on Nov and Dec sheets when present). Does not itself
-  import, categorise, match, or find unpaid — only sets up data unless a bundle
-  skill continues after staging.
+  2024 and local EML inboxes. Includes Leave test mode (deactivate session only —
+  do not clear Config Today on practice sheets; suggest deleting Nov/Dec sample
+  Drive folders with links). Does not itself import, categorise, match, or find
+  unpaid — only sets up data unless a bundle skill continues after staging.
 ---
 # Bookkeeping test (phased setup)
 
@@ -61,10 +61,11 @@ payment_csv_staged: false
 When the operator confirms they are done with the sample/demo, asks to leave test mode / disable test mode, **or** the guided demo Finale runs (it leaves test mode automatically), do **all** of the following. Guided demo Finale and Reconcile Bank Statement (live gate) call this section.
 
 1. **Deactivate the session.** Set `active: false` in `{workspace.local_path}/bookkeeping-test-session.yaml` (prefer keeping the file so phase history remains). Deleting the file is acceptable if the operator asks to remove it.
-2. **Blank Config Today on November and December sample sheets when present.** Under `{drive.root_path}/{drive.accounts_folder}` for year `2024`, open each of these month workbooks if it exists: `202411` (session default before Phase 4) and `202412` (after December staging). On each **Config** tab, find the row whose column-A label is **Today** and clear column B (**blank** — empty cell, not `=TODAY()`). Resolve by label, never by a fixed cell address. Unpaid Status formulas already treat blank/0 Today as `TODAY()`. Always attempt both months when the demo may have created them; also clear the current session `statement_year` / `statement_month` sheet if it is some other month.
-3. **Confirm** in one short plain-language line that sample/test mode is off.
+2. **Do not** clear or change Config **Today** (or other Config values) on the November / December practice sheets — those workbooks are sample data; leave their practice dates as written.
+3. **Confirm** in one short plain-language line that sample/test mode is off (session deactivated so live skills no longer use fixtures).
+4. **Suggest deleting the sample month folders** (do not trash them unless the operator asks you to). Under `{drive.root_path}/{drive.accounts_folder}` for year `2024`, locate the month folders `{drive.month_folder_pattern}` for `202411` and `202412` when they exist. Share the real Drive **folder links** (and plain path) for each, and invite the operator to delete those folders in Drive if they no longer need the practice sheets. Never invent links — if a folder is missing, say so and skip that month.
 
-Do not invent Drive links. If a month sheet cannot be found or Config cannot be updated, still deactivate the session and say which Config **Today** value(s) could not be cleared.
+Do not invent Drive links.
 
 ## Which phase to run
 

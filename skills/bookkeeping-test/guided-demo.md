@@ -1,8 +1,8 @@
 ---
 name: Bookkeeping Guided Demo
-version: 1.5.0
+version: 1.5.1
 description: >-
-  Version 1.5.0. Use when Quick start just finished and the operator agrees to a
+  Version 1.5.1. Use when Quick start just finished and the operator agrees to a
   bookkeeping demonstration, or when they ask to be guided through the sample
   bookkeeping test flow. Walks them through Reconcile Bank Statement Test,
   a sheet-edit practice (No Invoice Needed + category change via Apply
@@ -11,8 +11,9 @@ description: >-
   (next-month carryover + Lumen unpaid settlement) with optional Orbit/Cascade
   manual attach — one paste at a time with newcomer-friendly spreadsheet
   explanations and the live sheet link after each run. At the finale,
-  automatically leaves test mode (deactivate session + blank Config Today on
-  Nov and Dec sheets). Does not auto-run segments in one go.
+  automatically leaves test mode (deactivate session only; leave practice Config
+  dates on Nov/Dec sheets) and suggests deleting the Nov/Dec sample Drive
+  folders with links. Does not auto-run segments in one go.
 ---
 # Bookkeeping Guided Demo
 
@@ -26,7 +27,7 @@ Long demo segments inherit action logging from the child test/reconcile skills a
 
 Assume Quick start is already verified (see [`AGENTS.md`](../../AGENTS.md)). If it is not, stop and run Quick start initiation first.
 
-Open with a short welcome: this demo uses fixed **November then December 2024** sample data and local fixture emails (Gmail is not searched or changed). They will paste the main test commands one after another; after each run you will explain what appeared on the spreadsheet and give them a link to open it. After the first reconcile (which also fills unpaid tables), you will coach three practices before the payment update: mark **No Invoice Needed** on a parking fee, change a **Category** on Bank Transactions and run **Apply spreadsheet updates**, then optionally attach missing invoices that were never in email. After the November payment update, you will **walk them through December** so they see categories/counterparties carried into a new month workbook, Lumen’s unpaid invoice settling when the payment appears, and optionally two new missing invoices to attach. When the December path finishes, you **automatically turn off test mode** so they are ready for live bookkeeping.
+Open with a short welcome: this demo uses fixed **November then December 2024** sample data and local fixture emails (Gmail is not searched or changed). They will paste the main test commands one after another; after each run you will explain what appeared on the spreadsheet and give them a link to open it. After the first reconcile (which also fills unpaid tables), you will coach three practices before the payment update: mark **No Invoice Needed** on a parking fee, change a **Category** on Bank Transactions and run **Apply spreadsheet updates**, then optionally attach missing invoices that were never in email. After the November payment update, you will **walk them through December** so they see categories/counterparties carried into a new month workbook, Lumen’s unpaid invoice settling when the payment appears, and optionally two new missing invoices to attach. When the December path finishes, you **automatically turn off test mode** (session only) and suggest deleting the November and December sample Drive folders if they want to tidy up.
 
 ## Step 1 — Reconcile Bank Statement Test
 
@@ -165,13 +166,13 @@ Run Reconcile Bank Statement Test for December
 When Step 3 (and optional 3a) is done:
 
 1. Congratulate them — the sample bookkeeping flow is complete (November through December).
-2. **Automatically leave test mode** — do **not** ask whether they are done. Explain in one short plain-language line that you are turning off sample/test mode now so live bookkeeping no longer uses the Nov/Dec 2024 fixtures or the fixed Config **Today** dates. Then immediately follow **Leave test mode** in [`bookkeeping-test.md`](bookkeeping-test.md) (set session `active: false` + blank Config **Today** on both `202411` and `202412` sheets when present).
-3. Confirm test mode is off, then remind the two main live prompts (everyday month names; no skill file paths):
+2. **Automatically leave test mode** — do **not** ask whether they are done. Explain in one short plain-language line that you are turning off sample/test mode now so later chats use live bookkeeping instead of the Nov/Dec fixtures. Then immediately follow **Leave test mode** in [`bookkeeping-test.md`](bookkeeping-test.md): deactivate the session only — **do not** clear Config **Today** (or other practice dates) on the November or December sheets.
+3. Confirm test mode is off (session deactivated). Then **suggest cleanup**: share the real Drive **folder links** for the November (`202411` / `Y202411`) and December (`202412` / `Y202412`) month folders under Accounts when they exist, and say they can delete those folders in Drive if they no longer need the practice spreadsheets. Do not trash the folders yourself unless they ask. Never invent links.
+4. Remind the two main live prompts (everyday month names; no skill file paths):
 
    - **Reconcile Bank Statement**: `Run Reconcile Bank Statement` or `Reconcile my bank statement for November`
    - **Apply spreadsheet updates**: `I have updated the categories` or `I have updated the spreadsheet`
 
    They can still run `Find my unpaid invoices` alone later if they only need an unpaid refresh.
 
-4. **Optional cleanup** (mention once; only if they ask or clearly want it): it is fine to **delete the `2024` Drive folder** created by this demo (under the Accounts tree / `{drive.root_path}` layout from Quick start). That removes the sample year data only; it is not required.
 5. Stop unless they ask for something else. Do not nag them to start a live month.

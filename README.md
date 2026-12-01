@@ -77,7 +77,7 @@ You can also paste these prompts yourself **in order** (each stages sample data 
 
 After the first test, the guided demo walks you through marking **No Invoice Needed** on the sample **Metro Parking** bank line, changing a **Category** on Bank Transactions, then pasting `I have updated the spreadsheet`. It can also optionally walk you through downloading sample **missing** invoices (Staples, City Rides, Acme in November; Orbit Supplies, Cascade Couriers in December) from `skills/bank-reconciliation/test-data/manual-invoices/` on this repo and dropping them into chat to practice a manual attach. The December paste shows a new month workbook with Categories / Counterparties carried from November.
 
-When the demo finishes (including the December step), the agent **turns off test mode automatically** (deactivates the local session file and blanks Config **Today** on the November and December sample sheets when present). Starting live **Reconcile Bank Statement** while test mode is still on also prompts to disable it, unless you clearly asked for a Test/Demo run.
+When the demo finishes (including the December step), the agent **turns off test mode automatically** (deactivates the local session file; leaves practice Config dates on the sample sheets) and suggests deleting the November and December sample Drive folders (with links). Starting live **Reconcile Bank Statement** while test mode is still on also prompts to disable it, unless you clearly asked for a Test/Demo run.
 
 Compare results to `skills/bookkeeping-test/expected-results.md`.
 
