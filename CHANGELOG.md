@@ -10,6 +10,17 @@ in frontmatter (and the same value at the start of its `description`).
 
 ## [Unreleased]
 
+### Import — seed prior unpaid onto new month Summary
+
+- **Import bank CSV (1.3.0):** on **new** month only, after lookup-tab overlay,
+  copy open **Unpaid Expense / Unpaid Revenue** data rows from the previous
+  month’s Summary into the new sheet (Status formulas on new Config; no Bank /
+  Missing / Config copy). Re-import does not re-seed unpaid.
+- **Find Unpaid Invoices (1.7.1):** prose — Import may seed prior unpaid; still
+  read prior Summary for settlement/clear and rewrite target after settle.
+- Tutorial, expected-results Phase 4, guided demo / December test / demo docs
+  aligned.
+
 ### Guided demo — coach December + auto leave test mode
 
 - **Guided demo (1.5.0):** after November Update, required bridge into December;
@@ -20,10 +31,11 @@ in frontmatter (and the same value at the start of its `description`).
 
 ### Find Unpaid / Match — prior-month unpaid settlement
 
-- **Find Unpaid Invoices (1.7.0):** read previous-month Summary unpaid rows;
-  when a payment Debit/Credit matches on another month’s Bank, clear that prior
-  unpaid row, **move** the invoice PDF into the payment month’s Expenses/Revenue
-  folder, and set the Bank **Invoice** link.
+- **Find Unpaid Invoices (1.7.0 / 1.7.1):** read previous-month Summary unpaid
+  rows; when a payment Debit/Credit matches on another month’s Bank, clear that
+  prior unpaid row, **move** the invoice PDF into the payment month’s
+  Expenses/Revenue folder, and set the Bank **Invoice** link. 1.7.1 notes Import
+  may seed prior unpaid onto the new month.
 - **Match invoices (1.4.1):** after Unfiled / current-month folder, also check
   the previous month’s Expenses/Revenue and **move** a matching PDF into the
   current month when attaching (Unpaid Summary clear remains Find Unpaid).

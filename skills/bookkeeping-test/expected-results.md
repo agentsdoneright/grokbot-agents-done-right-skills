@@ -139,7 +139,8 @@ Session uses `statement_month: "202412"`, `today: "2024-12-20"`. Extracts contai
 - [ ] Fixture December `bank-statement.csv` is in Extracts for `202412`
 - [ ] **New** month reconciliation Google Sheet exists (from versioned template)
 - [ ] Lookup tabs (`Categories`, `Counterparties`, `Counterparty-Match`, `Counterparty-Category`, `Email matching`) have data rows copied from the November sheet when present (not empty template-only for repeating merchants)
-- [ ] Bank / Summary / Config were **not** copied wholesale from November
+- [ ] Open November **Unpaid Expense / Unpaid Revenue** data rows were **seeded** onto December Summary unpaid tables when present (e.g. Lumen Analytics may appear on Dec Unpaid right after Import, before Find Unpaid settles it)
+- [ ] Bank / Missing lists / Expenses by Category / Config were **not** copied wholesale from November
 - [ ] Raw CSV data pasted under raw headers; reconciliation Date/Counterparty/Category/Credit/Debit left blank by Import
 
 ### Categorise

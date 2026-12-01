@@ -119,8 +119,9 @@ Talk the operator through this segment; do not skip it after November Update.
 1. **Set the scene** (short, before the paste):
    - A **new** spreadsheet for December 2024 is created (they keep the November one too).
    - **Categories / Counterparties** (and related lookup tabs) are copied from November into that new sheet — that is month-to-month carryover.
+   - Open **unpaid** rows from November’s Summary are also copied onto December’s unpaid tables at Import (so Lumen may already show there briefly), then Find Unpaid settles them against the December payment.
    - The December bank extract has the usual repeating merchants, a **Lumen Analytics** payment for the November unpaid invoice (`LA-3301`), and two new merchants without emails (**Orbit Supplies**, **Cascade Couriers**) left missing on purpose.
-   - When the run finishes, Lumen should leave November’s Unpaid list and the invoice PDF should move into December Expenses.
+   - When the run finishes, Lumen should leave November’s Unpaid list (and Dec Unpaid) and the invoice PDF should move into December Expenses.
 2. Tell them why they are pasting: this stages December sample data and runs the same Import → Categorise → Match → Find Unpaid chain on the new month.
 3. Tell the operator to paste exactly:
 

@@ -66,9 +66,9 @@ Ask for **Reconcile Bank Statement** to run Import → Categorise → Match → 
   <Step title="Copy the versioned template, then copy lookups from last month">
     For a **new** month sheet, Drive-copy the shared Google Sheet from the version-named folder in `config/product.yaml` (`templates.reconciliation_sheet_version` must match the folder name; folder id `templates.reconciliation_version_folder_id`; Sheet pin `templates.reconciliation_sheet_id` / `templates.reconciliation_sheet_url`). Rename the copy from the sheet title pattern. The template is already a native Google Sheet (no `.xlsx` upload). Do not create a blank spreadsheet or edit the source template. Do not copy the entire previous month workbook.
 
-    If a previous month's sheet exists, copy **data rows only** into the new workbook for: `Categories`, `Counterparties`, `Counterparty-Match`, `Counterparty-Category`, and `Email matching`. Keep template headers/layout. Do not copy Bank / raw CSV / Summary / Config from last month. Never edit last month's sheet in place.
+    If a previous month's sheet exists, copy **data rows only** into the new workbook for: `Categories`, `Counterparties`, `Counterparty-Match`, `Counterparty-Category`, and `Email matching`. Also copy open **Unpaid Expense Invoices** and **Unpaid Revenue Invoices** data rows from the prior Summary into the new sheet’s matching unpaid tables (Status as formulas on the new Config; keep title/headers). Keep template headers/layout. Do not copy Bank / raw CSV / Missing lists / Expenses by Category / Config from last month. Never edit last month's sheet in place during Import.
 
-    If this month's sheet already exists (re-import), open it and clear/replace the raw CSV area; keep reference tabs.
+    If this month's sheet already exists (re-import), open it and clear/replace the raw CSV area; keep reference tabs — do not re-seed unpaid from the previous month.
   </Step>
 </Steps>
 
