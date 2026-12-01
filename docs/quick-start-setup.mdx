@@ -13,7 +13,7 @@ When you finish, your Bot will be connected to Google Drive and Sheets, with fol
 - A **Google account** for Drive and Sheets (the Bot will ask for access during setup)
 
 <Tip>
-  If you feel unsure about using your main Google account, create a **new Google account** just for this tutorial. You can switch to your real work account later.
+  If you feel unsure about granting Google Drive access to your main account, create a **new Google account** with a clean, isolated Drive just for agent work. You can switch to your real work account later. See [Grant Google Drive access](#grant-google-drive-access) for why the permission prompt looks so broad.
 </Tip>
 
 ## Create a new Bot
@@ -36,6 +36,14 @@ When you finish, your Bot will be connected to Google Drive and Sheets, with fol
   </Step>
 </Steps>
 
+## Whose books?
+
+After you create the Bot, it may ask **Whose books will I be looking after?** before you paste the Quick start message. That is normal Grok Bot onboarding — not part of the skills pack yet.
+
+For this tutorial, you can ignore this message.
+
+![Bot asks whose books it will look after](/docs/images/quick-start/02b-whose-books.png)
+
 ## Start Quick start
 
 You are now chatting with your new Bot. Paste this message exactly, then send it:
@@ -43,6 +51,8 @@ You are now chatting with your new Bot. Paste this message exactly, then send it
 > Follow the public skills repo bootstrap: read `AGENTS.md` from `https://github.com/agentsdoneright/grokbot-agents-done-right-skills`, then lead me through Quick start setup. Do not invent profile values.
 
 The Bot will explain what setup will do, then ask a few simple questions. **Nothing is created or changed until you say yes later.**
+
+![Quick start overview — nothing happens until you say yes](/docs/images/quick-start/03a-bootstrap-nothing-until-yes.png)
 
 <Note>
   When you say yes to setup, the Bot **downloads (saves) the shared skills pack** from the public GitHub repo onto your agent so it can run bookkeeping helpers. You can review those skills any time here: [skills on GitHub](https://github.com/agentsdoneright/grokbot-agents-done-right-skills/tree/main/skills). Further details and descriptions of what each skill does are in the [Reconciliation tutorial](/reconciliation-tutorial).
@@ -80,7 +90,7 @@ The Bot will explain what setup will do, then ask a few simple questions. **Noth
 
     Click **Use recommended settings** unless you specifically want to change something.
 
-    ![Recommended settings table with Use recommended settings](/docs/images/quick-start/04-recommended-settings.png)
+    ![Recommended settings with Use recommended settings](/docs/images/quick-start/04-recommended-settings.png)
   </Step>
 
   <Step title="Say yes to set things up">
@@ -96,9 +106,59 @@ The Bot will explain what setup will do, then ask a few simple questions. **Noth
 
 ## Grant Google Drive access
 
-When Google asks what Grok can access, leave the Drive options selected (or choose **Select all**), then click **Continue**.
+Setup needs Google Drive (and Sheets) connected. Follow the prompts in order.
 
-![Google sign-in screen asking for Drive access — click Continue](/docs/images/quick-start/06-google-drive-access.png)
+<Steps>
+  <Step title="Connect Google Drive in the chat">
+    When the Bot shows a **Google Drive** card, click **Connect**.
+
+    ![Let Grok Bot use Google Drive — Connect](/docs/images/quick-start/05b-connect-google-drive-card.png)
+  </Step>
+
+  <Step title="Continue on the Connect apps modal">
+    Grok may show a **Connect to Google Drive** window. Click **Continue**.
+
+    ![Connect to Google Drive modal — Continue](/docs/images/quick-start/05c-connect-google-drive-modal.png)
+  </Step>
+
+  <Step title="Choose your Google account">
+    Pick the Google account you want to use for this Bot (or **Use another account**). Prefer the isolated tutorial account if you created one.
+
+    ![Sign in with Google — Choose an account](/docs/images/quick-start/05d-google-choose-account.png)
+  </Step>
+
+  <Step title="Confirm sign-in">
+    Review the sign-in screen, then click **Continue**.
+
+    ![Sign in to Grok — Continue](/docs/images/quick-start/05e-google-sign-in-continue.png)
+  </Step>
+
+  <Step title="Allow Drive access">
+    When Google asks what Grok can access, leave the Drive options selected (or choose **Select all**), then click **Continue**.
+
+    ![Google asking for Drive access — Select all and Continue](/docs/images/quick-start/06-google-drive-access.png)
+
+    <Warning>
+      Google’s prompt often asks for access to **all of your Google Drive files**. That looks broader than bookkeeping needs.
+
+      [OWASP’s AI Agent Security guidance](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) recommends **tool security and least privilege**: grant agents the minimum tools required, and use per-tool permission scoping (for example read vs write, and specific resources).
+
+      Most agent platforms today — including Grok — cannot offer a narrow “only this folder” OAuth grant for Drive, so the connector permission is effectively all-or-nothing. These skills still **self-restrict** writes to your `/Agents Done Right` folder: **Accounts** for bookkeeping files and **Logs** for activity logs. They should not use the rest of your Drive for this work.
+
+      If you still feel unsure granting that level of access, create a **new Google account** so the Bot has a clean, isolated Drive for agent actions.
+    </Warning>
+
+    <Note>
+      Agent platforms still lack strong least-privilege controls — not only Grok. Agents Done Right is building a product for fine-grained control over what an agent can reach and do, aligned with OWASP’s AI Agent Security guidance. More soon.
+    </Note>
+  </Step>
+
+  <Step title="Return to Grok Bot">
+    When you see **Authorization complete**, click **Open Link** (or **Return to Grok Bot**) if the browser asks to open the Grok Bot link.
+
+    ![Authorization complete — Open Link to return to Grok Bot](/docs/images/quick-start/06b-authorization-complete.png)
+  </Step>
+</Steps>
 
 The Bot also checks that **Google Sheets** works. If either Drive or Sheets needs access, grant it when prompted and continue.
 
@@ -131,11 +191,7 @@ You should see a short summary similar to this: your name, company (**Demo Ltd**
 
 ![Quick start is ready summary](/docs/images/quick-start/08-quick-start-ready.png)
 
-On Google Drive, you should see an **Agents Done Right** folder:
-
-![My Drive showing the Agents Done Right folder](/docs/images/quick-start/09-drive-root-folder.png)
-
-Inside it, **Accounts** (for bookkeeping files) and **Logs** (for activity logs):
+On Google Drive, open **Agents Done Right**. Inside it you should see **Accounts** (for bookkeeping files) and **Logs** (for activity logs):
 
 ![Agents Done Right containing Accounts and Logs](/docs/images/quick-start/10-accounts-and-logs.png)
 

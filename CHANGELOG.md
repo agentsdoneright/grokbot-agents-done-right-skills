@@ -10,6 +10,18 @@ in frontmatter (and the same value at the start of its `description`).
 
 ## [Unreleased]
 
+### Docs — Quick start screenshots and Drive assurance
+
+- Refreshed Quick start setup screenshots (Connect → Google OAuth →
+  authorization complete, daily check, Drive Accounts/Logs), with personal
+  account emails/timezone labels redacted (first name “Michael” kept).
+  Added bootstrap “nothing until you say yes” screenshot after the matching
+  guide sentence.
+- Expanded **Grant Google Drive access**: OWASP least-privilege citation,
+  self-restriction to `/Agents Done Right` (Accounts + Logs), isolated Google
+  account tip, and note that Agents Done Right will add architectural scoped
+  access control later. Added pre-bootstrap **Whose books** step.
+
 ### Quick start — Agents Done Right routing skill
 
 - After Quick start verify, the Bot must save a Grok Bot platform skill named
