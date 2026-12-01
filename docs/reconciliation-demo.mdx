@@ -3,7 +3,7 @@ title: "Reconciliation demo"
 description: "Practice bank reconciliation with sample data — no live bank CSV or Gmail"
 ---
 
-This guide walks you through the **sample bookkeeping demo** after Quick start. You practice with fixed **November 2024** data. You do **not** need a real bank export, and the demo does **not** search or change your live Gmail.
+This guide walks you through the **sample bookkeeping demo** after Quick start. You practice with fixed **November then December 2024** data. You do **not** need a real bank export, and the demo does **not** search or change your live Gmail.
 
 Finish [Quick start setup](./quick-start-setup) first. When you are ready for a **real** month later, use the [Reconciliation tutorial](./reconciliation-tutorial).
 
@@ -20,6 +20,8 @@ In this demo you will:
 3. Tell the Bot you updated the spreadsheet so it applies those edits
 4. **Download** three sample invoice PDFs and **attach** them in chat
 5. Run a **sample payment update** so some unpaid invoices clear
+6. Run a **December** next-month reconcile (categories / counterparties carry over; a prior unpaid bill is paid)
+7. Optionally **attach** two more sample invoices for new December missing rows
 
 ## Start the demo
 
@@ -31,7 +33,7 @@ When the Bot asks you to start, paste this exactly:
 Run Reconcile Bank Statement Test
 ```
 
-The Bot builds a November 2024 practice spreadsheet on your Google Drive, categorises sample bank lines, matches invoices from **sample** emails (not your live inbox), and fills the Summary and unpaid tables. It then coaches a short sheet-edit practice, and can continue into a December workbook to show month-to-month carryover.
+The Bot builds a November 2024 practice spreadsheet on your Google Drive, categorises sample bank lines, matches invoices from **sample** emails (not your live inbox), and fills the Summary and unpaid tables. It then coaches a short sheet-edit practice, a payment update, and a December workbook so you can see month-to-month carryover and unpaid settlement.
 
 ![Demo welcome, first reconcile command, results, and sheet-edit coaching](/docs/images/reconciliation-demo/01-demo-welcome-and-reconcile.png)
 
@@ -284,15 +286,79 @@ Final Bank Transactions view: categorised lines, invoice links, Notes where need
 
 ![Final Bank Transactions tab after the full demo](/docs/images/reconciliation-demo/31-bank-transactions-final.png)
 
-## Optional next month — December reconcile
+## Next month — December reconcile
 
-The guided demo continues with a **December 2024** workbook so you can see Categories / Counterparties carried from November. When the Bot is ready, paste:
+After the November payment update, **Lumen Analytics** is still **pending** on the November Summary (no matching bank payment yet that month). The guided demo continues into **December 2024** so you can see:
+
+- A **new** month workbook with Categories / Counterparties carried from November
+- Open unpaid rows seeded onto December’s unpaid tables at Import, then settled when the December bank payment appears
+- **Lumen Analytics** (−$156.40, invoice `LA-3301`) leaving November’s **Unpaid Expense Invoices** list
+- Two new missing expense rows (**Orbit Supplies**, **Cascade Couriers**) left on purpose
+
+When the Bot is ready, paste:
 
 ```text
 Run Reconcile Bank Statement Test for December
 ```
 
-December includes repeating merchants, a **Lumen Analytics** bank Debit for the November invoice (`LA-3301`) — Import copies open unpaid rows onto the new December Summary, then Find Unpaid settles Lumen, clears that unpaid row on the November Summary, and moves the PDF into December Expenses — and two new missing rows (**Orbit Supplies**, **Cascade Couriers**) you can optionally attach from `skills/bank-reconciliation/test-data/manual-invoices/` the same way as Staples / City Rides.
+### December folder on Drive
+
+Under **Accounts → 2024 → Y202412** you get the same layout as November: **Expenses**, **Revenue**, and **Y202412_…_Reconciliation**.
+
+![December month folder with Expenses, Revenue, and the reconciliation spreadsheet](/docs/images/reconciliation-demo/33-month-folder-y202412.png)
+
+### What the December reconcile reports
+
+The chat confirms the December practice run: bank rows categorised, December sample-email invoices matched, and the Lumen payment settling last month’s unpaid invoice (PDF moved into December Expenses). **Orbit Supplies** and **Cascade Couriers** stay missing because there were no emails for them — the Bot may guess categories for those new suppliers and offer sample PDFs to attach next.
+
+![Chat after December reconcile with Lumen settled and Orbit/Cascade attach offer](/docs/images/reconciliation-demo/34-chat-december-reconcile-complete.png)
+
+### December Summary
+
+On the December **Summary** tab:
+
+- **Missing Expense Invoices** lists **Orbit Supplies** ($52.40) and **Cascade Couriers** ($22.80)
+- **Unpaid Expense / Unpaid Revenue** are empty after settlement (Lumen is not an unpaid leftover on December)
+
+![December Summary with Orbit and Cascade missing; unpaid tables empty](/docs/images/reconciliation-demo/35-december-summary-missing-orbit-cascade.png)
+
+### November unpaid cleared
+
+Open the **November** sheet beside December. After the December run, **Unpaid Expense Invoices** no longer lists **Lumen Analytics** — the prior-month unpaid row was cleared when the December bank Debit matched that invoice. Missing and unpaid tables on November look empty of data rows.
+
+![November Summary after December settle with unpaid tables empty](/docs/images/reconciliation-demo/36-november-summary-unpaid-cleared.png)
+
+<Info>
+  What happened: Import created the December workbook and carried open unpaid rows from November. Find Unpaid matched Lumen’s December Debit to invoice `LA-3301`, linked the Bank row, moved the PDF into December Expenses, and removed Lumen from November’s unpaid list.
+</Info>
+
+### December Bank Transactions
+
+**Bank Transactions** shows categorised December lines with Invoice links for matched rows. **Lumen Analytics**’ December Debit is matched to invoice `LA-3301` on the corresponding bank transaction, showing that bill is now paid. **Orbit Supplies** and **Cascade Couriers** stay highlighted in light red until you attach invoices (or mark them No Invoice Needed).
+
+![December Bank Transactions with Orbit and Cascade still missing invoices](/docs/images/reconciliation-demo/37-december-bank-transactions-missing.png)
+
+### Optional: attach December missing invoices
+
+Same practice as November — two invoices that “weren’t in email.”
+
+<Steps>
+  <Step title="Choose to attach the December samples">
+    When the Bot asks, choose **Yes, I’ll attach the December sample invoices** (or follow the links in chat).
+  </Step>
+  <Step title="Download the two PDFs">
+    Use the Bot’s links for **Orbit Supplies** ($52.40) and **Cascade Couriers** ($22.80) from the public sample files under `skills/bank-reconciliation/test-data/manual-invoices/`.
+  </Step>
+  <Step title="Attach and match">
+    Drop both PDFs into chat and send:
+
+    ```text
+    Match the invoices I just attached
+    ```
+
+    The agent files them under December **Expenses**, sets **Source = Manual**, and clears those lines from Missing Expense.
+  </Step>
+</Steps>
 
 ## Finish
 
