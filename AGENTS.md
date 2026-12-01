@@ -163,7 +163,7 @@ Keep progress updates short and friendly (“Checking Google Drive…”, “Sav
 
    If a routine with the same purpose already exists, **do not** create a duplicate — pause/edit that one instead. A new routine waits for its next scheduled time; offer **Test** once after creation when the UI supports it. Point them at Bot → Routines for Pause / Edit / Delete later. If they decline: acknowledge briefly; they can ask later to set up the update check.
 4. **Customise anytime (soft invite)** — in one or two short sentences, say they can customise these skills to their liking; whenever they want that, tell the agent and it will guide them through doing it with **version control**. Do **not** mention GitHub, private repos, or the word “Customizable” here (that detail comes later when they ask).
-5. **Ask once** whether they want a short **bookkeeping demonstration** with sample data (two guided steps; no live bank CSV; Gmail not used; creates a November 2024 practice spreadsheet on Drive). Buttons:
+5. **Ask once** whether they want a short **bookkeeping demonstration** with sample data (November then December guided steps; no live bank CSV; Gmail not used; creates 2024 practice spreadsheets on Drive). Buttons:
 
    - **Yes, show me the demo** (Recommended for first-time users)
    - **Skip for now**

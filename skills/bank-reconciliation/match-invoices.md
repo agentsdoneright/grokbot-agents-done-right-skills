@@ -1,25 +1,27 @@
 ---
 name: Match invoices
-version: 1.4.0
+version: 1.4.1
 description: >-
-  Version 1.4.0. Use when the user wants to match paid invoices to bank statement
+  Version 1.4.1. Use when the user wants to match paid invoices to bank statement
   rows in their Google Sheets reconciliation workbook: Unfiled Drive folders
-  first (Source=Drive), then email (Source=Email), then Manual chat uploads
-  (Source=Manual) for expense Debits and revenue Credits. Fill the Summary tab
-  with static values for Missing Expense Invoices and Missing Revenue Invoices
-  (agent-written candidate rows — no FILTER/QUERY) and live SUMIF formulas for
-  Expenses by Category Totals against Bank Transactions; never delete a
-  Summary table block when empty — keep title and headers, clear data only;
-  insert sheet rows before writing data; keep exactly one blank row between
-  stacked Summary tables; format Summary data cells Arial 10 (not bold) with
-  white / no fill background; highlight missing-invoice Bank rows in light red
-  with agent-applied cell fills only (never conditional formatting; strip
-  conflicting CF rules); exclude Categories.Invoice Required false, bank-fee
-  fallbacks, and Bank Notes with the operator no-invoice phrase (Personal /
-  Personal Expense Category alone does **not** mean no invoice needed).
-  Requires Import bank CSV and Categorise bank data first. If
+  first (Source=Drive), then current-month Expenses/Revenue, then previous-month
+  Expenses/Revenue (move into current month on match), then email (Source=Email),
+  then Manual chat uploads (Source=Manual) for expense Debits and revenue
+  Credits. Fill the Summary tab with static values for Missing Expense Invoices
+  and Missing Revenue Invoices (agent-written candidate rows — no FILTER/QUERY)
+  and live SUMIF formulas for Expenses by Category Totals against Bank
+  Transactions; never delete a Summary table block when empty — keep title and
+  headers, clear data only; insert sheet rows before writing data; keep exactly
+  one blank row between stacked Summary tables; format Summary data cells Arial
+  10 (not bold) with white / no fill background; highlight missing-invoice Bank
+  rows in light red with agent-applied cell fills only (never conditional
+  formatting; strip conflicting CF rules); exclude Categories.Invoice Required
+  false, bank-fee fallbacks, and Bank Notes with the operator no-invoice phrase
+  (Personal / Personal Expense Category alone does **not** mean no invoice
+  needed). Requires Import bank CSV and Categorise bank data first. If
   `{workspace.local_path}/bookkeeping-test-session.yaml` is active, use fixture
-  inbox/sent EMLs from that session instead of Gmail.
+  inbox/sent EMLs from that session instead of Gmail. Unpaid Summary settlement
+  remains Find Unpaid Invoices.
 ---
 # Match invoices to bank transactions
 
@@ -39,7 +41,7 @@ If you must save a PDF or scratch file **locally**, write it under `{workspace.l
 
 Do **not** search email/Drive for no-invoice-needed rows, do **not** list them as missing, do **not** light-red highlight them for missing invoices, and do **not** ask the operator for a file. (If an invoice already exists on the row, leave it.) Build a helper list of category names where Invoice Required is false for candidate evaluation; **also** exclude rows whose Notes match the phrase above — do not rely on Invoice Required alone.
 
-**Unpaid Summary data** (**Unpaid Expense Invoices** and **Unpaid Revenue Invoices**) is owned by **Find Unpaid Invoices** ([`skills/unpaid-invoices/unpaid-invoices.md`](../unpaid-invoices/unpaid-invoices.md)) — do not invent unpaid rows here.
+**Unpaid Summary data** (**Unpaid Expense Invoices** and **Unpaid Revenue Invoices**) is owned by **Find Unpaid Invoices** ([`skills/unpaid-invoices/unpaid-invoices.md`](../unpaid-invoices/unpaid-invoices.md)) — do not invent unpaid rows here, and do not clear prior-month unpaid Summary tables here (Find Unpaid owns cross-month unpaid settlement).
 
 ## Test session (optional)
 
@@ -66,7 +68,7 @@ At the start, check `{workspace.local_path}/bookkeeping-test-session.yaml`. If i
 - `Email` — invoice found via Gmail / test-session EML
 - `Manual` — operator uploaded the invoice into the agent chat
 
-Search order per Debit row: **Unfiled → email → Manual (later, after the unmatched report)**.
+Search order per Debit row: **Unfiled → current-month Expenses → previous-month Expenses → email → Manual (later, after the unmatched report)**.
 
 Unfiled expense path: `{drive.root_path}/{drive.accounts_folder}/{drive.unfiled_folder}/{drive.unfiled_expense_invoices}`. Ensure that folder exists (create `{drive.unfiled_folder}` and the expense invoices subfolder if missing). Ensure a `{drive.expenses_folder}` subfolder exists inside the spreadsheet's folder (create once, then reuse).
 
@@ -74,13 +76,16 @@ For every transactions-tab row with a Debit:
 
 1. **Check Unfiled first.** Search `{drive.root_path}/{drive.accounts_folder}/{drive.unfiled_folder}/{drive.unfiled_expense_invoices}` for a PDF that matches Date / Counterparty / Debit.
    - **When an Unfiled match is found:** **move** (do not copy) the file into the month `{drive.expenses_folder}`. Rename to `YYYYMMDD_Counterparty_Ref.pdf` if needed (`Ref` = invoice reference number, e.g. `20261115_Acme_INV78.pdf`); do not leave duplicates. Set **Invoice** as a filename-labeled hyperlink with **Clip** overflow (same rules as below). Fill **VAT** / **Ref** from the invoice when present. Write **Notes** only when something needs attention. Set **Source = `Drive`**. Update `Counterparties` contact fields from the invoice when present (same rules as email matches). Do **not** add or update `Email matching` solely because of a Drive match.
-2. **Else check `Email matching`.** Read the tab's headers and rows. If the row's Counterparty is listed:
+2. **Else check the current month `{drive.expenses_folder}`** for an already-filed PDF that matches Date / Counterparty / Debit (or Ref). If found and Invoice is empty, set **Invoice** as a filename-labeled hyperlink (Clip); fill **VAT** / **Ref** when present; leave **Source** blank if it was already filed earlier (not newly moved this run).
+3. **Else check the previous month’s `{drive.expenses_folder}`** (same Accounts year/month layout for the calendar month before the statement month; January rolls to the previous year folder). Search for a PDF that matches Counterparty / Debit / Ref (including invoice date near or before the bank date).
+   - **When a prior-month Expenses match is found:** **move** (do not copy) the file into the **current** month `{drive.expenses_folder}`. Rename to `YYYYMMDD_Counterparty_Ref.pdf` if needed; do not leave duplicates in the prior folder. Set **Invoice** as a filename-labeled hyperlink with **Clip** overflow. Fill **VAT** / **Ref** when present. Set **Source = `Drive`**. Do **not** clear prior-month Summary unpaid tables here — Find Unpaid owns that.
+5. **Else check `Email matching`.** Read the tab's headers and rows. If the row's Counterparty is listed:
    - **Live:** search Gmail on `{google_account}` with that rule (sender, subject keywords, attachment hints, etc.), narrowed by the row's Date and Debit amount.
    - **Test session active:** match against `inbox_emls` fixtures instead of Gmail.
-3. **Otherwise do a general search:**
+6. **Otherwise do a general search:**
    - **Live:** on `{google_account}` — counterparty name and raw merchant text, a date window of about two weeks before to a few days after the bank date, and the amount (also the original currency amount from the raw CSV columns for FX charges). Use Date, Counterparty and Debit as the key fields to confirm the match.
    - **Test session active:** match against `inbox_emls` as above.
-4. **When an email match is found:**
+7. **When an email match is found:**
    - Get the invoice: prefer a PDF attachment. If it's only in the body or behind a link, save the email as a PDF or download the linked PDF under `{workspace.local_path}/`, and say so in Notes.
    - Upload it to `{drive.expenses_folder}` inside the spreadsheet's folder. Name it `YYYYMMDD_Counterparty_Ref.pdf` (`Ref` = invoice reference number) and don't upload duplicates.
    - Put a link to the Drive file in the row's **Invoice** column: the **visible link text must be the saved filename**, not the raw URL. Use a Sheets hyperlink whose label is that filename. Format the **Invoice** column with **Clip** text overflow — do not Wrap.
@@ -90,14 +95,14 @@ For every transactions-tab row with a Debit:
    - Write Notes only when something needs attention (amount mismatch, multi-charge invoice, date far off, receipt instead of invoice, addressee not `{company.name}` — or not `company_addressee_override` when a test session sets it — or uncertain match).
    - **Update `Counterparties` contact fields** for this Counterparty from the invoice (Email, Phone, Registration, Address). Prefer finance / billing / accounts emails. If values **changed**, overwrite and **inform the operator** (old → new). Never invent contact fields.
    - Right away, if the counterparty wasn't already in `Email matching`, or the rule needed changing, add or update its row with the rule that worked, without duplicates.
-5. Skip **no-invoice-needed** rows (Categories.Invoice Required false, bank-fee fallbacks, and Notes phrase — see top of this skill) unless an invoice is already linked. Do not search for or request invoices for those Debits.
-6. Never send, reply to, or change any emails.
-7. Before reporting, re-read `Email matching` and confirm every **email** expense match has its rule saved there (Drive matches do not require an Email matching row).
-8. **Report (expenses):** the `{drive.expenses_folder}` folder link, the matches found (include **Source** counts: Drive / Email / Manual), any Notes written, Counterparties contact updates, and Debit rows still missing an invoice (Date, Counterparty, Debit) — **excluding** no-invoice-needed rows. When the operator uploads missing files, upload each to `{drive.expenses_folder}` with the same naming, put a filename-labeled hyperlink in Invoice (Clip overflow), fill VAT / Ref when known, set **Source = `Manual`**, and add a note if needed.
+8. Skip **no-invoice-needed** rows (Categories.Invoice Required false, bank-fee fallbacks, and Notes phrase — see top of this skill) unless an invoice is already linked. Do not search for or request invoices for those Debits.
+9. Never send, reply to, or change any emails.
+10. Before reporting, re-read `Email matching` and confirm every **email** expense match has its rule saved there (Drive matches do not require an Email matching row).
+11. **Report (expenses):** the `{drive.expenses_folder}` folder link, the matches found (include **Source** counts: Drive / Email / Manual), any Notes written, Counterparties contact updates, and Debit rows still missing an invoice (Date, Counterparty, Debit) — **excluding** no-invoice-needed rows. When the operator uploads missing files, upload each to `{drive.expenses_folder}` with the same naming, put a filename-labeled hyperlink in Invoice (Clip overflow), fill VAT / Ref when known, set **Source = `Manual`**, and add a note if needed.
 
 ## 3. Match revenue invoices (Credit rows)
 
-**Source** values are the same as expenses (`Drive` / `Email` / `Manual`). Search order per Credit row: **month Revenue folder (already filed) → Unfiled → email → Manual**.
+**Source** values are the same as expenses (`Drive` / `Email` / `Manual`). Search order per Credit row: **month Revenue folder (already filed) → Unfiled → previous-month Revenue → email → Manual**.
 
 Unfiled revenue path: `{drive.root_path}/{drive.accounts_folder}/{drive.unfiled_folder}/{drive.unfiled_revenue_invoices}`. Ensure that folder exists (create if missing).
 
@@ -106,10 +111,12 @@ For every transactions-tab row with a Credit:
 1. Ensure a Drive subfolder named `{drive.revenue_folder}` exists inside the spreadsheet's folder (create once, then reuse).
 2. **Check `{drive.revenue_folder}` first** for an existing PDF that matches Date / Counterparty / Credit (same `YYYYMMDD_Counterparty_Ref.pdf` naming when possible). If linking that already-filed file this run and **Source** is empty, leave **Source** blank (it was not matched from Unfiled this run).
 3. **Else check Unfiled.** Search the Unfiled revenue path for a matching PDF. On match: **move** (do not copy) into the month `{drive.revenue_folder}`, rename if needed, set Invoice / VAT / Ref / Notes as for expenses, and set **Source = `Drive`**.
-4. **Otherwise search email:**
+4. **Else check the previous month’s `{drive.revenue_folder}`** (January rolls to the previous year folder). Search for a PDF that matches Counterparty / Credit / Ref.
+   - **When a prior-month Revenue match is found:** **move** (do not copy) into the **current** month `{drive.revenue_folder}`, rename if needed; do not leave duplicates. Set Invoice / VAT / Ref as for expenses; set **Source = `Drive`**. Do **not** clear prior-month Summary unpaid tables here — Find Unpaid owns that.
+5. **Otherwise search email:**
    - **Live:** Gmail Sent on `{google_account}` for outbound invoices to that client (counterparty name, amount, date window of about two weeks before to a few days after the bank date).
    - **Test session active:** use `sent_emls` from the session file instead of Gmail Sent.
-5. **When an email match is found:**
+6. **When an email match is found:**
    - Prefer a PDF attachment; stage under `{workspace.local_path}/` if extracting from email.
    - Upload to `{drive.revenue_folder}` as `YYYYMMDD_Counterparty_Ref.pdf` (no duplicates).
    - Set **Invoice** as a filename-labeled hyperlink with Clip overflow.
@@ -117,9 +124,9 @@ For every transactions-tab row with a Credit:
    - Set **Source = `Email`**.
    - Update `Counterparties` Email / Phone / Registration / Address from the client's details when present; if values changed, overwrite and **inform the operator**. Prefer finance / billing emails. Never invent values.
    - Seed / keep the Counterparty on `Counterparties`, `Counterparty-Match`, and `Counterparty-Category` — the Counterparty is the **paying client**, not `{company.name}`.
-6. Skip **no-invoice-needed** Credit rows (same rule as expenses — Invoice Required false / bank-fee fallbacks / Notes phrase). Do not search for or request invoices for those Credits.
-7. Never send, reply to, or change any emails.
-8. **Report (revenue):** the `{drive.revenue_folder}` folder link, credit matches found (include **Source** counts), Counterparties updates, and Credit rows still missing an invoice — **excluding** no-invoice-needed rows. When the operator uploads a missing invoice in chat, upload to `{drive.revenue_folder}`, set Invoice / VAT / Ref as known, and set **Source = `Manual`**.
+7. Skip **no-invoice-needed** Credit rows (same rule as expenses — Invoice Required false / bank-fee fallbacks / Notes phrase). Do not search for or request invoices for those Credits.
+8. Never send, reply to, or change any emails.
+9. **Report (revenue):** the `{drive.revenue_folder}` folder link, credit matches found (include **Source** counts), Counterparties updates, and Credit rows still missing an invoice — **excluding** no-invoice-needed rows. When the operator uploads a missing invoice in chat, upload to `{drive.revenue_folder}`, set Invoice / VAT / Ref as known, and set **Source = `Manual`**.
 
 Then fill the Summary tab (section 4).
 

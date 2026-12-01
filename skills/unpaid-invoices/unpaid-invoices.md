@@ -1,28 +1,32 @@
 ---
 name: Find Unpaid Invoices
-version: 1.6.6
+version: 1.7.0
 description: >-
-  Version 1.6.6. Use when the user wants to Find Unpaid Invoices — find unpaid
+  Version 1.7.0. Use when the user wants to Find Unpaid Invoices — find unpaid
   expense invoices in their inbox and unpaid revenue invoices in Sent, list
   invoices not yet settled by bank Debit/Credit on the current or previous month
   sheets, refresh Summary Unpaid Expense Invoices and Unpaid Revenue Invoices,
-  or check pending payments awaiting the bank statement. Ensures Config (Today,
-  Expense Invoice grace period, Revenue Invoice grace period). Expense Status:
-  Status `paid` when checkbox true, else grace pending, else unpaid; ticking Paid
-  clears Note. Revenue Status via Reminder Sent then grace pending then unpaid. Paid /
-  Reminder Sent stamp Date Paid / Date Reminder Sent as static dates via the
-  sheet’s bound Apps Script (copied with the template) — never TODAY() formulas.
-  Do not inspect or install Apps Script at runtime. Formats unpaid data as Arial
-  10 with white / none background and keeps one blank row between Unpaid Expense
-  and Unpaid Revenue. Requires Import bank CSV and Categorise bank data (and
-  usually Match invoices / Reconcile Bank Statement) for the months being read.
-  Never deletes Summary table blocks when empty — keeps title/headers and clears
-  data only. If `{workspace.local_path}/bookkeeping-test-session.yaml` is active,
-  use that session’s today and fixture inbox/sent EMLs instead of Gmail.
+  or check pending payments awaiting the bank statement. Reads prior-month
+  Summary unpaid rows; when a payment matches on another month’s Bank, clears
+  that prior unpaid row, moves the invoice PDF into the payment month’s
+  Expenses/Revenue folder, and links Invoice on the matching Bank row. Ensures
+  Config (Today, Expense Invoice grace period, Revenue Invoice grace period).
+  Expense Status: Status `paid` when checkbox true, else grace pending, else
+  unpaid; ticking Paid clears Note. Revenue Status via Reminder Sent then grace
+  pending then unpaid. Paid / Reminder Sent stamp Date Paid / Date Reminder Sent
+  as static dates via the sheet’s bound Apps Script (copied with the template) —
+  never TODAY() formulas. Do not inspect or install Apps Script at runtime.
+  Formats unpaid data as Arial 10 with white / none background and keeps one
+  blank row between Unpaid Expense and Unpaid Revenue. Requires Import bank CSV
+  and Categorise bank data (and usually Match invoices / Reconcile Bank
+  Statement) for the months being read. Never deletes Summary table blocks when
+  empty — keeps title/headers and clears data only. If
+  `{workspace.local_path}/bookkeeping-test-session.yaml` is active, use that
+  session’s today and fixture inbox/sent EMLs instead of Gmail.
 ---
 # Find Unpaid Invoices
 
-Find invoices **received** (expense / inbox) and **sent** (revenue / Sent) that are not yet settled by a matching bank Debit or Credit on the current or previous month’s reconciliation workbook. Write the Summary **Unpaid Expense Invoices** and **Unpaid Revenue Invoices** tables (keep each block even when empty). This skill depends on **Import** + **Categorise** having already been run for the months being read — it does **not** import CSVs or create month sheets.
+Find invoices **received** (expense / inbox) and **sent** (revenue / Sent) that are not yet settled by a matching bank Debit or Credit on the current or previous month’s reconciliation workbook. Write the Summary **Unpaid Expense Invoices** and **Unpaid Revenue Invoices** tables on the **target** (most recent) workbook (keep each block even when empty). Also read prior-month Summary unpaid rows: when they settle against a payment-month Bank Debit/Credit, clear them from the prior Summary, **move** the PDF into that payment month’s Expenses/Revenue folder, and set the Bank **Invoice** link. This skill depends on **Import** + **Categorise** having already been run for the months being read — it does **not** import CSVs or create month sheets. Prior-month Summary unpaid clears and PDF relocates are intentional and limited to settled unpaid rows (Import’s “do not modify previous month” rule does not apply here).
 
 **Config (skill-local):**
 
@@ -56,7 +60,7 @@ At the start, check `{workspace.local_path}/bookkeeping-test-session.yaml`. If i
 - For inbox search, open each path/glob in `inbox_emls` — **never** search or change Gmail.
 - For Sent / revenue search, open each path/glob in `sent_emls` — **never** search Gmail Sent.
 - When `company_addressee_override` is set (e.g. **Demo Company Ltd**), use it for addressee checks instead of flagging a mismatch vs `{company.name}` alone.
-- Do **not** import a payment CSV, append bank Debits/Credits, or otherwise change the transactions tab — Import / Categorise own Bank rows (after Test Phase 3, the operator re-runs those skills first).
+- Do **not** import a payment CSV or invent/append bank Debits/Credits — Import / Categorise own creating Bank rows (after Test Phase 3, the operator re-runs those skills first). This skill **may** set **Invoice** / **Ref** on an existing Bank row when settling a cross-month unpaid payment (section 5b), and may clear settled rows from a prior-month unpaid Summary.
 - When extracting a PDF from an EML before Drive upload, stage under `{workspace.local_path}/`.
 - Write that fixed today into the Config row labeled **Today** (column B; static date, number format `d-mmm`) so Status grace formulas and Apps Script stamps match the fixture.
 
@@ -85,13 +89,21 @@ Session setup is owned by [`skills/bookkeeping-test/bookkeeping-test.md`](../boo
 
 ## 2. Read existing Unpaid Expense and Unpaid Revenue rows (if any)
 
+### 2a. Target workbook
+
 On the target workbook’s **Summary** tab, locate each block by **title / header text**, not fixed coordinates.
 
 **Unpaid Expense Invoices** expected headers: **Date | Counterparty | Amount | Ref | Invoice | Paid | Date Paid | Status | Note**.
 
 **Unpaid Revenue Invoices** expected headers: **Date | Counterparty | Amount | Ref | Invoice | Reminder Sent | Date Reminder Sent | Status | Note**.
 
-If a block exists, read every data row under the headers into memory (all columns). Treat **Paid** / **Reminder Sent** as true when the cell is boolean `TRUE`, checkbox checked, or a clear truthy value. Preserve these for merge (section 6). If a block is absent, start with an empty existing set for that side.
+If a block exists, read every data row under the headers into memory (all columns). Tag each row `source: target_summary`. Treat **Paid** / **Reminder Sent** as true when the cell is boolean `TRUE`, checkbox checked, or a clear truthy value. Preserve these for merge (section 6). If a block is absent, start with an empty existing set for that side.
+
+### 2b. Previous-month workbook (when present)
+
+If a previous-month reconciliation sheet exists, read its **Summary** Unpaid Expense and Unpaid Revenue blocks the same way (title/headers, all columns). Tag each row `source: prior_summary` and remember which month workbook it came from. These rows are settlement candidates even when the target Summary is empty (Import does not copy unpaid tables into a new month).
+
+Merge later by identity **Ref + Counterparty + Amount**: prefer **target** operator fields (Paid / Reminder Sent / Note / Invoice link) when both sheets have the same invoice; otherwise keep the prior row’s fields and Invoice link.
 
 ## 3. Search inbox for expense invoices
 
@@ -134,23 +146,36 @@ Recon sent fixtures that already match Credits on the statement will settle in s
 
 For each available recon sheet, resolve the transactions tab like bank reconciliation: start from `{drive.sheet_tab}`; if missing, find the tab with Date / Counterparty / Debit / Credit / Invoice (may be `Bank Transactions` or `Bank`). Locate the header row by **column names**.
 
-Collect every row with **Debit > 0**: Date, Counterparty, Debit, Ref, Invoice (and Category when present).
+Collect every row with **Debit > 0**: Date, Counterparty, Debit, Ref, Invoice (and Category when present), plus which **month workbook** the row lives on.
 
-Collect every row with **Credit > 0**: Date, Counterparty, Credit, Ref, Invoice (and Category when present).
+Collect every row with **Credit > 0**: Date, Counterparty, Credit, Ref, Invoice (and Category when present), plus which **month workbook** the row lives on.
 
 Treat a row as a **bank fee** when Category or Counterparty matches `bank fee` or `service fee` (case-insensitive). Bank-fee Debits are **not** payment evidence for vendor invoices.
 
 ## 5. Match invoices to bank rows
 
-An inbox (or existing unpaid expense) invoice is **settled** when a non–bank-fee Debit matches:
+Candidates for settlement include: inbox discoveries (section 3), Sent discoveries (section 3b), **target** unpaid rows (section 2a), and **prior-month** unpaid rows (section 2b).
+
+An expense invoice is **settled** when a non–bank-fee Debit matches:
 
 - **Amount** equals Debit (allow only trivial rounding; if FX makes equality unclear, prefer Ref / Counterparty confirmation and note uncertainty in chat — do not force a weak match), and
 - **Counterparty** loose match (contains / key words / `Counterparty-Match` / `Email matching` sender domain), and/or
-- **Ref** equals the sheet **Ref** when both are present.
+- **Ref** equals the sheet **Ref** when both are present (or Ref appears in the bank Description / merchant text when Bank Ref is blank).
 
-A sent (or existing unpaid revenue) invoice is **settled** when a Credit matches with the same amount / counterparty / Ref rules (Credit instead of Debit).
+A revenue invoice is **settled** when a Credit matches with the same amount / counterparty / Ref rules (Credit instead of Debit).
 
-Settled invoices are **removed** from the corresponding unpaid table (do not keep them as `pending`).
+For each settled invoice, **record** the matching Bank row (which month workbook + row identity: Date / Counterparty / Debit or Credit / Ref). Settled invoices are **removed** from unpaid tables (do not keep them as `pending`) — see section 5b for cross-month PDF move and prior Summary clear.
+
+### 5b. Cross-month settlement (prior Summary → payment month)
+
+When an invoice is settled and the matching Bank Debit/Credit is on a **different** month workbook than the unpaid Summary row that held it (typical: unpaid on **previous** Summary, payment on **current**/target Bank):
+
+1. **Resolve the invoice PDF.** Prefer the unpaid row’s **Invoice** hyperlink; else search the prior month `{drive.expenses_folder}` / `{drive.revenue_folder}` for `YYYYMMDD_Counterparty_Ref.pdf` or a file matching Ref / Counterparty / Amount; else use the PDF from the email discovery for that invoice.
+2. **Move** (do not copy) that file into the **payment month** folder — the month folder of the workbook that holds the matching Bank row — under `{drive.expenses_folder}` (expense) or `{drive.revenue_folder}` (revenue). Create the destination folder if missing. Keep `YYYYMMDD_Counterparty_Ref.pdf` naming; rename only to avoid collisions. Do **not** leave a duplicate in the prior folder.
+3. **Update the matching Bank row:** set **Invoice** to a filename-labeled hyperlink to the new Drive location (**Clip** overflow). Set **Ref** from the invoice when Bank Ref is empty. Do not invent amounts. Leave **Source** unchanged unless it is empty and this skill filed the PDF this run — then `Drive` is acceptable; do not overwrite an existing Source.
+4. **Clear the prior Summary unpaid row:** on the previous-month Summary, remove that invoice’s data row(s) from Unpaid Expense or Unpaid Revenue. **Keep** title and headers (empty shell when no unpaid rows remain). Preserve exactly one blank row between Unpaid Expense and Unpaid Revenue on that sheet. Set remaining unpaid **data** cells (if any) to Arial 10 regular with white / none background. Do **not** rewrite Missing Expense/Revenue or Expenses by Category on the prior sheet (Match owns those).
+
+Same-month settlement (payment Bank row and unpaid Summary on the same workbook) keeps today’s drop-from-unpaid behavior: do not move a PDF that is already in that month’s Expenses/Revenue folder unless it still needs uploading from email/Unfiled.
 
 ## 6. Merge candidates and classify for the report
 
@@ -159,9 +184,10 @@ Settled invoices are **removed** from the corresponding unpaid table (do not kee
 Build the expense candidate set:
 
 - All invoices found in section 3, **plus**
-- Existing Unpaid Expense Summary rows (section 2) that are still relevant: still in the email window, or **Paid** is true (awaiting bank), even if older than the window.
+- Existing Unpaid Expense Summary rows from the **target** workbook (section 2a) that are still relevant: still in the email window, or **Paid** is true (awaiting bank), even if older than the window, **plus**
+- Unpaid Expense rows from the **previous-month** Summary (section 2b) that are still unsettled (include even if older than the email window — prior Summary is authoritative for open unpaid).
 
-Identity key: **Ref + Counterparty + Amount**. When merging, **preserve** operator fields: **Paid** (checkbox), **Date Paid** (static date when present), **Note**, and an existing **Invoice** Drive link. Do **not** preserve static **Status** — Status is always rewritten as a formula in section 8. Do **not** overwrite a non-empty **Date Paid** with a formula.
+Identity key: **Ref + Counterparty + Amount**. When merging, **preserve** operator fields: **Paid** (checkbox), **Date Paid** (static date when present), **Note**, and an existing **Invoice** Drive link (prefer target over prior when both exist). Do **not** preserve static **Status** — Status is always rewritten as a formula in section 8. Do **not** overwrite a non-empty **Date Paid** with a formula.
 
 **Expense grace Note text** (exact):
 
@@ -181,9 +207,10 @@ Identity key: **Ref + Counterparty + Amount**. When merging, **preserve** operat
 Build the revenue candidate set:
 
 - All invoices found in section 3b, **plus**
-- Existing Unpaid Revenue Summary rows that are still relevant: still in the email window, or **Reminder Sent** is true, even if older than the window.
+- Existing Unpaid Revenue Summary rows from the **target** workbook that are still relevant: still in the email window, or **Reminder Sent** is true, even if older than the window, **plus**
+- Unpaid Revenue rows from the **previous-month** Summary (section 2b) that are still unsettled (include even if older than the email window).
 
-Preserve: **Reminder Sent**, **Date Reminder Sent** (static), **Note**, **Invoice** link. Do **not** preserve static **Status**.
+Preserve: **Reminder Sent**, **Date Reminder Sent** (static), **Note**, **Invoice** link (prefer target over prior when both exist). Do **not** preserve static **Status**.
 
 **Revenue grace Note text** (exact):
 
@@ -226,6 +253,8 @@ For every **expense** row that remains after section 6:
 For every **revenue** row that remains after section 6: same rules, but upload / reuse under `{drive.revenue_folder}` and prefer an existing Credit-row Invoice link when present.
 
 ## 8. Write the Summary blocks
+
+Write unpaid tables on the **target** workbook only (after section 5b has already cleared settled rows from the prior Summary when needed). Settled invoices — including those cleared from prior Summary — must **not** appear on the target rewrite.
 
 **Keep blocks; clear data when empty** (same pattern as match-invoices Summary): **never delete** an unpaid block because it has no rows. Always **keep** the title and headers. If it has **at least one** row after section 6, fill the table. If it has **no** rows, **clear** data under the headers so only the titled empty table remains.
 
@@ -292,7 +321,8 @@ Include:
 - Email window (`email_after` → today); expense grace `{grace_working_days_expense}` and revenue grace `{grace_working_days_revenue}`; confirm Config **Today** / expense grace / revenue grace labels were set.
 - Expense counts: **settled**, **pending** (grace), **`paid`** (checkbox, awaiting bank), **unpaid**.
 - Revenue counts: **settled**, **pending** (grace), **Reminder Sent**, **unpaid**.
+- **Cross-month settlements** (if any): Counterparty, Amount, Ref; which prior month unpaid row was cleared; payment-month Bank row; that the PDF was moved into that month’s Expenses/Revenue and Invoice was linked on Bank.
 - Lists for unpaid vs pending / paid / Reminder Sent: Date, Counterparty, Amount, Ref, Paid or Reminder Sent, and sheet Status / date columns (formula results / static dates).
-- In plain language: after paying a vendor, tick **Paid**; after chasing a client, tick **Reminder Sent**. Rows drop when the matching bank line appears and this skill is re-run. Keep the handback non-technical — do **not** mention Apps Script or `.gs` files.
+- In plain language: after paying a vendor, tick **Paid**; after chasing a client, tick **Reminder Sent**. Rows drop when the matching bank line appears and this skill is re-run (including when the payment lands next month — prior unpaid is cleared and the invoice file moves to that month). Keep the handback non-technical — do **not** mention Apps Script or `.gs` files.
 - Month `{drive.expenses_folder}` / `{drive.revenue_folder}` links and filename-labeled Invoice links.
-- When a test session is active, confirm Gmail was not used and the transactions tab was not modified by this skill.
+- When a test session is active, confirm Gmail was not used. Note that this skill may update Bank **Invoice** / **Ref** on settled payment rows and may clear prior-month unpaid Summary rows; it still does not import CSV or invent Bank Debit/Credit rows.

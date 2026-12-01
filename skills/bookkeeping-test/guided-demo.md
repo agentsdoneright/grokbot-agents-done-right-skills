@@ -1,20 +1,22 @@
 ---
 name: Bookkeeping Guided Demo
-version: 1.3.3
+version: 1.4.1
 description: >-
-  Version 1.3.3. Use when Quick start just finished and the operator agrees to a
+  Version 1.4.1. Use when Quick start just finished and the operator agrees to a
   bookkeeping demonstration, or when they ask to be guided through the sample
   bookkeeping test flow. Walks them through Reconcile Bank Statement Test,
   a sheet-edit practice (No Invoice Needed + category change via Apply
-  spreadsheet updates), optional manual missing-invoice attach, and Update Bank
-  Statement Test one paste at a time with newcomer-friendly spreadsheet
-  explanations and the live sheet link after each run. After the finale, asks
-  whether to leave test mode (deactivate session + blank Config Today). Does
-  not auto-run segments in one go.
+  spreadsheet updates), optional manual missing-invoice attach, Update Bank
+  Statement Test, then Reconcile Bank Statement Test for December (next-month
+  carryover + Lumen unpaid settlement) with optional Orbit/Cascade manual
+  attach — one paste at a time with newcomer-friendly spreadsheet explanations
+  and the live sheet link after each run. After the finale, asks whether to
+  leave test mode (deactivate session + blank Config Today on Nov and Dec
+  sheets). Does not auto-run segments in one go.
 ---
 # Bookkeeping Guided Demo
 
-Coach a **new** Grok Bot operator through the **two** sample bookkeeping test bundles **in order**, with a short sheet-edit practice after the first reconcile. Read [`config/profile.yaml`](../../config/profile.yaml) and [`config/product.yaml`](../../config/product.yaml) when you need Drive paths, company name, or `{github.public_skills_repo_url}`. Ground observations in [`expected-results.md`](expected-results.md) — paraphrase for newcomers; do not dump the raw checklist.
+Coach a **new** Grok Bot operator through the sample bookkeeping test bundles **in order** (November reconcile → sheet practice → optional manual attach → November update → December reconcile → optional December manual attach), with a short sheet-edit practice after the first reconcile. Read [`config/profile.yaml`](../../config/profile.yaml) and [`config/product.yaml`](../../config/product.yaml) when you need Drive paths, company name, or `{github.public_skills_repo_url}`. Ground observations in [`expected-results.md`](expected-results.md) — paraphrase for newcomers; do not dump the raw checklist.
 
 **Do not** invent amounts, invoices, or Drive links. **Do not** run a test bundle until the operator sends that prompt (or a clear equivalent). Between steps, give the exact paste text in a copyable block and **wait**. Prefer clickable choices / buttons when the platform supports them.
 
@@ -24,7 +26,7 @@ Long demo segments inherit action logging from the child test/reconcile skills a
 
 Assume Quick start is already verified (see [`AGENTS.md`](../../AGENTS.md)). If it is not, stop and run Quick start initiation first.
 
-Open with a short welcome: this demo uses fixed **November 2024** sample data and local fixture emails (Gmail is not searched or changed). They will paste the main test commands one after another; after each run you will explain what appeared on the spreadsheet and give them a link to open it. After the first reconcile (which also fills unpaid tables), you will coach three practices before the payment update: mark **No Invoice Needed** on a parking fee, change a **Category** on Bank Transactions and run **Apply spreadsheet updates**, then optionally attach missing invoices that were never in email.
+Open with a short welcome: this demo uses fixed **November then December 2024** sample data and local fixture emails (Gmail is not searched or changed). They will paste the main test commands one after another; after each run you will explain what appeared on the spreadsheet and give them a link to open it. After the first reconcile (which also fills unpaid tables), you will coach three practices before the payment update: mark **No Invoice Needed** on a parking fee, change a **Category** on Bank Transactions and run **Apply spreadsheet updates**, then optionally attach missing invoices that were never in email. After the November payment update, you will show **December** so they can see categories/counterparties carried into a new month workbook, with two new missing invoices to attach optionally.
 
 ## Step 1 — Reconcile Bank Statement Test
 
@@ -105,18 +107,59 @@ Run Update Bank Statement Test
 2. **Wait**, then read and follow [`update-bank-statement-test.md`](update-bank-statement-test.md).
 3. After the report, recap for a newcomer:
    - Share the spreadsheet link again.
-   - A sample payment CSV was imported: **Cobalt Mail** now has a matching Debit, so Cobalt **drops off** Unpaid Expense Invoices; **Northpeak Systems** has a matching Credit, so it **drops off** Unpaid Revenue Invoices; **Lumen Analytics** stays **pending** (still no matching bank payment); Summary / missing lists refreshed where needed.
+   - A sample payment CSV was imported: **Cobalt Mail** now has a matching Debit, so Cobalt **drops off** Unpaid Expense Invoices; **Northpeak Systems** has a matching Credit, so it **drops off** Unpaid Revenue Invoices; **Lumen Analytics** stays **pending** (still no matching bank payment on the November sheet); Summary / missing lists refreshed where needed.
    - **Metro Parking** should stay off Missing Expense when its Notes still contain `No invoice needed (operator)` (not re-flagged as missing).
    - Point at [`expected-results.md`](expected-results.md) § After Phase 3 if useful.
+4. Invite them to continue to Step 3 (December) so they can see how the next month carries categories and counterparties forward.
+
+## Step 3 — Reconcile Bank Statement Test for December
+
+1. Explain in plain language: the next paste creates a **December 2024** workbook. Import copies Categories / Counterparties (and related lookup tabs) from November into the new sheet. The December bank extract includes repeating merchants plus a **Lumen Analytics** payment for the November unpaid invoice (that unpaid row clears on November’s Summary and the PDF moves into December Expenses), and two new merchants without emails (**Orbit Supplies**, **Cascade Couriers**) left missing on purpose.
+2. Tell the operator to paste exactly:
+
+```text
+Run Reconcile Bank Statement Test for December
+```
+
+3. **Wait**, then read and follow [`reconcile-bank-statement-december-test.md`](reconcile-bank-statement-december-test.md).
+4. After the report, recap for a newcomer:
+   - Share the **December** spreadsheet link (under Accounts / `2024` / `Y202412` if needed).
+   - New month sheet; lookup tabs should already have November categories/counterparties for repeating merchants.
+   - December bank rows categorised; expense + revenue matches from December fixture emails; **Missing Expense** lists **Orbit Supplies** and **Cascade Couriers**.
+   - Call out **Lumen Analytics** (−$156.40, `LA-3301`): the December Bank Debit is linked to the invoice; Lumen is **gone** from November Unpaid Expense and is **not** on December Unpaid; the PDF lives under December Expenses.
+   - Point at [`expected-results.md`](expected-results.md) § After Phase 4 if useful.
+5. Then invite them to continue to Step 3a (or skip attach and go to Finale).
+
+## Step 3a — Optional: attach December missing invoices from GitHub (Recommended)
+
+1. Explain in plain language: same as November — download the sample PDFs that were never in email, drop them into chat, and ask the agent to match them (`Source = Manual`).
+2. Give these **public download links** (build from `{github.public_skills_repo_url}`):
+
+   - Orbit Supplies ($52.40): `{github.public_skills_repo_url}/raw/main/skills/bank-reconciliation/test-data/manual-invoices/20241212_Orbit_Supplies_OS-6102.pdf`
+   - Cascade Couriers ($22.80): `{github.public_skills_repo_url}/raw/main/skills/bank-reconciliation/test-data/manual-invoices/20241218_Cascade_Couriers_CC-2290.pdf`
+
+3. Present **buttons** (recommended first):
+
+   - **Yes, I’ll attach the December sample invoices** (Recommended)
+   - **Skip and continue**
+
+4. If **Skip**: acknowledge; go to Finale.
+5. If **Yes**:
+   - Tell them to download both PDFs, then **drop both into this chat**.
+   - Ask them to paste (or confirm): `Match the invoices I just attached`
+   - **Wait** for the files + that prompt (or clear equivalent).
+   - Then follow [`../bank-reconciliation/match-invoices.md`](../bank-reconciliation/match-invoices.md) for the Manual path on the **December** sheet: upload to month Expenses, set **Source = `Manual`**, filename-labeled Invoice links, refresh Summary (Orbit + Cascade leave Missing; clear light-red highlights).
+   - Confirm in plain language that Orbit Supplies and Cascade Couriers are no longer on Missing Expense. Point at [`expected-results.md`](expected-results.md) § After optional December manual attach if useful.
+6. Then go to Finale.
 
 ## Finale
 
-When Step 2 is done:
+When Step 3 (and optional 3a) is done:
 
-1. Congratulate them — the sample bookkeeping flow is complete.
-2. **Ask once** whether they are done with the sample/demo (prefer buttons). Explain plainly that to use live bookkeeping the agent **must disable test mode** (stops using the Nov 2024 sample fixtures and the fixed Config **Today** date). Choices:
+1. Congratulate them — the sample bookkeeping flow is complete (November through December).
+2. **Ask once** whether they are done with the sample/demo (prefer buttons). Explain plainly that to use live bookkeeping the agent **must disable test mode** (stops using the Nov/Dec 2024 sample fixtures and the fixed Config **Today** dates). Choices:
 
-   - **Yes, I’m done** (Recommended) → follow **Leave test mode** in [`bookkeeping-test.md`](bookkeeping-test.md) (set session `active: false` + blank Config **Today** on the session month sheet). Then remind the two main live prompts (everyday month names; no skill file paths):
+   - **Yes, I’m done** (Recommended) → follow **Leave test mode** in [`bookkeeping-test.md`](bookkeeping-test.md) (set session `active: false` + blank Config **Today** on both `202411` and `202412` sheets when present). Then remind the two main live prompts (everyday month names; no skill file paths):
 
      - **Reconcile Bank Statement**: `Run Reconcile Bank Statement` or `Reconcile my bank statement for November`
      - **Apply spreadsheet updates**: `I have updated the categories` or `I have updated the spreadsheet`

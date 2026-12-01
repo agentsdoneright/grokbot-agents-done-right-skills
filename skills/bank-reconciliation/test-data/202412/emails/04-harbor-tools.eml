@@ -1,0 +1,61 @@
+From: Harbor Tools Billing <billing@harbor-tools.example>
+To: Demo Company Ltd <ap@demo-company.example>
+Subject: Harbor Tools receipt HT-5620 =?utf-8?b?4oCU?= $35.50
+Date: Mon, 16 Dec 2024 11:12:00 +0000
+Message-ID: <ht-5620@mail.harbor-tools.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============harbortools562020241216=="
+
+--===============harbortools562020241216==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello Accounts Payable,
+
+Please find attached HT-5620 from Harbor Tools LLC.
+
+  Customer: Demo Company Ltd
+  Tax (NY 8%): $2.63
+  Total: $35.50
+  Related bank date (approx): 2024-12-17
+
+Thank you,
+Harbor Tools Billing
+billing@harbor-tools.example
+
+--===============harbortools562020241216==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="invoice-HT-5620.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjMKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3Vy
+Y2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAov
+QmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEg
+L1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9u
+dCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9T
+dWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMg
+OCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMg
+PDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1h
+Z2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2Jq
+CjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxv
+Zwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChhbm9ueW1vdXMpIC9DcmVhdGlvbkRhdGUg
+KEQ6MjAyNjEyMDExMjQ5NDYtMDMnMDAnKSAvQ3JlYXRvciAoYW5vbnltb3VzKSAvS2V5d29yZHMg
+KCkgL01vZERhdGUgKEQ6MjAyNjEyMDExMjQ5NDYtMDMnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExh
+YiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAodW5zcGVjaWZpZWQp
+IC9UaXRsZSAodW50aXRsZWQpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKNyAwIG9iago8PAov
+Q291bnQgMSAvS2lkcyBbIDQgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iago4IDAgb2JqCjw8
+Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDI3MAo+Pgpz
+dHJlYW0KR2Fybzo2Iy1OViY7QlRQTUtgYCIkUUc7X0NnP146Z1l0TUZPTFooPDZvVGhiYGxPVSNy
+cWhGUD1wcFQ1TD5oW1oya3FLb1dCPCpcR1t1Yj8nR1EsVVRzVzIpImVMIiRGXDU5V05NcT5Mb281
+PjhDJ2pTTmM+QzwrNFpKLF9MbyZrOU8kZ2pVTW9xLCRKW2FRbSspIV40MTouYmYwQFdaaUw8X3VE
+MG1NOy9HXUd1VShBdSM6Y1dKLVowQ2gvLT9pRkpcX0o4bEJMQUg/VkMyY1xbUGRhIkw/VT5waS90
+J21UPDpbSiVmQGRpWlNXMGVrZz9zL3VlKFQ8dGtzQTdALTxGbWleJltJcj0ndX4+ZW5kc3RyZWFt
+CmVuZG9iagp4cmVmCjAgOQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAK
+MDAwMDAwMDEwMiAwMDAwMCBuIAowMDAwMDAwMjA5IDAwMDAwIG4gCjAwMDAwMDAzMjEgMDAwMDAg
+biAKMDAwMDAwMDUxNCAwMDAwMCBuIAowMDAwMDAwNTgyIDAwMDAwIG4gCjAwMDAwMDA4NDMgMDAw
+MDAgbiAKMDAwMDAwMDkwMiAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzw4ZjhlYWZkOTU0NzY4
+YWE5YzhjNDVlMzkzNTA2YjliZT48OGY4ZWFmZDk1NDc2OGFhOWM4YzQ1ZTM5MzUwNmI5YmU+XQol
+IFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkK
+Ci9JbmZvIDYgMCBSCi9Sb290IDUgMCBSCi9TaXplIDkKPj4Kc3RhcnR4cmVmCjEyNjIKJSVFT0YK
+--===============harbortools562020241216==--

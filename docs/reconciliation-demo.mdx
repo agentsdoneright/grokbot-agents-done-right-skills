@@ -31,7 +31,7 @@ When the Bot asks you to start, paste this exactly:
 Run Reconcile Bank Statement Test
 ```
 
-The Bot builds a November 2024 practice spreadsheet on your Google Drive, categorises sample bank lines, matches invoices from **sample** emails (not your live inbox), and fills the Summary and unpaid tables. It then coaches a short sheet-edit practice.
+The Bot builds a November 2024 practice spreadsheet on your Google Drive, categorises sample bank lines, matches invoices from **sample** emails (not your live inbox), and fills the Summary and unpaid tables. It then coaches a short sheet-edit practice, and can continue into a December workbook to show month-to-month carryover.
 
 ![Demo welcome, first reconcile command, results, and sheet-edit coaching](/docs/images/reconciliation-demo/01-demo-welcome-and-reconcile.png)
 
@@ -276,7 +276,7 @@ The demo imports a small sample “later payments” CSV. **Cobalt Mail** and **
 
 ![Chat after Update Bank Statement Test with paid items and live prompts](/docs/images/reconciliation-demo/32-chat-update-test-complete.png)
 
-After the full demo path (including the payment update), Summary looks like a clean dashboard: missing tables empty of data rows, and only genuine unpaid leftovers such as Lumen.
+After the November path (including the payment update), Summary looks like a clean dashboard: missing tables empty of data rows, and unpaid leftovers such as Lumen still on the November sheet.
 
 ![Summary after the full demo with missing lists empty](/docs/images/reconciliation-demo/30-summary-after-full-demo.png)
 
@@ -284,9 +284,19 @@ Final Bank Transactions view: categorised lines, invoice links, Notes where need
 
 ![Final Bank Transactions tab after the full demo](/docs/images/reconciliation-demo/31-bank-transactions-final.png)
 
+## Optional next month — December reconcile
+
+The guided demo continues with a **December 2024** workbook so you can see Categories / Counterparties carried from November. When the Bot is ready, paste:
+
+```text
+Run Reconcile Bank Statement Test for December
+```
+
+December includes repeating merchants, a **Lumen Analytics** bank Debit for the November invoice (`LA-3301`) — Find Unpaid clears that unpaid row on the November Summary and moves the PDF into December Expenses — and two new missing rows (**Orbit Supplies**, **Cascade Couriers**) you can optionally attach from `skills/bank-reconciliation/test-data/manual-invoices/` the same way as Staples / City Rides.
+
 ## Finish
 
-When the Bot asks if you are done with the sample demo, choose **Yes, I’m done** if you want to leave **test mode** (so live months no longer use the November 2024 fixtures). It will remind you of the everyday prompts:
+When the Bot asks if you are done with the sample demo, choose **Yes, I’m done** if you want to leave **test mode** (so live months no longer use the November / December 2024 fixtures). It will remind you of the everyday prompts:
 
 - **Reconcile Bank Statement:** `Run Reconcile Bank Statement` or `Reconcile my bank statement for November`
 - **Apply spreadsheet updates:** `I have updated the categories` or `I have updated the spreadsheet`

@@ -1,0 +1,62 @@
+From: Acme Cloud Billing <billing@acme-cloud.example>
+To: Demo Company Ltd <ap@demo-company.example>
+Subject: Invoice INV-AC-1055 from Acme Cloud =?utf-8?b?4oCU?= $49.00
+Date: Tue, 03 Dec 2024 14:22:00 +0000
+Message-ID: <inv-ac-1055@mail.acme-cloud.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============acmecloud105520241203=="
+
+--===============acmecloud105520241203==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello Accounts Payable,
+
+Please find attached INV-AC-1055 from Acme Cloud, Inc..
+
+  Customer: Demo Company Ltd
+  CA sales tax (8%): $3.63
+  Total: $49.00
+  Related bank date (approx): 2024-12-05
+
+Thank you,
+Acme Cloud Billing
+billing@acme-cloud.example
+
+--===============acmecloud105520241203==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="invoice-INV-AC-1055.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjMKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3Vy
+Y2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAov
+QmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEg
+L1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9u
+dCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9T
+dWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMg
+OCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMg
+PDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1h
+Z2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2Jq
+CjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxv
+Zwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChhbm9ueW1vdXMpIC9DcmVhdGlvbkRhdGUg
+KEQ6MjAyNjEyMDExMjQ5NDYtMDMnMDAnKSAvQ3JlYXRvciAoYW5vbnltb3VzKSAvS2V5d29yZHMg
+KCkgL01vZERhdGUgKEQ6MjAyNjEyMDExMjQ5NDYtMDMnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExh
+YiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAodW5zcGVjaWZpZWQp
+IC9UaXRsZSAodW50aXRsZWQpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKNyAwIG9iago8PAov
+Q291bnQgMSAvS2lkcyBbIDQgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iago4IDAgb2JqCjw8
+Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDI3OQo+Pgpz
+dHJlYW0KR2Fybzs1dF87NyY7QlRPKCU3Z0IkQ2JZNUMjJixuKVxpXyFLKjR1YGA4KF5RYykvIk1r
+ZUImRWQyIjhoJSxwYTUyXTJabTc8dTxfPTtmP08jVUVmTDYnPWcsJTtzRTlsUVJjXD0wMjhJa20p
+Mls7S0VcOUMiJUE1aDFuQFFwJGEjLz4pMmVMQSdzTGxwZ1B0MUglaWcqYE1SZEJZcEMoYEBiIkBm
+WD9NUnRHa1k4IWBxXVRUcjglcFVmWW0xbEdvV3MjSiMiJEJbV2BzanJQM1NbPyNGOjQva1ciYG8y
+LWZUZTpfTjRBPG9tLnEwQkhOWk1WSzIyUydBb0cxYEtdY1BoQkM9Y2InLG5gPy1jIUxybWZPb34+
+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgOQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEg
+MDAwMDAgbiAKMDAwMDAwMDEwMiAwMDAwMCBuIAowMDAwMDAwMjA5IDAwMDAwIG4gCjAwMDAwMDAz
+MjEgMDAwMDAgbiAKMDAwMDAwMDUxNCAwMDAwMCBuIAowMDAwMDAwNTgyIDAwMDAwIG4gCjAwMDAw
+MDA4NDMgMDAwMDAgbiAKMDAwMDAwMDkwMiAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzw5NTU3
+ODRkNDNkNDgxM2Q0YTEyMDU1YTEwN2U5Yzk0Mj48OTU1Nzg0ZDQzZDQ4MTNkNGExMjA1NWExMDdl
+OWM5NDI+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3Bl
+bnNvdXJjZSkKCi9JbmZvIDYgMCBSCi9Sb290IDUgMCBSCi9TaXplIDkKPj4Kc3RhcnR4cmVmCjEy
+NzEKJSVFT0YK
+--===============acmecloud105520241203==--

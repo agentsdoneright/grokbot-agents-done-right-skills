@@ -1,0 +1,61 @@
+From: Cobalt Mail Billing <billing@cobalt-mail.example>
+To: Demo Company Ltd <ap@demo-company.example>
+Subject: Invoice CM-4501 from Cobalt Mail =?utf-8?b?4oCU?= $88.00
+Date: Sun, 15 Dec 2024 11:40:00 +0000
+Message-ID: <cm-4501@mail.cobalt-mail.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============cobaltmail450120241215=="
+
+--===============cobaltmail450120241215==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello Accounts Payable,
+
+Please find attached CM-4501 from Cobalt Mail, Inc..
+
+  Customer: Demo Company Ltd
+  Sales tax (8%): $6.52
+  Total: $88.00
+  Related bank date (approx): 2024-12-16
+
+Thank you,
+Cobalt Mail Billing
+billing@cobalt-mail.example
+
+--===============cobaltmail450120241215==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="invoice-CM-4501.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjMKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3Vy
+Y2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAov
+QmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEg
+L1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9u
+dCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9T
+dWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMg
+OCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMg
+PDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1h
+Z2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2Jq
+CjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxv
+Zwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChhbm9ueW1vdXMpIC9DcmVhdGlvbkRhdGUg
+KEQ6MjAyNjEyMDExMjQ5NDYtMDMnMDAnKSAvQ3JlYXRvciAoYW5vbnltb3VzKSAvS2V5d29yZHMg
+KCkgL01vZERhdGUgKEQ6MjAyNjEyMDExMjQ5NDYtMDMnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExh
+YiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAodW5zcGVjaWZpZWQp
+IC9UaXRsZSAodW50aXRsZWQpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKNyAwIG9iago8PAov
+Q291bnQgMSAvS2lkcyBbIDQgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iago4IDAgb2JqCjw8
+Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDI2OQo+Pgpz
+dHJlYW0KR2Fybzo2Iy1OViY7QlRQTUtjImxLb01LV2BjUjhaLmhxWChrMyssJiZbXVlMMWJKRlky
+b08tSjpoQ1EhYSpaXFBKYGlhX2YpXzZXTitOMiowSDYqYSZuWy86ZGpyI045JG5DJklsZE5OLTZi
+Qygjb0dMPUFVVkc0REVWPTtjYVs3QjFsRnRkMz1URD8wX2A/K0kjQUAnSlZnRiRvci0wW08oNCdg
+KkdSXkkmQ0pHI1wocWtfV1ZxbWpOOV4hckRxO05GUCEqNTZkL0UoMWBncFJLRUJDKC9hZEpOdGNY
+czlza0k5OEYoXGIhJTJSc1NSZ1YnQixDQ1MrNlhAUTxkMCUvczMiLXA7czBFfj5lbmRzdHJlYW0K
+ZW5kb2JqCnhyZWYKMCA5CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAow
+MDAwMDAwMTAyIDAwMDAwIG4gCjAwMDAwMDAyMDkgMDAwMDAgbiAKMDAwMDAwMDMyMSAwMDAwMCBu
+IAowMDAwMDAwNTE0IDAwMDAwIG4gCjAwMDAwMDA1ODIgMDAwMDAgbiAKMDAwMDAwMDg0MyAwMDAw
+MCBuIAowMDAwMDAwOTAyIDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPGQ2YTViNzU3OTBkN2Q4
+MzA4ZjFmN2U2N2MyNzQyNjY0PjxkNmE1Yjc1NzkwZDdkODMwOGYxZjdlNjdjMjc0MjY2ND5dCiUg
+UmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoK
+L0luZm8gNiAwIFIKL1Jvb3QgNSAwIFIKL1NpemUgOQo+PgpzdGFydHhyZWYKMTI2MQolJUVPRgo=
+--===============cobaltmail450120241215==--

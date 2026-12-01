@@ -10,7 +10,7 @@ This tutorial walks through a monthly bank reconciliation using a Grok Bot agent
 1. **Import** — prepare the month's Google Drive folder and Google Sheet, paste the bank CSV into the raw import columns only
 2. **Categorise** — fill Date, Counterparty, Category, Credit, and Debit; seed Categories and Counterparty reference tabs; verify totals
 3. **Match invoices** — match expense invoices (received) and revenue invoices (sent) — Unfiled Drive folders first, then email, then manual chat uploads; set each Bank row's **Source** (`Drive`, `Email`, or `Manual`); fill Summary; save links in the month Expenses and Revenue folders
-4. **Find Unpaid Invoices** — fill Summary Unpaid Expense / Unpaid Revenue tables from inbox and Sent (or test fixtures)
+4. **Find Unpaid Invoices** — fill Summary Unpaid Expense / Unpaid Revenue tables from inbox and Sent (or test fixtures); when a prior-month unpaid invoice matches a payment on this month’s bank, clear that prior unpaid row and move the PDF into this month’s Expenses/Revenue folder
 </Info>
 
 ## Prerequisites
@@ -30,7 +30,7 @@ This tutorial walks through a monthly bank reconciliation using a Grok Bot agent
 
 ## Try with test data
 
-After Quick start, prefer the guided **sample bookkeeping demo** (November 2024 fixtures; no live bank CSV or Gmail). Follow the screenshot walkthrough in [Reconciliation demo](./reconciliation-demo).
+After Quick start, prefer the guided **sample bookkeeping demo** (November then December 2024 fixtures; no live bank CSV or Gmail). Follow the screenshot walkthrough in [Reconciliation demo](./reconciliation-demo). After November Update, you can also paste `Run Reconcile Bank Statement Test for December` to see a new month workbook with Categories / Counterparties carried forward.
 
 When you are ready for a real month, leave test mode (or delete the session file) and continue with the live CSV export steps below. For a live month, ask for **Reconcile Bank Statement** (unpaid included) or **Find Unpaid Invoices** alone for an unpaid-only refresh.
 

@@ -1,0 +1,61 @@
+From: Northwind SaaS <invoices@northwind-saas.example>
+To: Demo Company Ltd <ap@demo-company.example>
+Subject: Your Northwind SaaS tax invoice NW-8910 =?utf-8?b?4oCU?= $120.00
+Date: Sat, 07 Dec 2024 09:05:00 +0000
+Message-ID: <nw-8910@mail.northwind-saas.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============northwind891020241207=="
+
+--===============northwind891020241207==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello Accounts Payable,
+
+Please find attached NW-8910 from Northwind SaaS Ltd.
+
+  Customer: Demo Company Ltd
+  VAT @ 20%: $20.00
+  Total: $120.00
+  Related bank date (approx): 2024-12-08
+
+Thank you,
+Northwind SaaS
+invoices@northwind-saas.example
+
+--===============northwind891020241207==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="invoice-NW-8910.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjMKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3Vy
+Y2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAov
+QmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEg
+L1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9u
+dCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9T
+dWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMg
+OCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMg
+PDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1h
+Z2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2Jq
+CjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxv
+Zwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChhbm9ueW1vdXMpIC9DcmVhdGlvbkRhdGUg
+KEQ6MjAyNjEyMDExMjQ5NDYtMDMnMDAnKSAvQ3JlYXRvciAoYW5vbnltb3VzKSAvS2V5d29yZHMg
+KCkgL01vZERhdGUgKEQ6MjAyNjEyMDExMjQ5NDYtMDMnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExh
+YiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAodW5zcGVjaWZpZWQp
+IC9UaXRsZSAodW50aXRsZWQpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKNyAwIG9iago8PAov
+Q291bnQgMSAvS2lkcyBbIDQgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iago4IDAgb2JqCjw8
+Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDI2Ngo+Pgpz
+dHJlYW0KR2FzSko6TVUiZCZCNCplTUtjI0coM1tzQFlmOGlaZydTI1JUUyZpMil0QDhuYE1Tck1I
+VUFLX18sPWteTDwiWVUpMW1aNUJlQ0NwYlwuRmssZiotOGFxXS9XPSlLOWg3T0A6ZlkoKE9TLDxA
+VGchJ0F0c3InJTNyZW9jXCcwYl80TSNKWFNJTitTTEdQJz90Rl5sSzpKNEBdXzRjSy5jOmQ0SCE+
+czdtOD5aaGtAZ2VwNm8kSFQxVVZMOCJJJ11UMjorOCgvaFQlb1A1V2dlIVY5blRVXiguRFwzOD8k
+K09bRyw6Q05Dai41WSQ/Sy1hOzhvciVmOy1QW0FqVGskZDVWM1tMMCFSfj5lbmRzdHJlYW0KZW5k
+b2JqCnhyZWYKMCA5CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAw
+MDAwMTAyIDAwMDAwIG4gCjAwMDAwMDAyMDkgMDAwMDAgbiAKMDAwMDAwMDMyMSAwMDAwMCBuIAow
+MDAwMDAwNTE0IDAwMDAwIG4gCjAwMDAwMDA1ODIgMDAwMDAgbiAKMDAwMDAwMDg0MyAwMDAwMCBu
+IAowMDAwMDAwOTAyIDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPDhhYzI4OTg4MjNhYTQxNmI3
+ZjI2YjI5OTBjMTBiOTFmPjw4YWMyODk4ODIzYWE0MTZiN2YyNmIyOTkwYzEwYjkxZj5dCiUgUmVw
+b3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0lu
+Zm8gNiAwIFIKL1Jvb3QgNSAwIFIKL1NpemUgOQo+PgpzdGFydHhyZWYKMTI1OAolJUVPRgo=
+--===============northwind891020241207==--

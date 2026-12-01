@@ -10,6 +10,35 @@ in frontmatter (and the same value at the start of its `description`).
 
 ## [Unreleased]
 
+### Find Unpaid / Match — prior-month unpaid settlement
+
+- **Find Unpaid Invoices (1.7.0):** read previous-month Summary unpaid rows;
+  when a payment Debit/Credit matches on another month’s Bank, clear that prior
+  unpaid row, **move** the invoice PDF into the payment month’s Expenses/Revenue
+  folder, and set the Bank **Invoice** link.
+- **Match invoices (1.4.1):** after Unfiled / current-month folder, also check
+  the previous month’s Expenses/Revenue and **move** a matching PDF into the
+  current month when attaching (Unpaid Summary clear remains Find Unpaid).
+
+### Bookkeeping test — December next-month demo fixtures
+
+- **December fixtures** under `skills/bank-reconciliation/test-data/202412/`
+  (bank CSV with repeating merchants, Lumen Analytics −$156.40 for Nov
+  `LA-3301`, Orbit Supplies + Cascade Couriers missing; Dec inbox/sent EMLs)
+  plus manual PDFs `20241212_Orbit_Supplies_OS-6102.pdf` /
+  `20241218_Cascade_Couriers_CC-2290.pdf`.
+- **Bookkeeping test (1.3.0):** Phase 4 staging; Leave test mode blanks Config
+  **Today** on both `202411` and `202412` sheets when present.
+- **Reconcile Bank Statement Test for December (1.1.0):** Phase 4 → Reconcile;
+  paste `Run Reconcile Bank Statement Test for December`; asserts Lumen
+  cross-month settlement.
+- **Guided demo (1.4.1):** Step 3 / 3a after November Update; Step 3 recap
+  claims Lumen settlement (Nov unpaid cleared, PDF in Dec Expenses).
+- **Reconcile Bank Statement (1.1.5):** treat December test nest / paste as
+  Test/Demo for the session gate.
+- README / skills README / reconciliation tutorial / expected-results Phase 4
+  updated.
+
 ### Docs — Reconciliation demo
 
 - New **Reconciliation demo** page (`docs/reconciliation-demo.mdx`): plain-language

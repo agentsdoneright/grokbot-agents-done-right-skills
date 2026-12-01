@@ -8,8 +8,11 @@ Use after each **test bundle** (or after the live skills that follow a staged ph
 | **Guided demo Step 1a** (Apply spreadsheet updates) | After Apply spreadsheet updates |
 | **Find Unpaid Invoices Test** | After Phase 2 (standalone only) |
 | **Update Bank Statement Test** | After Phase 3 |
+| **Reconcile Bank Statement Test for December** | After Phase 4 |
+| **Guided demo Step 3a** (December manual attach) | After optional December manual attach |
 
-Fixed month: **November 2024** (`202411`). Fixed today for unpaid windows: **2024-11-25**.
+Fixed November month: **November 2024** (`202411`). Fixed today for Nov unpaid windows: **2024-11-25**.  
+Fixed December month: **December 2024** (`202412`). Fixed today for Dec session: **2024-12-20**.
 
 ---
 
@@ -123,3 +126,54 @@ Extracts contain the payment CSV (includes Cobalt Mail debit `-88.00` and Northp
 - [ ] Lumen Analytics (`LA-3301`, `$156.40`) **still pending** (grace, unmatched); Note still the expense grace text; sheet Status formula `pending` (Config **Expense Invoice grace period (working days)**)
 - [ ] Gmail not used; Find Unpaid Invoices did not invent Bank rows (Import/Categorise/Match added or updated them)
 - [ ] Unpaid Expense block kept with the Lumen row still present; Unpaid Revenue block kept (empty shell or no Northpeak row); Arial 10 white-background data; one blank row before Unpaid Revenue
+
+---
+
+## After Phase 4 live skills (Reconcile Bank Statement Test for December)
+
+Session uses `statement_month: "202412"`, `today: "2024-12-20"`. Extracts contain `skills/bank-reconciliation/test-data/202412/bank-statement.csv`. Inbox includes December recon EMLs plus Cobalt + Lumen unpaid EMLs; sent includes December revenue EMLs plus Northpeak.
+
+### Import
+
+- [ ] Year / Extracts / `Y202412` folders exist under Accounts
+- [ ] Fixture December `bank-statement.csv` is in Extracts for `202412`
+- [ ] **New** month reconciliation Google Sheet exists (from versioned template)
+- [ ] Lookup tabs (`Categories`, `Counterparties`, `Counterparty-Match`, `Counterparty-Category`, `Email matching`) have data rows copied from the November sheet when present (not empty template-only for repeating merchants)
+- [ ] Bank / Summary / Config were **not** copied wholesale from November
+- [ ] Raw CSV data pasted under raw headers; reconciliation Date/Counterparty/Category/Credit/Debit left blank by Import
+
+### Categorise
+
+- [ ] One Bank row per CSV row; dates display as d-mmm
+- [ ] SUM(Credit) / SUM(Debit) match the December CSV totals
+- [ ] Every Bank row has a non-empty **Category**
+- [ ] Repeating merchants (Acme, Northwind, Brightline, Harbor, Cobalt, Riverstone, Pixelforge, Bank fee, Lumen) reuse November mappings where keys already exist; Orbit Supplies + Cascade Couriers get new mapping rows as needed
+- [ ] Bank includes **Lumen Analytics** Debit **−$156.40** (description / merchant references `LA-3301`)
+
+### Match invoices
+
+- [ ] Five expense matches from Dec recon inbox EMLs (Acme, Northwind, Brightline, Harbor, Cobalt) with **Source = `Email`**, Invoice hyperlinks under `{drive.expenses_folder}`
+- [ ] Two revenue matches from Dec sent EMLs (Riverstone `DC-2405`, Pixelforge `DC-2406`) with **Source = `Email`**, PDFs under `{drive.revenue_folder}`
+- [ ] Unmatched expense Debits remain for **Orbit Supplies** + **Cascade Couriers** (bank fee / Invoice Required false excluded from Missing)
+- [ ] Lumen Debit may already have an Invoice link if Match found the Nov Expenses PDF and moved it into Dec Expenses (prior-month folder check); otherwise Find Unpaid completes the link in the next section
+- [ ] Gmail was not used
+- [ ] **Summary — Missing Expense Invoices** lists Orbit Supplies ($52.40) + Cascade Couriers ($22.80) as static agent-written rows (Lumen is **not** missing — it is a prior unpaid settlement, not a Dec Match expense EML)
+- [ ] Summary table gaps / Arial 10 white data / empty shells kept as in Phase 1 rules
+
+### Find Unpaid Invoices
+
+- [ ] Config **Today** = `2024-12-20` (label-based); Gmail unused
+- [ ] Lumen Analytics (`LA-3301`, `$156.40`) **settled** against the December Debit: **not** listed on Dec **Unpaid Expense Invoices**
+- [ ] November Summary **Unpaid Expense Invoices** **no longer** lists Lumen (prior unpaid row cleared)
+- [ ] Invoice PDF for `LA-3301` is under **December** `{drive.expenses_folder}` (moved from November Expenses when it lived there); no duplicate left only in November
+- [ ] December Bank Lumen Debit has an **Invoice** filename-labeled hyperlink to that PDF; **Ref** = `LA-3301` when known
+
+### After optional December manual attach (guided demo Step 3a)
+
+Operator downloaded Orbit + Cascade PDFs from `skills/bank-reconciliation/test-data/manual-invoices/`, dropped them into chat, and re-ran Match invoices (Manual path) on the December sheet.
+
+- [ ] Orbit Supplies Debit matched with **Source = `Manual`**; Invoice filename-labeled under `{drive.expenses_folder}`
+- [ ] Cascade Couriers Debit matched with **Source = `Manual`**; Invoice under Expenses
+- [ ] **Summary — Missing Expense Invoices** no longer lists Orbit or Cascade
+- [ ] Light-red highlights cleared on those two Bank rows
+- [ ] Gmail still unused; files were not taken from fixture inbox/sent EMLs

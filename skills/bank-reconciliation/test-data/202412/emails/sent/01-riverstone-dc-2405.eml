@@ -1,0 +1,71 @@
+Content-Type: multipart/mixed; boundary="===============riverstone240520241217=="
+MIME-Version: 1.0
+From: Demo Company Ltd Billing <billing@demo-company.example>
+To: Riverstone Consulting LLC <ap@riverstone-consulting.example>
+Subject: Invoice DC-2405 from Demo Company Ltd — $1,900.00
+Date: Tue, 17 Dec 2024 10:15:00 +0000
+Message-ID: <dc-2405@mail.demo-company.example>
+
+--===============riverstone240520241217==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello Accounts Payable,
+
+Please find attached invoice DC-2405 for advisory work completed in December 2024.
+
+  Invoice: DC-2405
+  Bill to: Riverstone Consulting LLC
+  Email: ap@riverstone-consulting.example
+  Phone: +1 617 555 0142
+  Registration: EIN 84-1122334
+  Address: 88 Harbor Drive, Suite 400, Boston, MA 02110, USA
+  VAT: $0.00 (0% export)
+  Total: $1900.00
+  Related bank date (approx): 2024-12-19
+
+Kind regards,
+Demo Company Ltd Billing
+billing@demo-company.example
++44 20 7946 0958
+
+--===============riverstone240520241217==
+Content-Type: application/pdf
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="invoice-DC-2405.pdf"
+
+JVBERi0xLjMKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3Vy
+Y2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAov
+QmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEg
+L1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9u
+dCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9T
+dWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMg
+OCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMg
+PDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1h
+Z2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2Jq
+CjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxv
+Zwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChhbm9ueW1vdXMpIC9DcmVhdGlvbkRhdGUg
+KEQ6MjAyNjEyMDExMjQ5NDYtMDMnMDAnKSAvQ3JlYXRvciAoYW5vbnltb3VzKSAvS2V5d29yZHMg
+KCkgL01vZERhdGUgKEQ6MjAyNjEyMDExMjQ5NDYtMDMnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExh
+YiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAodW5zcGVjaWZpZWQp
+IC9UaXRsZSAodW50aXRsZWQpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKNyAwIG9iago8PAov
+Q291bnQgMSAvS2lkcyBbIDQgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iago4IDAgb2JqCjw8
+Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDQ2OQo+Pgpz
+dHJlYW0KR2FzMkU5Mj5VRCdTWjtaTVIxWXQkdCo6cExVMy8xZDApRFxcNy9Cay8jYzp1OExYckZo
+RCxwOV9gMk0laywubWJrRkNMPUVVaVZEJG8hZFFIL1JUXm5kUl1xLScvZSFBWmAlbD09TlIsPHB1
+czNeQ2FgYDJoTnJzKU5mIlYzYEBIPV9eJGV1T1JKOl83bzEyQDhydSNuQEE6XjRIP2BEPG1RPHNG
+RGxBNVJbMTdrQ1ltKERNJ3FCLiFcSVUjSEI3RUYtWlE7a3JGTGslKGpOMjswYzNVMVI7XkFJQ1Jy
+ZUc/STFTOV9IJmdmXDlWV2xKKEk/SEs/KjNea20xUFcpWVNxTjkuMXAnYkZJa2Y2cFxyNklBayw9
+S1tgVDpFPEhHbGEqajAiUitjZFNUSCJVJVFUREwnZypSJS5tPClkblMpZ0A3SyhvcUlkYSsoQDRR
+cjonZy9NTDkiIixoRUNscS8iSEdNPzdgS2paKj1FbWBybGVZKDIyYFlcMzgpI0dkT0okSUJPa0JB
+Jlw8KGV1VyIoamxBVVJSNGQ0UEpQIlgrQUE5ZUNWRW43ZVMxJyxeJ0xKKD0lXDwqViNWXmQzMHAt
+OzJTMDo6UW42NyRXSjpnZGZ+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDkKMDAwMDAwMDAwMCA2
+NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMDIgMDAwMDAgbiAKMDAwMDAwMDIw
+OSAwMDAwMCBuIAowMDAwMDAwMzIxIDAwMDAwIG4gCjAwMDAwMDA1MTQgMDAwMDAgbiAKMDAwMDAw
+MDU4MiAwMDAwMCBuIAowMDAwMDAwODQzIDAwMDAwIG4gCjAwMDAwMDA5MDIgMDAwMDAgbiAKdHJh
+aWxlcgo8PAovSUQgCls8YWYwMmMxOGIzYzY3MWFjYjJmNjBlMjhkNzA5MTZhMGY+PGFmMDJjMThi
+M2M2NzFhY2IyZjYwZTI4ZDcwOTE2YTBmPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1
+bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA2IDAgUgovUm9vdCA1IDAgUgovU2l6
+ZSA5Cj4+CnN0YXJ0eHJlZgoxNDYxCiUlRU9GCg==
+--===============riverstone240520241217==--

@@ -1,0 +1,67 @@
+Content-Type: multipart/mixed; boundary="===============pixelforge240620241218=="
+MIME-Version: 1.0
+From: Demo Company Ltd Billing <billing@demo-company.example>
+To: Pixelforge Studio <ap@pixelforge-studio.example>
+Subject: Invoice DC-2406 from Demo Company Ltd — $980.00
+Date: Wed, 18 Dec 2024 09:30:00 +0000
+Message-ID: <dc-2406@mail.demo-company.example>
+
+--===============pixelforge240620241218==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello Accounts Payable,
+
+Please find attached invoice DC-2406 for design services completed in December 2024.
+
+  Invoice: DC-2406
+  Bill to: Pixelforge Studio
+  Email: ap@pixelforge-studio.example
+  VAT: $0.00 (0% export)
+  Total: $980.00
+  Related bank date (approx): 2024-12-20
+
+Kind regards,
+Demo Company Ltd Billing
+billing@demo-company.example
+
+--===============pixelforge240620241218==
+Content-Type: application/pdf
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="invoice-DC-2406.pdf"
+
+JVBERi0xLjMKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3Vy
+Y2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAov
+QmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEg
+L1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9u
+dCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9T
+dWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMg
+OCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMg
+PDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1h
+Z2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2Jq
+CjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxv
+Zwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChhbm9ueW1vdXMpIC9DcmVhdGlvbkRhdGUg
+KEQ6MjAyNjEyMDExMjQ5NDYtMDMnMDAnKSAvQ3JlYXRvciAoYW5vbnltb3VzKSAvS2V5d29yZHMg
+KCkgL01vZERhdGUgKEQ6MjAyNjEyMDExMjQ5NDYtMDMnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExh
+YiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAodW5zcGVjaWZpZWQp
+IC9UaXRsZSAodW50aXRsZWQpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKNyAwIG9iago8PAov
+Q291bnQgMSAvS2lkcyBbIDQgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iago4IDAgb2JqCjw8
+Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDQ2Mgo+Pgpz
+dHJlYW0KR2FzMkQ/VmVObSdaSnUuJ14lYXEwbj0qXUEqdXFmQkpkUUQ1aV49IiRHMkRiXGg5ZyVJ
+WEI2bE0/YDo1QiI+SjhHT0lPMy86PipaQipSUW0+WCoxSCFCQ0NHZyhFQk9wW1lEZ01icEQ9RUJF
+dXVvNUAjdUtaYkpJL3Iqc2cjMWNiUnI1P1w+JUVMS0xXdWsuVF5oU3JqTismSSMsUkdOV1JwKFRA
+ZHFgXS1aSTU8VTEiSmJNMCJpaitHal4raGNJcjQwaWgyKD8rYFRIQExITGk7WChSK0VUSHRjdHM1
+aVZBR0JRWFBGXSNzLydKRmMiYFNBJC5ASChBIVtgPjQnRUBual84ZiZwVUZdXE5UPkteNClWTiE/
+MjYsc2wjZDEwM25baXBOQmJhZ1U/OjFxNzk/b3U5U0g1M2tKXkouaCJaKHBdV09UKVw6OVNOJiVB
+I2RbcWpQXnAuVjVjIlgyZCVBWj9tOT8qZDFSZmxuTGg8WFxUSjEoUkEtJU9wIVVFSTpxOUMxMS9y
+UjE2P0lqSCk0PjFtXCZCQm43XzpXZUhTWDcrUkt0RkskZGJjVmM9W1Q+MUZBbTE9NjVCPUh0XiFd
+Lydiai9YKjI7Qn4+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgOQowMDAwMDAwMDAwIDY1NTM1IGYg
+CjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEwMiAwMDAwMCBuIAowMDAwMDAwMjA5IDAwMDAw
+IG4gCjAwMDAwMDAzMjEgMDAwMDAgbiAKMDAwMDAwMDUxNCAwMDAwMCBuIAowMDAwMDAwNTgyIDAw
+MDAwIG4gCjAwMDAwMDA4NDMgMDAwMDAgbiAKMDAwMDAwMDkwMiAwMDAwMCBuIAp0cmFpbGVyCjw8
+Ci9JRCAKWzwwYmNhZTQxY2FlOTlkZTBlN2QyMzQ5MzllZGRhYWY1Mj48MGJjYWU0MWNhZTk5ZGUw
+ZTdkMjM0OTM5ZWRkYWFmNTI+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0t
+IGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDYgMCBSCi9Sb290IDUgMCBSCi9TaXplIDkKPj4K
+c3RhcnR4cmVmCjE0NTQKJSVFT0YK
+--===============pixelforge240620241218==--
