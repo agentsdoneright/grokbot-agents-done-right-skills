@@ -58,7 +58,7 @@ payment_csv_staged: false
 
 ## Leave test mode
 
-When the operator confirms they are done with the sample/demo (or asks to leave test mode / disable test mode), do **all** of the following. Guided demo Finale and Reconcile Bank Statement (live gate) call this section.
+When the operator confirms they are done with the sample/demo, asks to leave test mode / disable test mode, **or** the guided demo Finale runs (it leaves test mode automatically), do **all** of the following. Guided demo Finale and Reconcile Bank Statement (live gate) call this section.
 
 1. **Deactivate the session.** Set `active: false` in `{workspace.local_path}/bookkeeping-test-session.yaml` (prefer keeping the file so phase history remains). Deleting the file is acceptable if the operator asks to remove it.
 2. **Blank Config Today on November and December sample sheets when present.** Under `{drive.root_path}/{drive.accounts_folder}` for year `2024`, open each of these month workbooks if it exists: `202411` (session default before Phase 4) and `202412` (after December staging). On each **Config** tab, find the row whose column-A label is **Today** and clear column B (**blank** — empty cell, not `=TODAY()`). Resolve by label, never by a fixed cell address. Unpaid Status formulas already treat blank/0 Today as `TODAY()`. Always attempt both months when the demo may have created them; also clear the current session `statement_year` / `statement_month` sheet if it is some other month.

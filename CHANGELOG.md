@@ -10,6 +10,14 @@ in frontmatter (and the same value at the start of its `description`).
 
 ## [Unreleased]
 
+### Guided demo — coach December + auto leave test mode
+
+- **Guided demo (1.5.0):** after November Update, required bridge into December;
+  Step 3 talks the operator through the December reconcile (carryover, Lumen
+  settlement, Orbit/Cascade missing). Finale **automatically** runs Leave test
+  mode (no “are you done?” ask). README / skills README / reconciliation-demo
+  aligned.
+
 ### Find Unpaid / Match — prior-month unpaid settlement
 
 - **Find Unpaid Invoices (1.7.0):** read previous-month Summary unpaid rows;
@@ -32,8 +40,9 @@ in frontmatter (and the same value at the start of its `description`).
 - **Reconcile Bank Statement Test for December (1.1.0):** Phase 4 → Reconcile;
   paste `Run Reconcile Bank Statement Test for December`; asserts Lumen
   cross-month settlement.
-- **Guided demo (1.4.1):** Step 3 / 3a after November Update; Step 3 recap
-  claims Lumen settlement (Nov unpaid cleared, PDF in Dec Expenses).
+- **Guided demo:** Step 3 / 3a after November Update; Step 3 recap claims
+  Lumen settlement (Nov unpaid cleared, PDF in Dec Expenses). See also
+  Guided demo 1.5.0 (auto leave test mode).
 - **Reconcile Bank Statement (1.1.5):** treat December test nest / paste as
   Test/Demo for the session gate.
 - README / skills README / reconciliation tutorial / expected-results Phase 4

@@ -1,22 +1,22 @@
 ---
 name: Bookkeeping Guided Demo
-version: 1.4.1
+version: 1.5.0
 description: >-
-  Version 1.4.1. Use when Quick start just finished and the operator agrees to a
+  Version 1.5.0. Use when Quick start just finished and the operator agrees to a
   bookkeeping demonstration, or when they ask to be guided through the sample
   bookkeeping test flow. Walks them through Reconcile Bank Statement Test,
   a sheet-edit practice (No Invoice Needed + category change via Apply
   spreadsheet updates), optional manual missing-invoice attach, Update Bank
-  Statement Test, then Reconcile Bank Statement Test for December (next-month
-  carryover + Lumen unpaid settlement) with optional Orbit/Cascade manual
-  attach — one paste at a time with newcomer-friendly spreadsheet explanations
-  and the live sheet link after each run. After the finale, asks whether to
-  leave test mode (deactivate session + blank Config Today on Nov and Dec
-  sheets). Does not auto-run segments in one go.
+  Statement Test, then coaches Reconcile Bank Statement Test for December
+  (next-month carryover + Lumen unpaid settlement) with optional Orbit/Cascade
+  manual attach — one paste at a time with newcomer-friendly spreadsheet
+  explanations and the live sheet link after each run. At the finale,
+  automatically leaves test mode (deactivate session + blank Config Today on
+  Nov and Dec sheets). Does not auto-run segments in one go.
 ---
 # Bookkeeping Guided Demo
 
-Coach a **new** Grok Bot operator through the sample bookkeeping test bundles **in order** (November reconcile → sheet practice → optional manual attach → November update → December reconcile → optional December manual attach), with a short sheet-edit practice after the first reconcile. Read [`config/profile.yaml`](../../config/profile.yaml) and [`config/product.yaml`](../../config/product.yaml) when you need Drive paths, company name, or `{github.public_skills_repo_url}`. Ground observations in [`expected-results.md`](expected-results.md) — paraphrase for newcomers; do not dump the raw checklist.
+Coach a **new** Grok Bot operator through the sample bookkeeping test bundles **in order** (November reconcile → sheet practice → optional manual attach → November update → **talk them through December reconcile** → optional December manual attach), with a short sheet-edit practice after the first reconcile. Read [`config/profile.yaml`](../../config/profile.yaml) and [`config/product.yaml`](../../config/product.yaml) when you need Drive paths, company name, or `{github.public_skills_repo_url}`. Ground observations in [`expected-results.md`](expected-results.md) — paraphrase for newcomers; do not dump the raw checklist.
 
 **Do not** invent amounts, invoices, or Drive links. **Do not** run a test bundle until the operator sends that prompt (or a clear equivalent). Between steps, give the exact paste text in a copyable block and **wait**. Prefer clickable choices / buttons when the platform supports them.
 
@@ -26,7 +26,7 @@ Long demo segments inherit action logging from the child test/reconcile skills a
 
 Assume Quick start is already verified (see [`AGENTS.md`](../../AGENTS.md)). If it is not, stop and run Quick start initiation first.
 
-Open with a short welcome: this demo uses fixed **November then December 2024** sample data and local fixture emails (Gmail is not searched or changed). They will paste the main test commands one after another; after each run you will explain what appeared on the spreadsheet and give them a link to open it. After the first reconcile (which also fills unpaid tables), you will coach three practices before the payment update: mark **No Invoice Needed** on a parking fee, change a **Category** on Bank Transactions and run **Apply spreadsheet updates**, then optionally attach missing invoices that were never in email. After the November payment update, you will show **December** so they can see categories/counterparties carried into a new month workbook, with two new missing invoices to attach optionally.
+Open with a short welcome: this demo uses fixed **November then December 2024** sample data and local fixture emails (Gmail is not searched or changed). They will paste the main test commands one after another; after each run you will explain what appeared on the spreadsheet and give them a link to open it. After the first reconcile (which also fills unpaid tables), you will coach three practices before the payment update: mark **No Invoice Needed** on a parking fee, change a **Category** on Bank Transactions and run **Apply spreadsheet updates**, then optionally attach missing invoices that were never in email. After the November payment update, you will **walk them through December** so they see categories/counterparties carried into a new month workbook, Lumen’s unpaid invoice settling when the payment appears, and optionally two new missing invoices to attach. When the December path finishes, you **automatically turn off test mode** so they are ready for live bookkeeping.
 
 ## Step 1 — Reconcile Bank Statement Test
 
@@ -110,29 +110,36 @@ Run Update Bank Statement Test
    - A sample payment CSV was imported: **Cobalt Mail** now has a matching Debit, so Cobalt **drops off** Unpaid Expense Invoices; **Northpeak Systems** has a matching Credit, so it **drops off** Unpaid Revenue Invoices; **Lumen Analytics** stays **pending** (still no matching bank payment on the November sheet); Summary / missing lists refreshed where needed.
    - **Metro Parking** should stay off Missing Expense when its Notes still contain `No invoice needed (operator)` (not re-flagged as missing).
    - Point at [`expected-results.md`](expected-results.md) § After Phase 3 if useful.
-4. Invite them to continue to Step 3 (December) so they can see how the next month carries categories and counterparties forward.
+4. **Bridge to December (required).** In plain language, say November’s sample month is done, and the next step is the important part: a **new December workbook** that reuses the categories and counterparties they just built, shows Lumen’s unpaid bill getting paid, and leaves two new missing invoices for practice. Then go straight to Step 3 — do **not** end the demo after Step 2.
 
 ## Step 3 — Reconcile Bank Statement Test for December
 
-1. Explain in plain language: the next paste creates a **December 2024** workbook. Import copies Categories / Counterparties (and related lookup tabs) from November into the new sheet. The December bank extract includes repeating merchants plus a **Lumen Analytics** payment for the November unpaid invoice (that unpaid row clears on November’s Summary and the PDF moves into December Expenses), and two new merchants without emails (**Orbit Supplies**, **Cascade Couriers**) left missing on purpose.
-2. Tell the operator to paste exactly:
+Talk the operator through this segment; do not skip it after November Update.
+
+1. **Set the scene** (short, before the paste):
+   - A **new** spreadsheet for December 2024 is created (they keep the November one too).
+   - **Categories / Counterparties** (and related lookup tabs) are copied from November into that new sheet — that is month-to-month carryover.
+   - The December bank extract has the usual repeating merchants, a **Lumen Analytics** payment for the November unpaid invoice (`LA-3301`), and two new merchants without emails (**Orbit Supplies**, **Cascade Couriers**) left missing on purpose.
+   - When the run finishes, Lumen should leave November’s Unpaid list and the invoice PDF should move into December Expenses.
+2. Tell them why they are pasting: this stages December sample data and runs the same Import → Categorise → Match → Find Unpaid chain on the new month.
+3. Tell the operator to paste exactly:
 
 ```text
 Run Reconcile Bank Statement Test for December
 ```
 
-3. **Wait**, then read and follow [`reconcile-bank-statement-december-test.md`](reconcile-bank-statement-december-test.md).
-4. After the report, recap for a newcomer:
-   - Share the **December** spreadsheet link (under Accounts / `2024` / `Y202412` if needed).
+4. **Wait**, then read and follow [`reconcile-bank-statement-december-test.md`](reconcile-bank-statement-december-test.md).
+5. After the report, recap for a newcomer (walk the sheet with them):
+   - Share the **December** spreadsheet link (under Accounts / `2024` / `Y202412` if needed). Invite them to open it beside the November sheet if helpful.
    - New month sheet; lookup tabs should already have November categories/counterparties for repeating merchants.
    - December bank rows categorised; expense + revenue matches from December fixture emails; **Missing Expense** lists **Orbit Supplies** and **Cascade Couriers**.
    - Call out **Lumen Analytics** (−$156.40, `LA-3301`): the December Bank Debit is linked to the invoice; Lumen is **gone** from November Unpaid Expense and is **not** on December Unpaid; the PDF lives under December Expenses.
    - Point at [`expected-results.md`](expected-results.md) § After Phase 4 if useful.
-5. Then invite them to continue to Step 3a (or skip attach and go to Finale).
+6. Then invite them to continue to Step 3a (or skip attach and go to Finale).
 
 ## Step 3a — Optional: attach December missing invoices from GitHub (Recommended)
 
-1. Explain in plain language: same as November — download the sample PDFs that were never in email, drop them into chat, and ask the agent to match them (`Source = Manual`).
+1. Explain in plain language: same practice as November — two invoices that “weren’t in email.” Download the sample PDFs, drop them into chat, and ask the agent to match them (`Source = Manual`) on the **December** sheet.
 2. Give these **public download links** (build from `{github.public_skills_repo_url}`):
 
    - Orbit Supplies ($52.40): `{github.public_skills_repo_url}/raw/main/skills/bank-reconciliation/test-data/manual-invoices/20241212_Orbit_Supplies_OS-6102.pdf`
@@ -141,7 +148,7 @@ Run Reconcile Bank Statement Test for December
 3. Present **buttons** (recommended first):
 
    - **Yes, I’ll attach the December sample invoices** (Recommended)
-   - **Skip and continue**
+   - **Skip and finish the demo**
 
 4. If **Skip**: acknowledge; go to Finale.
 5. If **Yes**:
@@ -157,16 +164,13 @@ Run Reconcile Bank Statement Test for December
 When Step 3 (and optional 3a) is done:
 
 1. Congratulate them — the sample bookkeeping flow is complete (November through December).
-2. **Ask once** whether they are done with the sample/demo (prefer buttons). Explain plainly that to use live bookkeeping the agent **must disable test mode** (stops using the Nov/Dec 2024 sample fixtures and the fixed Config **Today** dates). Choices:
+2. **Automatically leave test mode** — do **not** ask whether they are done. Explain in one short plain-language line that you are turning off sample/test mode now so live bookkeeping no longer uses the Nov/Dec 2024 fixtures or the fixed Config **Today** dates. Then immediately follow **Leave test mode** in [`bookkeeping-test.md`](bookkeeping-test.md) (set session `active: false` + blank Config **Today** on both `202411` and `202412` sheets when present).
+3. Confirm test mode is off, then remind the two main live prompts (everyday month names; no skill file paths):
 
-   - **Yes, I’m done** (Recommended) → follow **Leave test mode** in [`bookkeeping-test.md`](bookkeeping-test.md) (set session `active: false` + blank Config **Today** on both `202411` and `202412` sheets when present). Then remind the two main live prompts (everyday month names; no skill file paths):
+   - **Reconcile Bank Statement**: `Run Reconcile Bank Statement` or `Reconcile my bank statement for November`
+   - **Apply spreadsheet updates**: `I have updated the categories` or `I have updated the spreadsheet`
 
-     - **Reconcile Bank Statement**: `Run Reconcile Bank Statement` or `Reconcile my bank statement for November`
-     - **Apply spreadsheet updates**: `I have updated the categories` or `I have updated the spreadsheet`
+   They can still run `Find my unpaid invoices` alone later if they only need an unpaid refresh.
 
-     They can still run `Find my unpaid invoices` alone later if they only need an unpaid refresh.
-
-   - **Not yet** → leave the session active; say they can ask anytime to turn off test mode; do **not** nag.
-
-3. **Optional cleanup** (only after they leave test mode, or if they ask): it is fine to **delete the `2024` Drive folder** created by this demo (under the Accounts tree / `{drive.root_path}` layout from Quick start). That removes the sample year data only; it is not required.
-4. Stop unless they ask for something else. Do not nag them to start a live month.
+4. **Optional cleanup** (mention once; only if they ask or clearly want it): it is fine to **delete the `2024` Drive folder** created by this demo (under the Accounts tree / `{drive.root_path}` layout from Quick start). That removes the sample year data only; it is not required.
+5. Stop unless they ask for something else. Do not nag them to start a live month.
