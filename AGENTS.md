@@ -137,7 +137,11 @@ Keep progress updates short and friendly (“Checking Google Drive…”, “Sav
     >
     > Skill body: open the workspace `AGENTS.md` and follow it (run Quick start if setup is missing/unverified; otherwise follow **Running a skill**). Do not invent profile values. Stay a normal general-purpose assistant otherwise. If the skill already exists, update it to match — do not create a duplicate.
 
-    If Quick start is already verified and this skill is missing, the operator may ask once: `Save the Agents Done Right skill from AGENTS.md Quick start`.
+    If Quick start is already verified and this skill is missing, the operator may ask once:
+
+    ```
+    Save the Agents Done Right skill from AGENTS.md Quick start
+    ```
 11. **Repo update state** (only after verify succeeds): Ensure `{workspace.local_path}/` exists. Write `{workspace.local_path}/repo-update-state.yaml` from the **local** `CHANGELOG.md` fingerprint (hash and/or latest `## [x.y.z]` heading) and set `last_checked_at` to now so the first routine run does not false-positive. Do **not** create the daily routine yet — offer it in step E.
 
 #### E. Done + skills list + optional routine + optional demo (buttons)

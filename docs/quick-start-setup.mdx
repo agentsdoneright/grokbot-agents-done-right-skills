@@ -48,7 +48,7 @@ For this tutorial, you can ignore this message. Pick any option, or just start t
 
 ## Start Quick start
 
-You are now chatting with your new Agent. Paste this message exactly, then send it:
+You are now chatting with your new Agent. Paste this message exactly, then press enter:
 
 ```
 Follow the public skills repo bootstrap: read AGENTS.md from 
@@ -63,16 +63,24 @@ The Agent will explain what setup will do, then ask a few simple questions. **No
 ![Quick start overview — nothing happens until you say yes](/docs/images/quick-start/03a-bootstrap-nothing-until-yes.png)
 
 <Note>
-  When you say yes to setup, the Agent saves that skills pack onto the agent (same pack linked at the top of this page). Further details and descriptions of what each skill does are in the [Reconciliation tutorial](./reconciliation-tutorial).
+  When you say yes to setup, the Agent downloads that skills pack into its cloud workspace. Nothing is saved on your computer — the Agent runs in the cloud and cannot access your local files.
+
+  Further details and descriptions of what each skill does are in the [Reconciliation tutorial](./reconciliation-tutorial).
 </Note>
 
 <Note>
   Unsure about pasting that message? First ask the Agent to **advise only** — it will explain what would happen and whether it looks safe, without running setup:
-
-  > Advise me what will happen if you follow the public skills repo bootstrap: `AGENTS.md` from `https://github.com/agentsdoneright/grokbot-agents-done-right-skills`. DO NOT RUN the bootstrap. Only advise me what the side effects will be.
-
-  When you are comfortable, paste the bootstrap message above to continue.
 </Note>
+
+```
+Advise me what will happen if you follow the public 
+skills repo bootstrap: AGENTS.md from 
+https://github.com/agentsdoneright/grokbot-agents-done-right-skills. 
+DO NOT RUN the bootstrap. Only advise me what the 
+side effects will be.
+```
+
+When you are comfortable, paste the bootstrap message above to continue.
 
 ![Agent starts Quick start and asks for your company name](/docs/images/quick-start/03-bootstrap-and-company.png)
 
@@ -190,7 +198,9 @@ After setup is verified, the Agent also saves a Grok Bot skill called **Agents D
 
 If you already finished Quick start on an older Agent and this skill is missing, ask once:
 
-> Save the Agents Done Right skill from AGENTS.md Quick start
+```
+Save the Agents Done Right skill from AGENTS.md Quick start
+```
 
 ## Confirm Quick start is ready
 
@@ -240,5 +250,16 @@ On Google Drive, open **Agents Done Right**. Inside it you should see **Accounts
 
 You can also ask in chat, for example:
 
-- `Run Reconcile Bank Statement` or `Reconcile my bank statement for November`
-- After you edit categories in the spreadsheet: `I have updated the categories`
+```
+Run Reconcile Bank Statement
+```
+
+```
+Reconcile my bank statement for November
+```
+
+After you edit categories in the spreadsheet:
+
+```
+I have updated the categories
+```
