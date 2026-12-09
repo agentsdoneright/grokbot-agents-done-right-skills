@@ -1,11 +1,21 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "name": "Skills",
+  "name": "Grok Bot Skills",
   "theme": "mint",
   "colors": {
     "primary": "#16A34A"
   },
   "navigation": {
-    "pages": ["quick-start-setup", "reconciliation-demo", "reconciliation-tutorial", "remove-everything"]
+    "groups": [
+      {
+        "group": "Skills",
+        "pages": [
+          "quick-start-setup",
+          "reconciliation-demo",
+          "reconciliation-tutorial",
+          "remove-everything"
+        ]
+      }
+    ]
   }
 }
