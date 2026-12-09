@@ -209,15 +209,15 @@ The agent asks you to make two edits, then tell it you are done.
 
 <Steps>
   <Step title="Mark Metro Parking as No Invoice Needed">
-    On **Summary → Missing Expense Invoices**, tick **No Invoice Needed** for **Metro Parking** ($15.00). Parking fees often have no formal invoice.
+    On **Summary → Missing Expense Invoices**, tick **No Invoice Needed** for **Metro Parking** (\$15.00). Parking fees often have no formal invoice.
   </Step>
   <Step title="City Rides as Personal Expensee">
-    On **Summary → Missing Expense Invoices**, tick **Personal Expense** for **City Rides** ($18.75). This is a personal expense that you don't want to be accounted in your books.
+    On **Summary → Missing Expense Invoices**, tick **Personal Expense** for **City Rides** (\$18.75). This is a personal expense that you don't want to be accounted in your books.
 
      ![Summary after sheet edits, before Apply](/docs/images/reconciliation-demo/41-summary-sheet-edits-before-apply.png)
   </Step>
   <Step title="Change Harbor Tools category">
-    On **Bank Transactions**, find **Harbor Tools** (−$32.99). You don't like how the agent has categorised this expense. Change its **Category** from Software Subscriptions to **Office Supplies** (edit the cell and type ``Office Supplies``).
+    On **Bank Transactions**, find **Harbor Tools** (−\$32.99). You don't like how the agent has categorised this expense. Change its **Category** from Software Subscriptions to **Office Supplies** (edit the cell and type ``Office Supplies``).
 
     ![Bank Transactions with Harbor Tools category selected for editing](/docs/images/reconciliation-demo/18-bank-transactions-edit-harbor-tools.png)
   </Step>
@@ -251,7 +251,7 @@ Some invoices never arrive by email. In real life you download from a merchant w
     When the agent asks, choose **Yes, I’ll attach the sample invoices** (or follow the same steps if you paste the command yourself).
   </Step>
   <Step title="Download the three PDFs">
-    In the chat, click the links the agent has given for the missing invoices (Staples $64.20, City Rides $18.75, and Acme revenue $2,500.00). Each link opens the PDF. Download each file to your computer.
+    In the chat, click the links the agent has given for the missing invoices (Staples \$64.20, City Rides \$18.75, and Acme revenue \$2,500.00). Each link opens the PDF. Download each file to your computer.
 
     ![Chat with sample invoice links for the missing PDFs](/docs/images/reconciliation-demo/24-attach-files-menu.png)
 
@@ -295,25 +295,32 @@ In a live month you can put PDFs (or images) here before you run reconcile — t
 
 ## Review unpaid invoices (manual)
 
-On the Summary tab now, the missing invoices lists should be empty, while **Cobalt Mail** and **Northpeak Systems** stay unpaid and **Lumen Analytics** stays pending payment received.
+On the Summary tab now, the missing-invoice lists should be empty, while **Cobalt Mail** and **Northpeak Systems** stay unpaid and **Lumen Analytics** stays pending payment received.
 
-**Unpaid Expense Invoices** and **Unpaid Revenue Invoices** are lists are for bills you still owe and invoices clients still owe you. You can update them by hand while you work through payments and follow-ups.
+**Unpaid Expense Invoices** and **Unpaid Revenue Invoices** list bills you still owe and invoices clients still owe you. You can update them by hand while you work through payments and follow-ups.
 
 ![Summary after matching attached invoices — unpaid lists still open](/docs/images/reconciliation-demo/27-summary-after-update.png)
 
+Try the checkboxes on those unpaid tables:
 
-- **Unpaid Expense Invoices — Paid:** When you pay a bill, tick **Paid**. The sheet automatically fills **Date Paid** with today, so you have a record of when you marked it.
-- **Unpaid Revenue Invoices — Reminder Sent:** When you chase a client, tick **Reminder Sent**. The sheet can record that you sent a reminder (and when), so you know who you have already followed up with.
+<Steps>
+  <Step title="Mark an expense as Paid">
+    On **Summary → Unpaid Expense Invoices**, when you pay a bill, tick **Paid**. The sheet automatically fills **Date Paid** with today, so you have a record of when you marked it.
+  </Step>
+  <Step title="Mark a revenue reminder as sent">
+    On **Summary → Unpaid Revenue Invoices**, when you chase a client, tick **Reminder Sent**. The sheet records that you sent a reminder (and when), so you know who you have already followed up with.
 
-![Summary unpaid tables with Paid and Reminder Sent checkboxes](/docs/images/reconciliation-demo/38-summary-unpaid-checkboxes.png)
+    ![Summary unpaid tables with Paid and Reminder Sent checkboxes](/docs/images/reconciliation-demo/38-summary-unpaid-checkboxes.png)
+  </Step>
+</Steps>
 
 <Note>
-  Ticking **Reminder Sent** only records the checkbox (and date) on the sheet. This skills pack does **not** send reminder emails for you. That behaviour is easy to add later as a custom extension if you want the agent to send those messages.
+  Ticking **Reminder Sent** only records the checkbox (and date) on the sheet. This skills pack does **not** send reminder emails to clients for you. You could add that behaviour as a custom extension if you want the agent to send those messages.
 </Note>
 
 ## Final sample step — payment update
 
-This step simulates **extra bank transactions that arrive later in the month**. You do not have to wait until month-end to reconcile — you can run the process as often as you like (for example daily). When new payments show up on the bank side, invoices that were already found in your inbox (or that you sent to clients) and marked **unpaid** can now be matched and cleared.
+This step simulates **extra bank transactions that arrive later in the month**. You do not have to wait until month-end to reconcile — you can run the process as often as you like (for example daily). When new payments show up on the bank side, invoices that were already found in your inbox (or that you sent to clients) and were listed as **unpaid** can now be matched and cleared.
 
 When the agent is ready, paste:
 
@@ -329,7 +336,7 @@ After the November path (including the payment update), Summary looks like a cle
 
 ![Summary after the full demo with missing lists empty](/docs/images/reconciliation-demo/30-summary-after-full-demo.png)
 
-Final Bank Transactions view: categorised lines, invoice links, Notes where needed, and Bank Extract still on the right for comparison.
+Final Bank Transactions view: categorised lines, invoices linked and Bank Extract still on the right for comparison.
 
 ![Final Bank Transactions tab after the full demo](/docs/images/reconciliation-demo/31-bank-transactions-final.png)
 
@@ -339,7 +346,7 @@ After the November payment update, **Lumen Analytics** is still **pending** on t
 
 - A **new** month workbook with Categories / Counterparties carried from November
 - Open unpaid rows seeded onto December’s unpaid tables at Import, then settled when the December bank payment appears
-- **Lumen Analytics** (−$156.40, invoice `LA-3301`) leaving November’s **Unpaid Expense Invoices** list
+- **Lumen Analytics** (−\$156.40, invoice `LA-3301`) leaving November’s **Unpaid Expense Invoices** list
 - Two new missing expense rows (**Orbit Supplies**, **Cascade Couriers**) left on purpose
 
 When the agent is ready, paste:
@@ -356,7 +363,7 @@ Under **Accounts → 2024 → Y202412** you get the same layout as November: **E
 
 ### What the December reconcile reports
 
-The chat confirms the December practice run: bank rows categorised, December sample-email invoices matched, and the Lumen payment settling last month’s unpaid invoice (PDF moved into December Expenses). **Orbit Supplies** and **Cascade Couriers** stay missing because there were no emails for them — the agent may guess categories for those new suppliers and offer sample PDFs to attach next.
+The agent confirms the December practice run: bank rows categorised, December sample-email invoices matched, and the Lumen payment settling last month’s unpaid invoice (PDF moved into December Expenses). **Orbit Supplies** and **Cascade Couriers** stay missing because there were no emails for them — the agent may guess categories for those new suppliers and offer sample PDFs to attach next.
 
 ![Chat after December reconcile with Lumen settled and Orbit/Cascade attach offer](/docs/images/reconciliation-demo/34-chat-december-reconcile-complete.png)
 
@@ -364,7 +371,7 @@ The chat confirms the December practice run: bank rows categorised, December sam
 
 On the December **Summary** tab:
 
-- **Missing Expense Invoices** lists **Orbit Supplies** ($52.40) and **Cascade Couriers** ($22.80)
+- **Missing Expense Invoices** lists **Orbit Supplies** (\$52.40) and **Cascade Couriers** (\$22.80)
 - **Unpaid Expense / Unpaid Revenue** are empty after settlement (Lumen is not an unpaid leftover on December)
 
 ![December Summary with Orbit and Cascade missing; unpaid tables empty](/docs/images/reconciliation-demo/35-december-summary-missing-orbit-cascade.png)
@@ -394,10 +401,10 @@ Same practice as November — two invoices that “weren’t in email.”
     When the agent asks, choose **Yes, I’ll attach the December sample invoices** (or follow the links in chat).
   </Step>
   <Step title="Download the two PDFs">
-    Use the agent’s links for **Orbit Supplies** ($52.40) and **Cascade Couriers** ($22.80) from the public sample files under `skills/bank-reconciliation/test-data/manual-invoices/`.
+    Use the links provided by the agent to download the invoices for **Orbit Supplies** (\$52.40) and **Cascade Couriers** (\$22.80).
   </Step>
   <Step title="Attach and match">
-    Drop both PDFs into chat and send:
+    Drop both PDFs into chat and paste:
 
     ```text
     Match the invoices I just attached
