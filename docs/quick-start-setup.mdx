@@ -1,13 +1,13 @@
 ---
 title: "Quick start setup"
-description: "Create a Grok Bot and run Quick start for bookkeeping helpers"
+description: "Create a Grok Bot and run Quick start to intall the Skills Pack"
 ---
 
 This guide walks you through setting up your **xAI Grok Bot** from scratch. 
 
-When you finish, your Agent will be connected to your Google Drive and **installs the shared skills pack** onto your Grok Bot. You can browse that pack on GitHub: [skills on GitHub](https://github.com/agentsdoneright/grokbot-agents-done-right-skills/tree/main/skills). 
+When you finish, your Agent will be connected to your Google Drive and installs the **[Agents Done Right Skills Pack](https://github.com/agentsdoneright/grokbot-agents-done-right-skills/tree/main/skills)** onto your Grok Bot. 
 
-When you want to undo setup later — skills, Google access, Drive folders, and related files — follow [How to remove everything](./remove-everything).
+When you want to undo setup later — uninstalll the skills pack, Google access, Drive folders, and related files — follow [How to remove everything](./remove-everything).
 
 ## What you need
 
@@ -40,15 +40,23 @@ When you want to undo setup later — skills, Google access, Drive folders, and 
 
 ## Whose books?
 
-After you create the Agent, it may ask a question such as **Whose books will I mostly be looking after?** (or **Whose books will I be looking after?**; the wording can vary) before you paste the Quick start message. That is normal Grok Bot onboarding — not part of the skills pack yet.
+After you create the Agent, it may ask a question such as **Whose books will I mostly be looking after?** (or **Whose books will I be looking after?**; the wording can vary) before you paste the Quick start message. That is a normal Grok Bot agent agent chat message asking what task you would like to start with — not part of the skills pack yet.
 
-For this tutorial, you can ignore this message. Pick any option, or just start the Quick start message below.
+For this tutorial, you can ignore this message. Pick any option, or just skip to the next Quick start setup section below.
 
 ![Agent asks whose books it will look after](/docs/images/quick-start/02a-whose-books-mostly.png)
 
-## Start Quick start
+## Quick start setup
 
-You are now chatting with your new Agent. Paste this message exactly, then press enter:
+You are now chatting with your new Agent. 
+
+<Note>
+  The following steps instructs the Agent to download the skills pack into its cloud workspace. Nothing is saved on your computer — the Agent runs in the cloud and cannot access your local files.
+
+  Further details and descriptions of what each skill does are in the [Reconciliation tutorial](./reconciliation-tutorial).
+</Note>
+
+Paste this message exactly, then press enter:
 
 ```
 Follow the public skills repo bootstrap: read AGENTS.md from 
@@ -60,45 +68,25 @@ then lead me through Quick start setup. Do not invent profile values.
 
 The Agent will explain what setup will do, then ask a few simple questions. **Nothing is created or changed until you say yes later.**
 
-![Quick start overview — nothing happens until you say yes](/docs/images/quick-start/03a-bootstrap-nothing-until-yes.png)
 
-<Note>
-  When you say yes to setup, the Agent downloads that skills pack into its cloud workspace. Nothing is saved on your computer — the Agent runs in the cloud and cannot access your local files.
+## Answer the setup questions
 
-  Further details and descriptions of what each skill does are in the [Reconciliation tutorial](./reconciliation-tutorial).
-</Note>
-
-<Note>
-  Unsure about pasting that message? First ask the Agent to **advise only** — it will explain what would happen and whether it looks safe, without running setup:
-</Note>
-
-```
-Advise me what will happen if you follow the public 
-skills repo bootstrap: AGENTS.md from 
-https://github.com/agentsdoneright/grokbot-agents-done-right-skills. 
-DO NOT RUN the bootstrap. Only advise me what the 
-side effects will be.
-```
-
-When you are comfortable, paste the bootstrap message above to continue.
-
-![Agent starts Quick start and asks for your company name](/docs/images/quick-start/03-bootstrap-and-company.png)
+The Agent starts by asking a few questions so it can tailor the setup to you.
 
 <Note>
   Your Agent’s exact wording may look different from these demo screenshots. Language-model agents sample their next words with a bit of randomness, so the same prompt can produce slightly different phrasing each time — even when the setup steps and button choices stay the same. Treat the screenshots as examples of the flow, not a word-for-word script.
 </Note>
 
-## Answer the setup questions
-
 <Steps>
   <Step title="Company name">
-    When the Agent asks what your company is called, you can type **Demo Ltd** to begin with. That matches the examples in this guide. You can change the company name later.
+    When the Agent asks what your company is called. This can be anything — it is only used for naming files and labelling titles. You can change it later anytime by telling the Agent you would like to update your company name.
 
-    ![Company name typed into the chat box — Demo Ltd](/docs/images/quick-start/03b-company-name-typed.png)
+    Type **Demo Ltd** and press enter.
 
-    Send it. The Agent replies with a short thank-you and a table of recommended settings (the next step).
+    ![Agent starts Quick start and asks for your company name](/docs/images/quick-start/03-bootstrap-and-company.png)
 
-    ![Agent replies to the company name and is about to show the settings](/docs/images/quick-start/03c-company-name-sent.png)
+    The Agent replies with a short thank-you and a table of recommended settings (the next step).
+
   </Step>
 
   <Step title="Recommended settings">
@@ -112,15 +100,15 @@ When you are comfortable, paste the bootstrap message above to continue.
 
     Click **Use recommended settings** unless you specifically want to change something.
 
+    <Note>
+      The Agent may not show a **Use recommended settings** button — it might ask you to type a reply instead. As noted earlier, the exact wording can differ from these screenshots
+    </Note>
+
     ![Recommended settings table with Use recommended settings](/docs/images/quick-start/04-recommended-settings.png)
   </Step>
 
   <Step title="Say yes to set things up">
     The Agent summarizes what will happen next (download the skills pack, save your settings, check Google Drive and Sheets, create Accounts and Logs, save a helper skill so new chats know to open the instructions file). Click **Yes, set this up** when you are ready.
-
-    <Info>
-      Pasting the bootstrap message alone does **not** grant permission. Setup only runs after you choose **Yes, set this up**.
-    </Info>
 
     ![Shall I go ahead — Yes, set this up or Not now](/docs/images/quick-start/05-permission-gate.png)
   </Step>
@@ -128,7 +116,7 @@ When you are comfortable, paste the bootstrap message above to continue.
 
 ## Grant Google Drive access
 
-Setup needs Google Drive (and Sheets) connected. Follow the prompts in order.
+Setup needs Google Drive connected. Follow the prompts in order.
 
 <Steps>
   <Step title="Connect Google Drive in the chat">
@@ -137,14 +125,16 @@ Setup needs Google Drive (and Sheets) connected. Follow the prompts in order.
     ![Agent says Google Drive is not connected yet and shows the Connect card](/docs/images/quick-start/05b-connect-google-drive-card.png)
   </Step>
 
-  <Step title="Continue on the Connect apps modal">
+  <Step title="Continue on the Connect apps modal window">
     Grok may show a **Connect to Google Drive** window. Click **Continue**.
 
     ![Connect to Google Drive modal — Continue](/docs/images/quick-start/05c-connect-google-drive-modal.png)
   </Step>
 
   <Step title="Choose your Google account">
-    Pick the Google account you want to use for this Agent (or **Use another account**). Prefer the isolated tutorial account if you created one.
+    Pick the Google account you want to use for this Agent (or **Use another account**). 
+    
+    As mentioned above, you may prefer to select a new Google account that you have set up to feel more comfortable that the agent is isolated for now from your main Google account.
 
     ![Sign in with Google — Choose an account](/docs/images/quick-start/05d-google-choose-account.png)
   </Step>
@@ -156,22 +146,24 @@ Setup needs Google Drive (and Sheets) connected. Follow the prompts in order.
   </Step>
 
   <Step title="Allow Drive access">
-    When Google asks what Grok can access, leave the Drive options selected (or choose **Select all**), then click **Continue**.
+    When Google asks what Grok can access, choose **Select all**, then click **Continue**.
 
     ![Google asking for Drive access — Select all and Continue](/docs/images/quick-start/06-google-drive-access.png)
 
     <Warning>
-      Google’s prompt often asks for access to **all of your Google Drive files**. That looks broader than bookkeeping needs.
+      The access Grok is requesting for **all of your Google Drive files** is quite broad.
 
-      [OWASP’s AI Agent Security guidance](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) recommends **tool security and least privilege**: grant agents the minimum tools required, and use per-tool permission scoping (for example read vs write, and specific resources).
+      The official [OWASP’s AI Agent Security guidance](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) recommends agent **tool security and least privilege**: grant agents the minimum tools required, and use per-tool permission scoping (for example read vs write, and specific resources).
 
-      Most agent platforms today — including Grok — cannot offer a narrow “only this folder” OAuth grant for Drive, so the connector permission is effectively all-or-nothing. These skills still **self-restrict** writes to your `/Agents Done Right` folder: **Accounts** for bookkeeping files and **Logs** for activity logs. They should not use the rest of your Drive for this work.
+      Unfortunately, most agent platforms today — including Grok — cannot comply and offer a narrow “only this folder” OAuth grant for Drive, so the connector permission is effectively all-or-nothing. 
+      
+      The skills in the Agents Done Right skill pack **self-restrict** writes to your `/Agents Done Right` folder: **Accounts** for bookkeeping files and **Logs** for activity logs. They should not use the rest of your Drive for this work.
 
       If you still feel unsure granting that level of access, create a **new Google account** so the Agent has a clean, isolated Drive for agent actions.
     </Warning>
 
     <Note>
-      Agent platforms still lack strong least-privilege controls — not only Grok. Agents Done Right is building a product for fine-grained control over what an agent can reach and do, aligned with OWASP’s AI Agent Security guidance. More soon.
+      Agent platforms still lack strong least-privilege controls — not only Grok. Agents Done Right is working on building a product to interface with your agent so that there will be fine-grained control over what an agent can reach and do, to align with OWASP’s AI Agent Security guidance. Watch this space.
     </Note>
   </Step>
 
@@ -184,23 +176,11 @@ Setup needs Google Drive (and Sheets) connected. Follow the prompts in order.
   <Step title="Check that Google Drive shows as connected">
     Back in the chat, the **Google Drive** card should now say **Connected · 1 account**, with **Add account** and **Manage** buttons. You do not need to do anything else here.
 
-    The Agent then carries on by itself: it checks Drive and Sheets, saves your settings, and creates the **Accounts** and **Logs** folders.
+    The Agent then carries on by itself: it checks the Google Drive, saves your settings, and creates the **Accounts** and **Logs** folders.
 
-    ![Google Drive card shows Connected · 1 account](/docs/images/quick-start/06c-google-drive-connected.png)
   </Step>
 </Steps>
 
-The Agent also checks that **Google Sheets** works. If either Drive or Sheets needs access, grant it when prompted and continue.
-
-## Agents Done Right skill
-
-After setup is verified, the Agent also saves a Grok Bot skill called **Agents Done Right**. Its description tells new chats: for bookkeeping or reconciliation, or any request where the Agent is not sure a skill exists, read `AGENTS.md` in the workspace first. That way later conversations can find the skills pack without pasting the bootstrap message again.
-
-If you already finished Quick start on an older Agent and this skill is missing, ask once:
-
-```
-Save the Agents Done Right skill from AGENTS.md Quick start
-```
 
 ## Confirm Quick start is ready
 
@@ -213,20 +193,23 @@ Then it lists the **major skills** ready to use (not every sub-step):
 
 For the complete catalog (including sub-skills and tests), it should point you at the [skills folder on GitHub](https://github.com/agentsdoneright/grokbot-agents-done-right-skills/tree/main/skills).
 
-![Quick start is ready summary](/docs/images/quick-start/08-quick-start-ready.png)
 
-The same chat then offers the daily update check (below) and, at the end, a short bookkeeping demo with sample data.
+![Google Drive card shows Connected · 1 account](/docs/images/quick-start/06c-google-drive-connected.png)
+<Note>
+  Once the setup is finished, the Agent saves a global Grok Bot skill called **Agents Done Right**. That skill tells new chats: for bookkeeping or reconciliation — or any request where no skill is obvious — read `AGENTS.md` in the workspace first. Later conversations with other Agents can find the skills pack on their own, without you having to remind them that you already installed it.
+</Note>
 
 ### Daily update check
 
 Next, the Agent offers a **daily routine** that checks whether the shared skills pack has updates — only if you want it. The default is every day at **9:00 AM** (in your Agent’s timezone).
 
+If there is an update later, the Agent will summarize it and **ask whether you would like to upgrade** — it will not change your skills pack until you approve.
+
+
 - Choose **Yes, daily at 9:00 AM** if that works for you
 - Or pick a different time, or skip the routine for now
 
 After you choose a time, the Agent confirms in the chat with **Created routine — Daily skills repo update check**. The first check runs the next day. You can pause, edit, or delete the routine any time from **Routines**. Then the Agent offers the sample demo (see [What to do next](#what-to-do-next)).
-
-If there is an update later, the Agent will summarize it and **ask before upgrading** — it will not change your skills pack until you approve.
 
 <Note>
 The point of this routine is so you are **notified when new skills are added** (and other improvements land in the shared pack), and can bring them in when you are ready. It is also fine to choose **No routine for now** and keep the skills you already have — you can update them manually later whenever you want.
@@ -236,15 +219,12 @@ The point of this routine is so you are **notified when new skills are added** (
 
 ### Customise later
 
-The Agent should also mention that you can **customise the skills** to your liking. Whenever you want that, just say so in chat — it will guide you through doing it with **version control**. You do not need to set that up during Quick start.
+The Agent should also mention that you can **customise the skills** to your liking. Don't worry about that for now. It is an option for later if you decide to customise the skills and at that point it is recommended to set up **version control** so that you can keep track of the changes.
 
-On Google Drive, open **Agents Done Right**. Inside it you should see **Accounts** (for bookkeeping files) and **Logs** (for activity logs):
-
-![Agents Done Right containing Accounts and Logs](/docs/images/quick-start/10-accounts-and-logs.png)
 
 ## What to do next
 
-- If the Agent offers the **sample bookkeeping demo**, choose **Yes, show me the demo** for a guided practice run with sample data (no live bank CSV needed). Follow the screenshot walkthrough in [Reconciliation demo](./reconciliation-demo).
+- The Agent should offer to take you through the **sample bookkeeping demo**, choose **Yes, show me the demo** for a guided practice run with sample data (no bank data or email access needed). Follow the screenshot walkthrough in [Reconciliation demo](./reconciliation-demo).
 - When you are ready for real monthly work, follow the [Reconciliation tutorial](./reconciliation-tutorial).
 - To undo setup later (skills pack, Google access, Drive folders), see [How to remove everything](./remove-everything).
 
