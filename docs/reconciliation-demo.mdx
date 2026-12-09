@@ -8,7 +8,7 @@ This guide walks you through the **sample bookkeeping demo** after Quick start. 
 Finish [Quick start setup](./quick-start-setup) first. When you are ready for a **real** month later, use the [Reconciliation tutorial](./reconciliation-tutorial).
 
 <Note>
-  Your Agent’s exact wording may look different from these screenshots. Language-model agents sample their next words with a bit of randomness, so phrasing can vary while the steps and button choices stay the same. Treat the screenshots as examples of the flow, not a word-for-word script.
+  Your agent’s exact wording may look different from these screenshots. Language-model agents sample their next words with a bit of randomness, so phrasing can vary while the steps and button choices stay the same. Treat the screenshots as examples of the flow, not a word-for-word script.
 </Note>
 
 ## What you will practice
@@ -17,7 +17,7 @@ In this demo you will:
 
 1. Run a full sample **November** reconcile (categorise bank lines, match invoices from sample emails, complete unpaid invoices)
 2. Mark a parking fee as **No Invoice Needed** and change **Category** of transaction so that next on next reconcilation this is remembered, and mark another transactons as a **Personal Expense**
-3. Tell the Agent you updated the spreadsheet so it applies those edits
+3. Tell the agent you updated the spreadsheet so it applies those edits
 4. **Download** three sample invoice PDFs and **attach** them in chat
 5. Run a sample **payment update** so some unpaid invoices clear
 6. Run a sample **December** next-month reconcile (previous categories / counterparties mappings carry over; a prior unpaid bill is paid)
@@ -25,7 +25,7 @@ In this demo you will:
 
 ## Start the demo
 
-After Quick start finishes, the Agent often offers a short demonstration. Choose **Yes, show me the demo** (or ask anytime by pasting):
+After Quick start finishes, the agent often offers a short demonstration. Choose **Yes, show me the demo** (or ask anytime by pasting):
 
 ```
 show the bookkeeping demo
@@ -33,15 +33,15 @@ show the bookkeeping demo
 
 ![Demo intro with the first paste command](/docs/images/reconciliation-demo/39-start-demo-paste-command.png)
 
-When the Agent asks you to start, paste this exactly:
+When the agent asks you to start, paste this exactly:
 
 ```text
 Run Reconcile Bank Statement Test
 ```
 
-The Agent builds a November 2024 spreadsheet on your Google Drive, imports some sample bank transactions, categorises the transactions (as best it can from the all the text in the transaction), matches invoices from **sample** emails (not your live inbox), and fills out a Summary. 
+The agent builds a November 2024 spreadsheet on your Google Drive, imports some sample bank transactions, categorises the transactions (as best it can from the all the text in the transaction), matches invoices from **sample** emails (not your live inbox), and fills out a Summary. 
 
-You can then amend the categorisation however you like, and help the Agent find any invoices it might have missed.
+You can then amend the categorisation however you like, and help the agent find any invoices it might have missed.
 
 
 ![First reconcile results and sheet-edit coaching](/docs/images/reconciliation-demo/01-demo-welcome-and-reconcile.png)
@@ -78,10 +78,10 @@ Under **Accounts → 2024 → Extracts → Y202411**, the agent places a sample 
 
 All banks should have an option to export bank transactions. 
 
-The skill maps common bank CSV layouts, so the Agent can import statements even when *column names and the format of the values* **vary by bank**. It doesn't matter which bank you use: your CSV file should work with this skill.
+The skill maps common bank CSV layouts, so the agent can import statements even when *column names and the format of the values* **vary by bank**. It doesn't matter which bank you use: your CSV file should work with this skill.
 
 <Tip>
-  You can automate monthly bank pulls later, and we will cover the steps later in the documention. Automation with your bank needs **tightly restricted access**. Only set it up once you understand what the Agent can reach and have double-checked that the access you have granted the agent is configured correctly.
+  You can automate monthly bank pulls later, and we will cover the steps later in the documention. Automation with your bank needs **tightly restricted access**. Only set it up once you understand what the agent can reach and have double-checked that the access you have granted the agent is configured correctly.
   
   To start with, we recommend exporting the CSV by hand each month. It is simpler and safer.
 </Tip>
@@ -107,7 +107,7 @@ After the first reconcile, **Expenses** holds PDFs it found attached to the samp
 
 ## Open the practice spreadsheet
 
-Open the sheet link the Agent sends (or open **Y202411_Demo Ltd_Reconciliation** from the month folder).
+Open the sheet link the agent sends (or open **Y202411_Demo Ltd_Reconciliation** from the month folder).
 
 ### Summary
 
@@ -198,7 +198,7 @@ Small settings the sheet and unpaid logic use:
 
 ## Practice sheet edits
 
-The Agent asks you to make two edits, then tell it you are done.
+The agent asks you to make two edits, then tell it you are done.
 
 <Steps>
   <Step title="Mark Metro Parking as No Invoice Needed">
@@ -209,7 +209,7 @@ The Agent asks you to make two edits, then tell it you are done.
 
     ![Bank Transactions with Harbor Tools category selected for editing](/docs/images/reconciliation-demo/18-bank-transactions-edit-harbor-tools.png)
   </Step>
-  <Step title="Tell the Agent you updated the sheet">
+  <Step title="Tell the agent you updated the sheet">
     Your Summary should show **Metro Parking** with **No Invoice Needed** ticked (and may show **City Rides** with **Personal Expense** if you practised that checkbox too):
 
     ![Summary after sheet edits, before Apply](/docs/images/reconciliation-demo/41-summary-sheet-edits-before-apply.png)
@@ -220,7 +220,7 @@ The Agent asks you to make two edits, then tell it you are done.
     I have updated the spreadsheet
     ```
 
-    The Agent runs **Apply spreadsheet updates**: writes a No Invoice Needed note for Metro Parking, removes it from Missing, updates Harbor Tools mappings, and refreshes Summary.
+    The agent runs **Apply spreadsheet updates**: writes a No Invoice Needed note for Metro Parking, removes it from Missing, updates Harbor Tools mappings, and refreshes Summary.
   </Step>
 </Steps>
 
@@ -242,10 +242,10 @@ Some invoices never arrive by email. In real life you download or scan a PDF and
 
 <Steps>
   <Step title="Choose to attach the samples">
-    When the Agent asks, choose **Yes, I’ll attach the sample invoices** (or follow the same steps if you paste the command yourself).
+    When the agent asks, choose **Yes, I’ll attach the sample invoices** (or follow the same steps if you paste the command yourself).
   </Step>
   <Step title="Download the three PDFs">
-    In the chat, click the Agent’s links for the missing invoices (Staples $64.20, City Rides $18.75, and Acme revenue $2,500.00). Each link opens the PDF. Download each file to your computer.
+    In the chat, click the agent’s links for the missing invoices (Staples $64.20, City Rides $18.75, and Acme revenue $2,500.00). Each link opens the PDF. Download each file to your computer.
 
     ![Chat with sample invoice links for the missing PDFs](/docs/images/reconciliation-demo/24-attach-files-menu.png)
 
@@ -256,11 +256,11 @@ Some invoices never arrive by email. In real life you download or scan a PDF and
     </Note>
   </Step>
   <Step title="Attach the files in chat">
-    In the Agent chat, click **+** next to the message box, then **Attach files** (or drag the three PDFs into the chat).
+    In the agent chat, click **+** next to the message box, then **Attach files** (or drag the three PDFs into the chat).
 
     ![Sample PDFs attached in chat with the match command ready](/docs/images/reconciliation-demo/25-confirm-attach-and-attach-menu.png)
   </Step>
-  <Step title="Ask the Agent to match them">
+  <Step title="Ask the agent to match them">
     Send the three files with this message:
 
     ```text
@@ -303,14 +303,14 @@ On **Summary**, scroll to **Unpaid Expense Invoices** and **Unpaid Revenue Invoi
 ![Summary unpaid tables with Paid and Reminder Sent checkboxes](/docs/images/reconciliation-demo/38-summary-unpaid-checkboxes.png)
 
 <Note>
-  Ticking **Reminder Sent** only records the checkbox (and date) on the sheet. This skills pack does **not** send reminder emails for you. That behaviour is easy to add later as a custom extension if you want the Agent to send those messages.
+  Ticking **Reminder Sent** only records the checkbox (and date) on the sheet. This skills pack does **not** send reminder emails for you. That behaviour is easy to add later as a custom extension if you want the agent to send those messages.
 </Note>
 
 ## Final sample step — payment update
 
 This step simulates **extra bank transactions that arrive later in the month**. You do not have to wait until month-end to reconcile — you can run the process as often as you like (for example daily). When new payments show up on the bank side, invoices that were already found in your inbox (or that you sent to clients) and marked **unpaid** can now be matched and cleared.
 
-When the Agent is ready, paste:
+When the agent is ready, paste:
 
 ```text
 Run Update Bank Statement Test
@@ -337,7 +337,7 @@ After the November payment update, **Lumen Analytics** is still **pending** on t
 - **Lumen Analytics** (−$156.40, invoice `LA-3301`) leaving November’s **Unpaid Expense Invoices** list
 - Two new missing expense rows (**Orbit Supplies**, **Cascade Couriers**) left on purpose
 
-When the Agent is ready, paste:
+When the agent is ready, paste:
 
 ```text
 Run Reconcile Bank Statement Test for December
@@ -351,7 +351,7 @@ Under **Accounts → 2024 → Y202412** you get the same layout as November: **E
 
 ### What the December reconcile reports
 
-The chat confirms the December practice run: bank rows categorised, December sample-email invoices matched, and the Lumen payment settling last month’s unpaid invoice (PDF moved into December Expenses). **Orbit Supplies** and **Cascade Couriers** stay missing because there were no emails for them — the Agent may guess categories for those new suppliers and offer sample PDFs to attach next.
+The chat confirms the December practice run: bank rows categorised, December sample-email invoices matched, and the Lumen payment settling last month’s unpaid invoice (PDF moved into December Expenses). **Orbit Supplies** and **Cascade Couriers** stay missing because there were no emails for them — the agent may guess categories for those new suppliers and offer sample PDFs to attach next.
 
 ![Chat after December reconcile with Lumen settled and Orbit/Cascade attach offer](/docs/images/reconciliation-demo/34-chat-december-reconcile-complete.png)
 
@@ -386,10 +386,10 @@ Same practice as November — two invoices that “weren’t in email.”
 
 <Steps>
   <Step title="Choose to attach the December samples">
-    When the Agent asks, choose **Yes, I’ll attach the December sample invoices** (or follow the links in chat).
+    When the agent asks, choose **Yes, I’ll attach the December sample invoices** (or follow the links in chat).
   </Step>
   <Step title="Download the two PDFs">
-    Use the Agent’s links for **Orbit Supplies** ($52.40) and **Cascade Couriers** ($22.80) from the public sample files under `skills/bank-reconciliation/test-data/manual-invoices/`.
+    Use the agent’s links for **Orbit Supplies** ($52.40) and **Cascade Couriers** ($22.80) from the public sample files under `skills/bank-reconciliation/test-data/manual-invoices/`.
   </Step>
   <Step title="Attach and match">
     Drop both PDFs into chat and send:
@@ -406,7 +406,7 @@ Same practice as November — two invoices that “weren’t in email.”
 
 ## Finish
 
-When the December path finishes, the Agent **automatically leaves test mode** (session off so live skills stop using fixtures; practice Config dates on the sample sheets stay as they are) and suggests deleting the November and December sample Drive folders if you want to tidy up. It then reminds you of the everyday prompts:
+When the December path finishes, the agent **automatically leaves test mode** (session off so live skills stop using fixtures; practice Config dates on the sample sheets stay as they are) and suggests deleting the November and December sample Drive folders if you want to tidy up. It then reminds you of the everyday prompts:
 
 **Reconcile Bank Statement:**
 
