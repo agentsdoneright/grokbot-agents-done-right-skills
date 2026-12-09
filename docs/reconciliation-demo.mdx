@@ -1,15 +1,11 @@
 ---
-title: "Reconciliation demo"
-description: "Practice bank reconciliation with sample data — no live bank CSV or Gmail"
+title: "Bookkeeping demo"
+description: "Practice bank reconciliation with sample data"
 ---
 
-This guide walks you through the **sample bookkeeping demo** after Quick start. You practice with fixed **November then December 2024** data. You do **not** need a real bank export, and the demo does **not** search or change your live Gmail.
+This guide walks you through the sample **bookkeeping demo**. You practice with sample data. You do **not** need a real bank export, and the demo does **not** search or change your live Gmail.
 
-Finish [Quick start setup](./quick-start-setup) first. When you are ready for a **real** month later, use the [Reconciliation tutorial](./reconciliation-tutorial).
-
-<Note>
-  Your agent’s exact wording may look different from these screenshots. Language-model agents sample their next words with a bit of randomness, so phrasing can vary while the steps and button choices stay the same. Treat the screenshots as examples of the flow, not a word-for-word script.
-</Note>
+Finish [Quick start](./quick-start-setup) first. When you are ready for running the skill on your **real** data later, use the [Reconciliation tutorial](./reconciliation-tutorial).
 
 ## What you will practice
 
@@ -25,7 +21,7 @@ In this demo you will:
 
 ## Start the demo
 
-After Quick start finishes, the agent often offers a short demonstration. Choose **Yes, show me the demo** (or ask anytime by pasting):
+After Quick start finishes, the agent often offers a short bookkeeping demo. Choose **Yes, show me the demo** (or ask anytime by pasting):
 
 ```
 show the bookkeeping demo
@@ -52,11 +48,11 @@ You can then amend the categorisation however you like, and help the agent find 
 
 ## Where files land on Google Drive
 
-Open **Agents Done Right** on Drive. Under **Accounts** you should see a **2024** year folder for this demo.
+Open **Agents Done Right** on Drive. 
 
 ### Activity log (Logs)
 
-If you kept activity logging during Quick start, under **Agents Done Right → Logs** the agent writes an **Action Log** spreadsheet for the day. Every action the agent performs while skills run is recorded in this log spreadsheet — useful for transparency, not something you edit.
+If you kept activity logging during Quick start, under **Agents Done Right → Logs** the agent writes an **Action Log** spreadsheet for the day. Every action the agent performs while skills run is recorded in this log spreadsheet — useful for transparency, not something you will need to edit.
 
 ![Action Log file in the Logs month folder](/docs/images/reconciliation-demo/02-logs-action-log-file.png)
 
@@ -64,7 +60,9 @@ If you kept activity logging during Quick start, under **Agents Done Right → L
 
 ### Sample bank CSV statement
 
-Under **Accounts → 2024 → Extracts → Y202411**, the agent places a sample `bank-statement.csv`. That is the pretend bank export for November 2024 — you do not download or upload it yourself during the demo; the agent already imported it into the sheet.
+Under **Accounts → 2024 → Extracts → Y202411**, the agent places a sample `bank-statement.csv`. That is the sample bank export for November 2024 — you do not download or upload it yourself for the demo.
+
+When you want to use this skill to do your bookkeeping, your bank should have an option to export bank transactions by CSV. 
 
 <Info>
   A **CSV** (Comma-Separated Values) file is a plain-text spreadsheet: each row is a transaction, and columns such as date, amount, and description are separated by commas. Banks use CSV so you can open the statement in Sheets or Excel and so the agent can import the data into your reconciliation workbook.
@@ -72,13 +70,10 @@ Under **Accounts → 2024 → Extracts → Y202411**, the agent places a sample 
 
 ![Sample bank-statement.csv in the Extracts folder](/docs/images/reconciliation-demo/04-extracts-bank-statement-csv.png)
 
-<Note>
-  In a **live** month (not this demo), you either export the bank statement yourself and give that CSV to the agent when you run the skill, or you can automate downloading the statement **exactly into this Extracts folder** for the month so the agent can pick it up from there.
-</Note>
-
-All banks should have an option to export bank transactions. 
-
 The skill maps common bank CSV layouts, so the agent can import statements even when *column names and the format of the values* **vary by bank**. It doesn't matter which bank you use: your CSV file should work with this skill.
+<Note>
+  In a **real** month doing your bookkeeping (not this demo), you will either export the bank statement yourself and give that CSV to the agent when you run the skill, or you can automate downloading the statement **exactly into this Extracts folder** for the month so the agent can pick it up from there.
+</Note>
 
 <Tip>
   You can automate monthly bank pulls later, and we will cover the steps later in the documention. Automation with your bank needs **tightly restricted access**. Only set it up once you understand what the agent can reach and have double-checked that the access you have granted the agent is configured correctly.
@@ -89,7 +84,7 @@ The skill maps common bank CSV layouts, so the agent can import statements even 
 
 ### Month folder and practice spreadsheet
 
-Under **Accounts → 2024 → Y202411** you get:
+Under **Accounts → 2024 → Y202411** you should see:
 
 - An **Expenses** folder
 - A **Revenue** folder
@@ -123,7 +118,7 @@ The **Summary** tab is your dashboard:
 
 The **Bank Transactions** tab has two side-by-side areas:
 
-- **Processed Transactions** (left) — cleaned Date, Counterparty, Category, Credit/Debit, VAT, Ref, Invoice link, Source, Notes
+- **Processed Transactions** (left) — Date, Counterparty, Category, Credit/Debit, VAT, Ref, Invoice link, Source, Notes
 - **Bank Extract** (right, often grey) — the raw sample bank lines the agent imported
 
 <Info>
@@ -144,7 +139,7 @@ Opening the preview fully shows a normal tax invoice (here, Pixelforge Studio). 
 
 ### Counterparties
 
-The **Counterparties** tab is an address book of vendors and clients. The agent adds rows and fills Email, Phone, Registration, and Address when it reads invoices.
+The **Counterparties** tab is an address book of vendors and clients. The agent adds rows and fills Email, Phone, Registration, and Address when it reads the invoices.
 
 ![Counterparties tab with contact details from invoices](/docs/images/reconciliation-demo/11-counterparties-tab.png)
 
@@ -169,7 +164,7 @@ Unhide a tab from that menu if you want to look (right-click → Unhide, or sele
 Maps messy bank text (for example `ACME CLOUD *SUB`) that came from the bank statement to a clean counterparty name (`Acme Cloud`). That is how the agent recognises merchants on the extract.
 
 <Note>
-  Over time, your bank statement may use different labels for transactions with the same counterparty. This tab supports mapping multiple bank labels to the same counterparty, and you are free to update it to fine-tune the mappings.
+  Over time, your bank statement may use different labels for transactions with the same counterparty. This tab supports mapping multiple bank labels to the same counterparty. When the agent finds what it thinks is the same counterparty it will add the mapping here. You are also free to update it to fine-tune the mappings.
 </Note>
 
 ![Counterparty-Match tab mapping bank merchant text to clean names](/docs/images/reconciliation-demo/14-counterparty-match-tab.png)
@@ -178,21 +173,33 @@ Maps messy bank text (for example `ACME CLOUD *SUB`) that came from the bank sta
 
 Maps each clean name to a category (for example Acme Cloud → Software Subscriptions). After you change a category on Bank Transactions and apply updates, this tab should stay in sync.
 
+<Note>
+  Here you can change the mappings however you like or update them directly in the Summary or Bank Transactions tabs and the Agent will ensure they are all kept sychronised.
+</Note>
+
 ![Counterparty-Category tab mapping names to categories](/docs/images/reconciliation-demo/15-counterparty-category-tab.png)
 
 ### Email matching
 
-Rules the agent uses when searching for invoices by email: counterparty, sender address, subject keywords, and whether it expects a PDF attachment. In the demo it uses **sample** emails; for live months it can use Gmail with your permission.
+Rules the agent uses when searching for invoices by email: counterparty, sender address, subject keywords, and whether it expects a PDF attachment. In the demo it uses **sample** emails; for live months it can access and search your Gmail with your permission.
+
+<Note>
+  The agent is quite good at performing the matching but you are welcome to fine-tune these mappings if your like.
+</Note>
 
 ![Email matching tab with sender and subject keyword rules](/docs/images/reconciliation-demo/16-email-matching-tab.png)
 
 ### Config
 
-Small settings the sheet and unpaid logic use:
+Configuration settings the agent uses:
 
 - **Version** — template version of the workbook
 - **Today** — normally blank; during the demo it is fixed (for example `25-Nov`) so unpaid “grace period” maths stay consistent
 - **Expense / Revenue Invoice grace period** — working days before an unpaid bill is treated as overdue (this is why Lumen Analytics can show as **pending**)
+
+<Note>
+  You can update the Expense / Revenue Invoice grace periods to however your like.
+</Note>
 
 ![Config tab with Version, Today, and grace periods](/docs/images/reconciliation-demo/17-config-tab.png)
 
@@ -204,56 +211,52 @@ The agent asks you to make two edits, then tell it you are done.
   <Step title="Mark Metro Parking as No Invoice Needed">
     On **Summary → Missing Expense Invoices**, tick **No Invoice Needed** for **Metro Parking** ($15.00). Parking fees often have no formal invoice.
   </Step>
+  <Step title="City Rides as Personal Expensee">
+    On **Summary → Missing Expense Invoices**, tick **Personal Expense** for **City Rides** ($18.75). This is a personal expense that you don't want to be accounted in your books.
+
+     ![Summary after sheet edits, before Apply](/docs/images/reconciliation-demo/41-summary-sheet-edits-before-apply.png)
+  </Step>
   <Step title="Change Harbor Tools category">
-    On **Bank Transactions**, find **Harbor Tools** (−$32.99). Change its **Category** from Software Subscriptions to **Office Supplies**.
+    On **Bank Transactions**, find **Harbor Tools** (−$32.99). You don't like how the agent has categorised this expense. Change its **Category** from Software Subscriptions to **Office Supplies** (edit the cell and type ``Office Supplies``).
 
     ![Bank Transactions with Harbor Tools category selected for editing](/docs/images/reconciliation-demo/18-bank-transactions-edit-harbor-tools.png)
   </Step>
   <Step title="Tell the agent you updated the sheet">
-    Your Summary should show **Metro Parking** with **No Invoice Needed** ticked (and may show **City Rides** with **Personal Expense** if you practised that checkbox too):
+    Now we will tell the agent that you have modified the spreadsheet and it needs to review your changes.
 
-    ![Summary after sheet edits, before Apply](/docs/images/reconciliation-demo/41-summary-sheet-edits-before-apply.png)
-
-    Paste exactly:
+    Copy and paste:
 
     ```text
     I have updated the spreadsheet
     ```
 
-    The agent runs **Apply spreadsheet updates**: writes a No Invoice Needed note for Metro Parking, removes it from Missing, updates Harbor Tools mappings, and refreshes Summary.
+    The agent runs **Apply spreadsheet updates** skill: writes a No Invoice Needed note for Metro Parking, removes it from Missing, updates City Rides on the Bank Transactions as a Personal Expense, updates Harbor Tools mappings, and refreshes Summary.
   </Step>
 </Steps>
 
-After Apply, the chat confirms Metro Parking and Harbor Tools, lists what is still missing, and offers sample PDFs for the remaining gaps.
+After Apply, the agent confirms the changes, and then offers sample PDFs for the remaining gaps.
 
 ![Chat after Apply spreadsheet updates with sample invoice download links](/docs/images/reconciliation-demo/20-chat-apply-updates-and-sample-links.png)
 
-Bank Transactions mid-flow may still show pink rows for Staples, City Rides, and Acme until you attach those PDFs. Notes such as “No invoice needed” appear where you marked them.
-
-![Bank Transactions after sheet updates with remaining highlights](/docs/images/reconciliation-demo/21-bank-transactions-mid-flow.png)
-
-**Counterparty-Category** after the edits should show Harbor Tools under **Office Supplies** (and may show Staples as Personal Expense if that checkbox was used).
-
-![Counterparty-Category after Harbor Tools and related edits](/docs/images/reconciliation-demo/22-counterparty-category-after-edits.png)
-
 ## Download and attach sample invoices
 
-Some invoices never arrive by email. In real life you download or scan a PDF and send it in chat. The demo gives three public sample files.
+Some invoices never arrive by email. In real life you download from a merchant website or scan a PDF. The demo gives provide three sample files that represent these types of invoices that the agent could not find that you have manually obtained yourself.
+
+<Note>
+  You can customise the Skills Pack later — for example by adding skills that download missing invoices from merchant websites when vendors do not send them by email.
+</Note>
 
 <Steps>
   <Step title="Choose to attach the samples">
     When the agent asks, choose **Yes, I’ll attach the sample invoices** (or follow the same steps if you paste the command yourself).
   </Step>
   <Step title="Download the three PDFs">
-    In the chat, click the agent’s links for the missing invoices (Staples $64.20, City Rides $18.75, and Acme revenue $2,500.00). Each link opens the PDF. Download each file to your computer.
+    In the chat, click the links the agent has given for the missing invoices (Staples $64.20, City Rides $18.75, and Acme revenue $2,500.00). Each link opens the PDF. Download each file to your computer.
 
     ![Chat with sample invoice links for the missing PDFs](/docs/images/reconciliation-demo/24-attach-files-menu.png)
 
     ![Staples sample invoice PDF in the browser with download control](/docs/images/reconciliation-demo/23-staples-sample-pdf-download.png)
 
-    <Note>
-      This step simulates invoices that were never sent in an email. In a real month you might need to find them yourself — for example by downloading a PDF from a vendor’s website — then give those files to the agent.
-    </Note>
   </Step>
   <Step title="Attach the files in chat">
     In the agent chat, click **+** next to the message box, then **Attach files** (or drag the three PDFs into the chat).
@@ -267,9 +270,10 @@ Some invoices never arrive by email. In real life you download or scan a PDF and
     Match the invoices I just attached
     ```
 
+    ![Chat with three PDFs attached, match confirmation, and next Update step](/docs/images/reconciliation-demo/28-chat-match-attached-invoices.png)
+
     The agent files them under month **Expenses** or **Revenue**, sets **Source = Manual** on those bank rows, and clears those lines from the Missing lists. Metro Parking stays off Missing because of your No Invoice Needed note.
 
-    ![Chat with three PDFs attached, match confirmation, and next Update step](/docs/images/reconciliation-demo/28-chat-match-attached-invoices.png)
   </Step>
 </Steps>
 
@@ -277,25 +281,26 @@ After manual match, Bank Transactions should show Invoice links and **Manual** (
 
 ![Bank Transactions after matching the attached invoices](/docs/images/reconciliation-demo/29-bank-transactions-after-manual-match.png)
 
-### Unfiled invoices (for later)
+### Unfiled invoices
 
-**Accounts → Unfiled** has **Expense Invoices** and **Revenue Invoices**. In a live month the agent looks here first when matching — so you do not always need to attach files in chat.
+Under **Accounts → Unfiled** you get two drop folders: **Expense Invoices** and **Revenue Invoices**. When the agent matches invoices to bank lines, it checks these folders **first**.
 
-You can add automations that send invoice files into these folders; the agent will pick them up on the next reconciliation run.
+In a live month you can put PDFs (or images) here before you run reconcile — then you often do not need to attach files in chat, as this demo did. You can also automate deliveries into these folders; the agent will pick new files up on the next reconciliation run.
 
 <Note>
-  These folders are also handy when you are away from your computer. From your phone, drop a file into Unfiled (Expense or Revenue). For example, photograph a receipt and save or share that image into the right folder — the agent can match it later without you attaching it in chat.
+  Unfiled is useful away from your desk. From your phone, photograph a receipt and save or share it into the right Unfiled folder (Expense or Revenue). The agent can match it on the next reconciliation run.
 </Note>
 
 ![Unfiled Expense Invoices and Revenue Invoices folders](/docs/images/reconciliation-demo/26-unfiled-folders.png)
 
-Summary after the manual invoice match: missing lists empty, while **Cobalt Mail** and **Northpeak Systems** stay unpaid and **Lumen Analytics** stays pending — until the payment-update step below.
+## Review unpaid invoices (manual)
+
+On the Summary tab now, the missing invoices lists should be empty, while **Cobalt Mail** and **Northpeak Systems** stay unpaid and **Lumen Analytics** stays pending payment received.
+
+**Unpaid Expense Invoices** and **Unpaid Revenue Invoices** are lists are for bills you still owe and invoices clients still owe you. You can update them by hand while you work through payments and follow-ups.
 
 ![Summary after matching attached invoices — unpaid lists still open](/docs/images/reconciliation-demo/27-summary-after-update.png)
 
-## Review unpaid invoices (manual)
-
-On **Summary**, scroll to **Unpaid Expense Invoices** and **Unpaid Revenue Invoices**. These lists are for bills you still owe and invoices clients still owe you. You can update them by hand while you work through payments and follow-ups.
 
 - **Unpaid Expense Invoices — Paid:** When you pay a bill, tick **Paid**. The sheet automatically fills **Date Paid** with today, so you have a record of when you marked it.
 - **Unpaid Revenue Invoices — Reminder Sent:** When you chase a client, tick **Reminder Sent**. The sheet can record that you sent a reminder (and when), so you know who you have already followed up with.

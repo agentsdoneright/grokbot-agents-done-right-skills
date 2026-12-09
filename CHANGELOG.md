@@ -110,7 +110,7 @@ in frontmatter (and the same value at the start of its `description`).
 
 ### Docs — Quick start screenshots and Drive assurance
 
-- Refreshed Quick start setup screenshots (Connect → Google OAuth →
+- Refreshed Quick start screenshots (Connect → Google OAuth →
   authorization complete, daily check, Drive Accounts/Logs), with personal
   account emails/timezone labels redacted (first name “Michael” kept).
   Added bootstrap “nothing until you say yes” screenshot after the matching
@@ -193,7 +193,7 @@ in frontmatter (and the same value at the start of its `description`).
 
 ### Docs
 
-- Added **Quick start setup** guide for new Grok Bot users (create Bot, bootstrap,
+- Added **Quick start** guide for new Grok Bot users (create Bot, bootstrap,
   Drive access, daily update check), with screenshots under `docs/images/quick-start/`.
 - `check-docs-links` ignores static image assets and accepts pages listed in this
   repo’s `docs/docs.json` before the aggregate nav cache is republished.
