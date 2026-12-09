@@ -6,16 +6,6 @@
     "primary": "#16A34A"
   },
   "navigation": {
-    "groups": [
-      {
-        "group": "Skills",
-        "pages": [
-          "quick-start-setup",
-          "reconciliation-demo",
-          "reconciliation-tutorial",
-          "remove-everything"
-        ]
-      }
-    ]
+    "pages": ["reconciliation-tutorial"]
   }
 }

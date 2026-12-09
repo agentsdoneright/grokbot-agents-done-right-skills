@@ -34,8 +34,6 @@ If you are still unsure or uncertain about the effects of this tutorial, the saf
 
 ## Bootstrap
 
-New to Grok Bot? See the plain-language [Quick start](docs/quick-start-setup.mdx) guide (create a Bot, screenshots, recommended defaults).
-
 Paste this into a new Grok Bot chat:
 
 ```
@@ -87,7 +85,7 @@ Full skill list (including sub-skills) → [`skills/README.md`](skills/README.md
 
 ## Try with test data
 
-After Quick start finishes, the agent **offers to guide** you through a short bookkeeping demonstration. Screenshot walkthrough (Drive folders, spreadsheet tabs including hidden Config / lookup sheets, download and attach sample invoices): [Bookkeeping demo](docs/reconciliation-demo.mdx).
+After Quick start finishes, the agent **offers to guide** you through a short bookkeeping demonstration (Drive folders, spreadsheet tabs including hidden Config / lookup sheets, and attaching sample invoices in chat).
 
 You can also paste these prompts yourself **in order** (each stages sample data then runs the matching live skills). Do not use your live inbox CSV for these. Reconcile Bank Statement Test includes Find Unpaid Invoices (and the unpaid sample emails).
 
