@@ -31,10 +31,25 @@ When run alone, the agent reports:
 
 ## Notes
 
-- **New month:** the agent Drive-copies the shared reconciliation template into the month folder (it does not create a blank sheet or edit the source template). It may overlay Categories / Counterparties and related lookup tabs from the previous month, and seed open **Unpaid Expense / Unpaid Revenue** rows onto the new Summary.
-- **Re-import** (sheet already exists): clears/replaces the raw CSV area; keeps reference tabs; does **not** re-seed unpaid from the previous month.
-- Only the raw CSV columns are filled. Date, Counterparty, Category, Credit, Debit, Invoice, and related recon columns stay empty until Categorise / Match.
-- Local scratch files (if any) go under the workspace staging folder from your profile — not in the repo root.
+### New month
+
+The agent Drive-copies the shared reconciliation template into the month folder (it does not create a blank sheet or edit the source template). It may overlay Categories / Counterparties and related lookup tabs from the previous month, and seed open **Unpaid Expense / Unpaid Revenue** rows onto the new Summary. It does **not** copy the entire previous workbook.
+
+### Template version
+
+Comes from `config/product.yaml` (`templates.reconciliation_sheet_version` must match the Drive version folder name / sheet pin there). If the folder is missing, inaccessible, or wrongly named — or `copy_file` fails — the agent **stops** and tells you how to open or request access to the shared template; it does not invent a blank workbook.
+
+### Re-import
+
+When the month sheet already exists, the agent clears/replaces the raw CSV area **and** stale reconciliation columns for a full CSV replace; keeps reference tabs; does **not** re-seed unpaid from the previous month.
+
+### Raw CSV only
+
+Only the raw CSV columns are filled on a successful new import. Date, Counterparty, Category, Credit, Debit, Invoice, and related recon columns stay empty until Categorise / Match.
+
+### Local scratch files
+
+Any temporary local files go under the workspace staging folder from your profile — not in the repo root.
 
 ## Next step
 

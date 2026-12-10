@@ -33,10 +33,37 @@ When run alone, the agent reports:
 
 ## Notes
 
-- Uses Config **Today** and expense / revenue grace working days on the target workbook. Expense Status can be paid (checkbox, awaiting bank), pending (within grace), or unpaid; revenue uses Reminder Sent, then grace pending, then unpaid.
-- Tick **Paid** after you pay a vendor; tick **Reminder Sent** after you chase a client. Those stamps write static dates via the sheet’s bound script — the agent does not install or rewrite that script at runtime.
-- When a payment on this (or another) month’s Bank settles a prior unpaid row, the agent clears that prior unpaid entry, **moves** the invoice PDF into the payment month’s Expenses or Revenue folder, and links Invoice on the Bank row.
-- Live runs search Gmail; an active bookkeeping test session uses local sample emails instead. This skill does not import CSVs or invent Bank Debit/Credit rows.
+### Sheet scope
+
+Reads the **current and previous** calendar-month reconciliation workbooks (target = most recent available). If neither exists, the agent stops and asks you to Import / Categorise first.
+
+### Live email window
+
+Searches from the **first calendar day of the previous month** through today. Expense = **inbox only**; revenue = **Sent only**. Bank fees are not treated as payment evidence for settling vendor invoices.
+
+### Grace defaults
+
+**4** working days after the expense invoice was **received**, and **10** working days after the revenue invoice was **sent** (Mon–Fri only; no holiday calendar). Expense Status can be paid (checkbox, awaiting bank), pending (within grace), or unpaid; revenue uses Reminder Sent, then grace pending, then unpaid.
+
+### Config tab
+
+On the target workbook, grace and today live on **Config** — find labels in column A and values in column B (not fixed cells): **Today**, **Expense Invoice grace period (working days)**, **Revenue Invoice grace period (working days)**. Status formulas and Paid / Reminder date stamps use those Config values.
+
+### How to change grace durably
+
+Edit the skill defaults `grace_working_days_expense` / `grace_working_days_revenue` in `skills/unpaid-invoices/unpaid-invoices.md` (or a Customizable overlay under `custom/skills/`). Each Find Unpaid run writes those skill defaults into the Config tab, so changing Config alone is overwritten on the next unpaid run unless the skill defaults match.
+
+### Paid and Reminder Sent
+
+Tick **Paid** after you pay a vendor; tick **Reminder Sent** after you chase a client. Those stamps write static dates via the sheet’s bound script — the agent does not install or rewrite that script at runtime.
+
+### Cross-month settlement
+
+When a payment on this (or another) month’s Bank settles a prior unpaid row, the agent clears that prior unpaid entry, **moves** the invoice PDF into the payment month’s Expenses or Revenue folder, and links Invoice on the Bank row.
+
+### Live vs test email
+
+Live runs search Gmail; an active bookkeeping test session uses local sample emails instead. This skill does not import CSVs or invent Bank Debit/Credit rows. The agent never sends, replies to, or changes emails.
 
 ## Related
 

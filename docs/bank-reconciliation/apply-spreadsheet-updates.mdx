@@ -39,22 +39,27 @@ In chat:
 
 ## Notes
 
-Summary **No Invoice Needed** and **Personal Expense** checkboxes are passive — they do nothing until you run this skill. The agent applies those marks **before** refreshing Summary missing lists, so your ticks are not wiped mid-run.
+### Passive checkboxes
+
+Summary **No Invoice Needed** and **Personal Expense** checkboxes are passive — they do nothing until you run this skill. The agent applies those marks **before** refreshing Summary missing lists, so your ticks are not wiped mid-run. This skill does **not** import CSV or search email.
+
+### Bank as source of truth
+
+Bank is the source of truth for live transactions. If a Summary Missing row’s Category disagrees with the matched Bank row, the agent asks before syncing — it does not silently overwrite Bank from Summary. Unused categories on the Categories tab are **reported only** and not deleted unless you ask.
 
 ### No Invoice Needed
 
-For each checked **No Invoice Needed** row on Missing Expense or Missing Revenue, the agent finds the matching Bank row (same Date, Counterparty, and Amount) and appends `No invoice needed (operator)` to Bank **Notes** (if it is not already there). That clears the light-red missing-invoice highlight on the Bank row. It does **not** change Categories or Invoice Required.
+For each checked **No Invoice Needed** row on Missing Expense or Missing Revenue, the agent finds the matching Bank row (same Date, Counterparty, and Amount) and appends `No invoice needed (operator)` to Bank **Notes** (if it is not already there). That clears the light-red missing-invoice highlight on the Bank row. It does **not** change Categories or Invoice Required. If zero or multiple Bank rows match, that Summary mark is flagged and **skipped**.
 
 ### Personal Expense
 
 The Summary **Personal Expense** checkbox appears on **Missing Expense** rows only.
 
-- When checked, the agent sets that Bank Debit’s **Category** to **`Personal Expense`**. This is a **one-time** change on that Bank row.
-- Personal Expense alone does **not** mean “no invoice needed”. The row stays on Missing (and stays light-red) unless you also tick **No Invoice Needed**, or another no-invoice exclusion applies.
-- The agent does **not** silently update `Counterparty-Category`. After Bank already shows Personal Expense for a counterparty (from the checkbox or your Bank edit), it asks once: **Will this counterparty always be categorised as a personal expense?**
-  - **Yes** — update or add the `Counterparty-Category` mapping to **Personal Expense**.
-  - **No** — leave the mapping unchanged; Bank stays Personal Expense for this run only.
-- If both **Personal Expense** and **No Invoice Needed** are checked on one row, both behaviours apply once each (Category and Notes). Personal does not replace No Invoice Needed.
+When checked, the agent sets that Bank Debit’s **Category** to **`Personal Expense`**. This is a **one-time** change on that Bank row. Personal Expense alone does **not** mean “no invoice needed” — the row stays on Missing (and stays light-red) unless you also tick **No Invoice Needed**, or another no-invoice exclusion applies.
+
+The agent does **not** silently update `Counterparty-Category`. After Bank already shows Personal Expense for a counterparty (from the checkbox or your Bank edit), it asks once: **Will this counterparty always be categorised as a personal expense?** **Yes** updates or adds the `Counterparty-Category` mapping to **Personal Expense**. **No** leaves the mapping unchanged; Bank stays Personal Expense for this run only.
+
+If both **Personal Expense** and **No Invoice Needed** are checked on one row, both behaviours apply once each (Category and Notes). Personal does not replace No Invoice Needed. Ambiguous Bank matches (zero or many) are flagged and skipped, same as No Invoice Needed.
 
 ## Optional next steps
 

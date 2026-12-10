@@ -35,7 +35,22 @@ If setup is too hard or you decline: you can stay on Quick start and retry later
 
 ## Notes
 
-- Before mutating anything, the agent asks **automatic** (`gh` with `repo` + `workflow` scopes) vs **manual** (GitHub account setup docs). Decline or choose manual if you do not want those permissions on this machine.
-- The private copy keeps the **same repo name** as the public skills pack and is standalone (not left as a fork). Skill customisations live under `custom/` so the shared pack can still update cleanly.
-- After verify, profile becomes `repo.setup: customizable`. New custom skills/rules/routines can auto-save to the private repo when that setting is on; other saves wait for your confirmation.
-- If setup is too hard or you decline, you can stay on Quick start and retry later.
+### Permission gate
+
+Before mutating anything, the agent asks **automatic** (`gh` with `repo` + `workflow` scopes) vs **manual** (GitHub account setup docs). Decline or choose manual if you do not want those permissions on this machine.
+
+### Same repo name and name clashes
+
+The private copy keeps the **same repo name** as the public skills pack and is standalone (not left as a fork). If that name already exists under your GitHub account (for example an old fork), the agent **stops** until you delete or rename it — or, if it is already a private non-fork, asks whether to reuse it. The agent will not request `delete_repo` unless you ask.
+
+### Custom folder and safety
+
+Skill customisations live under `custom/` so the shared pack can still update cleanly. The agent **never** pushes to the public upstream, and never deletes, renames, or changes visibility of a repo without your explicit yes for that action.
+
+### Profile and auto-save
+
+After verify, profile becomes `repo.setup: customizable`. New custom skills/rules/routines can auto-save to the private repo when that setting is on (`custom.auto_save_new` in `config/profile.yaml`); other saves wait for your confirmation.
+
+### Staying on Quick start
+
+If setup is too hard or you decline, you can stay on Quick start and retry later.

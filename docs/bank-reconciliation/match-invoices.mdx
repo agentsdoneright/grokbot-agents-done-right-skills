@@ -38,10 +38,33 @@ When run alone, the agent reports:
 
 ## Notes
 
-- Search order for invoices: Drive **Unfiled** folders first, then email, then files you attach in chat (**Manual**). Each matched Bank row gets a **Source** of `Drive`, `Email`, or `Manual`, plus an Invoice link when found.
-- Summary **Missing Expense / Missing Revenue** tables are **agent-written static values** (refreshed on Match or Apply) — not live spreadsheet formulas. Table blocks are kept even when empty. Light-red Bank highlights track those missing rows.
-- Rows that need no invoice are excluded from missing lists (for example Invoice Required unchecked, bank-fee labels, or Notes containing `No invoice needed (operator)`). A **Personal Expense** Category alone does **not** skip matching or remove a row from Missing.
-- Re-run Match after you attach missing PDFs. After you edit categories or tick Summary checkboxes, use [Apply spreadsheet updates](/bank-reconciliation/apply-spreadsheet-updates).
+### Search order
+
+**Expense:** Unfiled → current-month Expenses → previous-month Expenses → email → Manual (chat attach). **Revenue:** month Revenue folder → Unfiled → previous-month Revenue → email → Manual. Each matched Bank row gets a **Source** of `Drive`, `Email`, or `Manual`, plus an Invoice link when found.
+
+### Email window
+
+Live Gmail search is scoped per bank row — about **two weeks before** to a **few days after** that row’s Date (expense general search and revenue Sent). This is not an open-ended mailbox scan.
+
+### Prior-month Drive matches
+
+A prior-month Drive match **moves** the PDF into the current month Expenses or Revenue folder (it is not left as a copy in the old folder). Clearing prior-month unpaid Summary rows remains Find Unpaid’s job.
+
+### Gmail failure and email safety
+
+If the Gmail connector fails on a live run, the agent stops the **email** path only; Drive / Unfiled / Manual work from the same run can remain. The agent never sends, replies to, or changes emails.
+
+### Summary missing tables
+
+Summary **Missing Expense / Missing Revenue** tables are **agent-written static values** (refreshed on Match or Apply) — not live spreadsheet formulas. Table blocks are kept even when empty. Light-red Bank highlights track those missing rows.
+
+### No-invoice exclusions
+
+Rows that need no invoice are excluded from missing lists (for example Invoice Required unchecked, bank-fee labels, or Notes containing `No invoice needed (operator)`). A **Personal Expense** Category alone does **not** skip matching or remove a row from Missing.
+
+### Re-running after edits
+
+Re-run Match after you attach missing PDFs. After you edit categories or tick Summary checkboxes, use [Apply spreadsheet updates](/bank-reconciliation/apply-spreadsheet-updates).
 
 ## Next step
 

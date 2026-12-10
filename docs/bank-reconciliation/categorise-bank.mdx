@@ -31,10 +31,29 @@ When run alone, the agent reports:
 
 ## Notes
 
-- Fills Date, Counterparty, Category, Credit, and Debit from the raw CSV (and related recon columns as the skill requires). Seeds or updates Categories and Counterparty reference tabs for new counterparties.
-- Does **not** update the Summary tab or match invoices — that belongs to Match / Find Unpaid (or the Reconcile wrapper).
-- After categorising, Credit and Debit totals should match the CSV’s total in and total out. The agent reports guesses (new counterparties, unsure categories) for you to review.
-- When you finish editing Category or Counterparty names on the sheet, run [Apply spreadsheet updates](/bank-reconciliation/apply-spreadsheet-updates) rather than re-running Categorise for those edits.
+### What this skill fills
+
+Fills Date, Counterparty, Category, Credit, and Debit from the raw CSV. Leaves **VAT**, **Ref**, **Invoice**, **Notes**, and **Source** blank for Match (or Manual attach) to fill later. Seeds or updates Categories and Counterparty reference tabs for new counterparties.
+
+### Invoice Required defaults
+
+On new Categories rows, Invoice Required defaults to **TRUE** (including Personal / Personal Expense); **FALSE** only for clear bank-fee / service-fee names. Existing Invoice Required values are never overwritten.
+
+### Categories Type
+
+Debit-only → Expense; Credit-only → Revenue; if a category appears on both, Type is left blank and flagged. Existing Type values are not overwritten.
+
+### What this skill does not do
+
+Does **not** update the Summary tab or match invoices — that belongs to Match / Find Unpaid (or the Reconcile wrapper).
+
+### Totals and guesses
+
+After categorising, Credit and Debit totals should match the CSV’s total in and total out. The agent reports guesses (new counterparties, unsure categories) for you to review.
+
+### After you edit the sheet
+
+When you finish editing Category or Counterparty names on the sheet, run [Apply spreadsheet updates](/bank-reconciliation/apply-spreadsheet-updates) rather than re-running Categorise for those edits.
 
 ## Next step
 

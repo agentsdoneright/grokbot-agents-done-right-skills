@@ -31,7 +31,22 @@ After an approved upgrade: what was updated vs left alone (`custom/` and `config
 
 ## Notes
 
-- The agent compares a fingerprint of the public `CHANGELOG.md` to `{workspace.local_path}/repo-update-state.yaml`. It does **not** pull, merge, or overwrite source until you choose **Yes, upgrade**.
-- An upgrade updates the whole tracked public source tree (skills, rules, docs, shared config, and so on). It **never** overwrites `config/profile.yaml` or deletes/overwrites your `custom/` overlays.
-- If the public CHANGELOG cannot be fetched, the agent reports the failure in plain language and stops — it does not invent an update.
-- On Customizable setups, after an upgrade the agent may also ask whether to merge customised skill paths.
+### Approval before upgrade
+
+The agent compares a fingerprint of the public `CHANGELOG.md` to `{workspace.local_path}/repo-update-state.yaml`. It does **not** pull, merge, or overwrite source until you choose **Yes, upgrade**.
+
+### What an upgrade updates
+
+An upgrade updates the whole tracked public source tree (skills, rules, docs, shared config, and so on). It **never** overwrites `config/profile.yaml` or deletes/overwrites your `custom/` overlays.
+
+### Choosing Not now
+
+Choosing **Not now** leaves the fingerprint unchanged, so the next check or daily routine can offer the same update again while the public repo still differs.
+
+### Missing CHANGELOG
+
+If the public CHANGELOG cannot be fetched, the agent reports the failure in plain language and stops — it does not invent an update.
+
+### Customizable merge choices
+
+On Customizable setups with customised skills, the agent asks how to handle them: **Merge all**, **Ask per skill**, **Skip customised (update everything else)**, or **Cancel upgrade**. A Customizable upgrade merges into your private checkout; it does **not** push to the private remote unless you later ask to save.

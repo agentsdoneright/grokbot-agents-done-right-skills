@@ -37,9 +37,21 @@ One final handback in chat (no mid-step reports):
 
 ## Notes
 
-- The agent runs Import → Categorise → Match → Find Unpaid **continuously** on the same month. Child skills skip their own chat reports; you get **one** final handback with sheet link plus import / categorise / match / unpaid counts.
-- If a bookkeeping **test session** is still active and you asked for a live reconcile (not a Test/Demo run), the agent warns you and asks whether to disable test mode before continuing.
-- Prefer this skill over running the [Sub-skills](/bank-reconciliation/sub-skills) separately for normal monthly work.
+### Continuous run
+
+The agent runs Import → Categorise → Match → Find Unpaid **continuously** on the same month. Child skills skip their own chat reports; you get **one** final handback with sheet link plus import / categorise / match / unpaid counts.
+
+### Test session gate
+
+If a bookkeeping **test session** is still active and you asked for a live reconcile (not a Test/Demo run), the agent warns you and asks whether to disable test mode before continuing.
+
+### Fixtures and unpaid-only refresh
+
+This skill does **not** stage sample/test fixtures — use the bookkeeping Test / Demo skills for practice data. For an unpaid-only refresh later, run [Find Unpaid Invoices](/bank-reconciliation/find-unpaid-invoices) alone.
+
+### Prefer over separate sub-skills
+
+Prefer this skill over running the [Sub-skills](/bank-reconciliation/sub-skills) separately for normal monthly work.
 
 ## Next step
 

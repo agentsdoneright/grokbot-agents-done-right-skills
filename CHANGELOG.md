@@ -26,6 +26,11 @@ in frontmatter (and the same value at the start of its `description`).
   Invoice Needed** notes.
 - Prerequisites: Gmail access for live email on **Reconcile Bank Statement** and
   **Match invoices** (aligned with Find Unpaid; not needed for sample/demo).
+- Notes enrichment: Match email window (~2 weeks) and full Drive search order;
+  Find Unpaid `email_after`, grace 4/10 + Config/skill how-to-change; Import
+  template version gate; Categorise Invoice Required / Type defaults; Apply Bank
+  SoT and skip-on-ambiguous; Repo update Not-now / merge choices; Private repo
+  name clash / no public push.
 - `scripts/check-docs-links.py`: treat Mintlify group `root` pages as valid
   navigation paths.
 
