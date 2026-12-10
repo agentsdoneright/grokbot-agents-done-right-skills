@@ -1,0 +1,11 @@
+---
+title: "Custom Skills"
+description: "Keep the skills pack up to date and set up Customizable mode with a private repo"
+---
+
+Custom Skills help you keep this skills pack current and, when you want to customise behaviour, move to **Customizable** mode with a private GitHub copy and overlays under `custom/`.
+
+| Skill | What it does |
+| --- | --- |
+| [Repo update check](/custom-skills/repo-update-check) | Compares the public skills repo `CHANGELOG.md` to the last-seen fingerprint, summarises new sections when there is an update, and upgrades the whole tracked source tree only after you approve. Never overwrites `config/profile.yaml` or your `custom/` overlays. Often run by a daily agent routine; you can also ask any time. |
+| [Private repo copy](/custom-skills/private-repo-copy) | Creates a private, standalone (not a fork) GitHub copy of the public skills repo under the same name, points your local checkout at it, sets `repo.setup: customizable`, and creates `custom/skills`, `custom/rules`, and `custom/routines` so customisations stay versioned while the shared pack can still update. |

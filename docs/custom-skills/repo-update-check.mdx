@@ -28,3 +28,10 @@ After an approved upgrade: what was updated vs left alone (`custom/` and `config
 ## Prerequisites
 
 - A local checkout of the skills pack with Quick start (or Customizable) verified
+
+## Notes
+
+- The agent compares a fingerprint of the public `CHANGELOG.md` to `{workspace.local_path}/repo-update-state.yaml`. It does **not** pull, merge, or overwrite source until you choose **Yes, upgrade**.
+- An upgrade updates the whole tracked public source tree (skills, rules, docs, shared config, and so on). It **never** overwrites `config/profile.yaml` or deletes/overwrites your `custom/` overlays.
+- If the public CHANGELOG cannot be fetched, the agent reports the failure in plain language and stops — it does not invent an update.
+- On Customizable setups, after an upgrade the agent may also ask whether to merge customised skill paths.

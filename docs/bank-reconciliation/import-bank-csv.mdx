@@ -29,6 +29,13 @@ When run alone, the agent reports:
 - Quick start verified
 - Bank CSV available (or already under Drive Extracts for that month)
 
+## Notes
+
+- **New month:** the agent Drive-copies the shared reconciliation template into the month folder (it does not create a blank sheet or edit the source template). It may overlay Categories / Counterparties and related lookup tabs from the previous month, and seed open **Unpaid Expense / Unpaid Revenue** rows onto the new Summary.
+- **Re-import** (sheet already exists): clears/replaces the raw CSV area; keeps reference tabs; does **not** re-seed unpaid from the previous month.
+- Only the raw CSV columns are filled. Date, Counterparty, Category, Credit, Debit, Invoice, and related recon columns stay empty until Categorise / Match.
+- Local scratch files (if any) go under the workspace staging folder from your profile — not in the repo root.
+
 ## Next step
 
 [Categorise bank data](/bank-reconciliation/categorise-bank), or prefer [Reconcile Bank Statement](/bank-reconciliation/reconcile-bank-statement) for the full chain.

@@ -22,6 +22,7 @@
               "docs/bank-reconciliation/apply-spreadsheet-updates",
               {
                 "group": "Sub-skills",
+                "root": "docs/bank-reconciliation/sub-skills",
                 "expanded": true,
                 "pages": [
                   "docs/bank-reconciliation/import-bank-csv",
@@ -34,6 +35,7 @@
           },
           {
             "group": "Custom Skills",
+            "root": "docs/custom-skills",
             "pages": [
               "docs/custom-skills/repo-update-check",
               "docs/custom-skills/private-repo-copy"

@@ -31,6 +31,13 @@ When run alone, the agent reports:
 - Import and Categorise have run for the months being read (usually via Reconcile)
 - Gmail access when searching live email (not needed for sample/demo sessions)
 
+## Notes
+
+- Uses Config **Today** and expense / revenue grace working days on the target workbook. Expense Status can be paid (checkbox, awaiting bank), pending (within grace), or unpaid; revenue uses Reminder Sent, then grace pending, then unpaid.
+- Tick **Paid** after you pay a vendor; tick **Reminder Sent** after you chase a client. Those stamps write static dates via the sheet’s bound script — the agent does not install or rewrite that script at runtime.
+- When a payment on this (or another) month’s Bank settles a prior unpaid row, the agent clears that prior unpaid entry, **moves** the invoice PDF into the payment month’s Expenses or Revenue folder, and links Invoice on the Bank row.
+- Live runs search Gmail; an active bookkeeping test session uses local sample emails instead. This skill does not import CSVs or invent Bank Debit/Credit rows.
+
 ## Related
 
 - [Match invoices](/bank-reconciliation/match-invoices) for attaching missing invoice files

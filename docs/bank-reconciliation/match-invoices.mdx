@@ -34,6 +34,14 @@ When run alone, the agent reports:
 ## Prerequisites
 
 - Import and Categorise have already run for the month
+- Gmail access when searching live email (not needed for sample/demo sessions)
+
+## Notes
+
+- Search order for invoices: Drive **Unfiled** folders first, then email, then files you attach in chat (**Manual**). Each matched Bank row gets a **Source** of `Drive`, `Email`, or `Manual`, plus an Invoice link when found.
+- Summary **Missing Expense / Missing Revenue** tables are **agent-written static values** (refreshed on Match or Apply) — not live spreadsheet formulas. Table blocks are kept even when empty. Light-red Bank highlights track those missing rows.
+- Rows that need no invoice are excluded from missing lists (for example Invoice Required unchecked, bank-fee labels, or Notes containing `No invoice needed (operator)`). A **Personal Expense** Category alone does **not** skip matching or remove a row from Missing.
+- Re-run Match after you attach missing PDFs. After you edit categories or tick Summary checkboxes, use [Apply spreadsheet updates](/bank-reconciliation/apply-spreadsheet-updates).
 
 ## Next step
 

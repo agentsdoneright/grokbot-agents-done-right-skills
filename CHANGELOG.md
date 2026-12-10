@@ -18,6 +18,14 @@ in frontmatter (and the same value at the start of its `description`).
   lists copy-paste run phrases and expected output. Nav in `docs/docs.json` and
   root `docs.json` uses nested Skills groups (Guides, Bank reconciliation with
   Sub-skills submenu, Custom Skills).
+- Master hubs for **Sub-skills** (`docs/bank-reconciliation/sub-skills.mdx`) and
+  **Custom Skills** (`docs/custom-skills.mdx`) as Mintlify group `root` pages so
+  those menu items open docs like Bank reconciliation.
+- Skill detail pages: **Notes** under Prerequisites (operator-facing behaviour);
+  Apply includes **Personal Expense** one-time vs always mapping and **No
+  Invoice Needed** notes.
+- Prerequisites: Gmail access for live email on **Reconcile Bank Statement** and
+  **Match invoices** (aligned with Find Unpaid; not needed for sample/demo).
 - `scripts/check-docs-links.py`: treat Mintlify group `root` pages as valid
   navigation paths.
 
