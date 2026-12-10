@@ -8,44 +8,39 @@
   "navigation": {
     "groups": [
       {
-        "group": "Skills",
+        "group": "Introduction",
+        "root": "docs/introduction",
+        "pages": ["docs/introduction/profile-and-templates"]
+      },
+      {
+        "group": "Guides",
+        "pages": ["docs/reconciliation"]
+      },
+      {
+        "group": "Bank reconciliation",
+        "root": "docs/bank-reconciliation",
         "pages": [
+          "docs/bank-reconciliation/reconcile-bank-statement",
+          "docs/bank-reconciliation/apply-spreadsheet-updates",
           {
-            "group": "Introduction",
-            "root": "docs/introduction",
-            "pages": ["docs/introduction/profile-and-templates"]
-          },
-          {
-            "group": "Guides",
-            "pages": ["docs/reconciliation"]
-          },
-          {
-            "group": "Bank reconciliation",
-            "root": "docs/bank-reconciliation",
+            "group": "Sub-skills",
+            "root": "docs/bank-reconciliation/sub-skills",
+            "expanded": true,
             "pages": [
-              "docs/bank-reconciliation/reconcile-bank-statement",
-              "docs/bank-reconciliation/apply-spreadsheet-updates",
-              {
-                "group": "Sub-skills",
-                "root": "docs/bank-reconciliation/sub-skills",
-                "expanded": true,
-                "pages": [
-                  "docs/bank-reconciliation/import-bank-csv",
-                  "docs/bank-reconciliation/categorise-bank",
-                  "docs/bank-reconciliation/match-invoices",
-                  "docs/bank-reconciliation/find-unpaid-invoices"
-                ]
-              }
-            ]
-          },
-          {
-            "group": "Custom Skills",
-            "root": "docs/custom-skills",
-            "pages": [
-              "docs/custom-skills/repo-update-check",
-              "docs/custom-skills/private-repo-copy"
+              "docs/bank-reconciliation/import-bank-csv",
+              "docs/bank-reconciliation/categorise-bank",
+              "docs/bank-reconciliation/match-invoices",
+              "docs/bank-reconciliation/find-unpaid-invoices"
             ]
           }
+        ]
+      },
+      {
+        "group": "Custom Skills",
+        "root": "docs/custom-skills",
+        "pages": [
+          "docs/custom-skills/repo-update-check",
+          "docs/custom-skills/private-repo-copy"
         ]
       }
     ]
