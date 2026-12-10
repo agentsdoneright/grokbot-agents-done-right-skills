@@ -10,6 +10,15 @@ in frontmatter (and the same value at the start of its `description`).
 
 ## [Unreleased]
 
+### Apply spreadsheet updates — Personal Expense one-time vs always
+
+- **Apply spreadsheet updates (1.4.0):** Summary **Personal Expense** checkbox
+  and Bank Category edits to Personal Expense are **one-time** on Bank only by
+  default — do **not** silently amend `Counterparty-Category`. After the Bank
+  update, ask once per counterparty whether it should **always** be categorized
+  as a personal expense; update the mapping only on Yes. Ordinary (non-Personal)
+  mapping mismatches keep the existing which-category-wins ask.
+
 ### Leave test mode — keep practice Config dates; suggest folder delete
 
 - **Bookkeeping test (1.3.1) / Guided demo (1.5.1):** Leave test mode only

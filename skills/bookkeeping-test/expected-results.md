@@ -42,7 +42,7 @@ Reconcile Bank Statement Test also stages Phase 2 and runs Find Unpaid — use *
 - [ ] Unmatched revenue Credit remains for Client Payment / Acme (no sent EML)
 - [ ] Gmail was not used
 - [ ] **Summary — Missing Expense Invoices** lists Staples + City Rides + Metro Parking ($15.00) as static agent-written rows (Invoice Required false / bank fee excluded)
-- [ ] **Summary — Missing Expense Invoices** has No Invoice Needed + Personal Expense checkbox columns (passive marks; not written into by the agent; applied only via Apply spreadsheet updates — Personal sets Category only; No Invoice Needed writes Notes)
+- [ ] **Summary — Missing Expense Invoices** has No Invoice Needed + Personal Expense checkbox columns (passive marks; not written into by the agent; applied only via Apply spreadsheet updates — Personal sets Bank Category only as a one-time mark and does not amend Counterparty-Category unless the operator confirms always; No Invoice Needed writes Notes)
 - [ ] **Summary — Missing Revenue Invoices** lists the unmatched credit as static agent-written rows (No Invoice Needed checkbox column present; passive; not written into)
 - [ ] Exactly one blank row between each stacked Summary table (Missing Expense → Missing Revenue → Unpaid Expense → Unpaid Revenue); written rows did not overwrite lower titles or consume gap rows
 - [ ] Summary table **data** cells are Arial 10 regular (not bold / not title-sized) with white / none background (not header blue)
