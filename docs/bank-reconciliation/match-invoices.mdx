@@ -1,0 +1,40 @@
+---
+title: "Match invoices"
+description: "Match expense and revenue invoices to bank rows and refresh Summary missing tables"
+---
+
+Matches expense and revenue invoices (Drive Unfiled, email, or files you attach in chat), sets Bank Source and Invoice links, and fills Summary missing-invoice tables and Expenses by Category.
+
+Day-to-day, you usually do **not** run this alone — [Reconcile Bank Statement](/bank-reconciliation/reconcile-bank-statement) already includes Match. Re-run Match alone when you attach missing PDFs after the first pass. See [Bank reconciliation](/bank-reconciliation).
+
+## Run this skill
+
+Paste into chat (swap the month as needed):
+
+```
+Match invoices on my November reconciliation
+```
+
+After you drop invoice files into chat:
+
+```
+Match the invoices I just attached
+```
+
+## Expected output
+
+When run alone, the agent reports:
+
+- Expenses and Revenue folder links; Source counts (Drive / Email / Manual)
+- Which Summary blocks were filled or left empty (headers kept)
+- Missing expense and revenue rows listed clearly
+- Light-red Bank highlights aligned with Summary missing rows
+- How to supply more invoices and re-run, or use [Apply spreadsheet updates](/bank-reconciliation/apply-spreadsheet-updates) after sheet edits
+
+## Prerequisites
+
+- Import and Categorise have already run for the month
+
+## Next step
+
+[Find Unpaid Invoices](/bank-reconciliation/find-unpaid-invoices) if you need an unpaid refresh alone, or [Apply spreadsheet updates](/bank-reconciliation/apply-spreadsheet-updates) after you edit the sheet.

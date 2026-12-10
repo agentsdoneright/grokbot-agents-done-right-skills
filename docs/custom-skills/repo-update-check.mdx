@@ -1,0 +1,30 @@
+---
+title: "Repo update check"
+description: "Compare the public skills CHANGELOG and ask before upgrading the checkout"
+---
+
+Checks the public skills repo `CHANGELOG.md` against the last-seen fingerprint, summarises new sections when there is an update, and upgrades the whole tracked source tree only after you approve. Never overwrites `config/profile.yaml` or your `custom/` overlays.
+
+Often run by a daily agent routine offered at Quick start; you can also ask any time.
+
+## Run this skill
+
+Paste into chat:
+
+```
+Check for repo updates
+```
+
+## Expected output
+
+One of:
+
+- A short “up to date” line when nothing changed
+- A CHANGELOG summary of new sections, then a **Yes, upgrade** / **Not now** choice — no pull or merge until you say Yes
+- A plain-language failure if the public CHANGELOG cannot be fetched (no invented update)
+
+After an approved upgrade: what was updated vs left alone (`custom/` and `config/profile.yaml` untouched).
+
+## Prerequisites
+
+- A local checkout of the skills pack with Quick start (or Customizable) verified

@@ -1,0 +1,37 @@
+---
+title: "Find Unpaid Invoices"
+description: "Refresh Summary unpaid expense and revenue tables from inbox and Sent"
+---
+
+Finds invoices received (expense) and sent (revenue) that are not yet settled by a matching bank Debit or Credit, refreshes Summary Unpaid tables, and settles prior-month unpaid rows when a payment appears (including moving PDFs into the payment month).
+
+Day-to-day, unpaid is included in [Reconcile Bank Statement](/bank-reconciliation/reconcile-bank-statement). Run this alone when you only need an unpaid refresh. See [Bank reconciliation](/bank-reconciliation).
+
+## Run this skill
+
+Paste into chat:
+
+```
+Find my unpaid invoices
+```
+
+## Expected output
+
+When run alone, the agent reports:
+
+- Target sheet link and which month sheets were read
+- Email window and grace / Config settings used
+- Expense counts: settled, pending (grace), paid (awaiting bank), unpaid
+- Revenue counts: settled, pending, Reminder Sent, unpaid
+- Cross-month settlements (if any): cleared prior unpaid, PDF moved, Bank Invoice linked
+- Plain-language coaching for **Paid** and **Reminder Sent** checkboxes
+
+## Prerequisites
+
+- Import and Categorise have run for the months being read (usually via Reconcile)
+- Gmail access when searching live email (not needed for sample/demo sessions)
+
+## Related
+
+- [Match invoices](/bank-reconciliation/match-invoices) for attaching missing invoice files
+- [Apply spreadsheet updates](/bank-reconciliation/apply-spreadsheet-updates) after sheet edits

@@ -1,0 +1,39 @@
+---
+title: "Reconcile Bank Statement"
+description: "One-shot Import → Categorise → Match → Find Unpaid for a statement month"
+---
+
+Run the full monthly bank reconciliation in one go. The agent runs Import bank CSV, Categorise bank data, Match invoices, and Find Unpaid Invoices on the same month sheet, then posts a single summary.
+
+For normal months, prefer this over running Import, Categorise, Match, or Find Unpaid separately (see [Bank reconciliation](/bank-reconciliation#sub-skills)).
+
+## Run this skill
+
+Paste into chat:
+
+```
+Run Reconcile Bank Statement
+```
+
+Or name the month:
+
+```
+Reconcile my bank statement for November
+```
+
+## Expected output
+
+One final handback in chat (no mid-step reports):
+
+- Link to the month reconciliation spreadsheet
+- Import, categorise, match, and unpaid counts and highlights
+- Plain-language notes — no invented amounts or invoices
+
+## Prerequisites
+
+- Quick start verified (Drive and Sheets connected)
+- Bank statement CSV for the month (or already in Drive Extracts)
+
+## Next step
+
+After you review the sheet (categories, counterparties, or Summary **No Invoice Needed** / **Personal Expense**), run [Apply spreadsheet updates](/bank-reconciliation/apply-spreadsheet-updates).

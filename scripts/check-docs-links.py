@@ -124,10 +124,14 @@ def collect_nav_pages(node, out: set[str]) -> None:
         out.add(normalize_path("/" + node.lstrip("/")))
         return
     if isinstance(node, dict):
+        # Mintlify group `root` is a real page (group title target); include it.
+        root = node.get("root")
+        if isinstance(root, str) and root.strip():
+            out.add(normalize_path("/" + root.lstrip("/")))
         if "pages" in node:
             collect_nav_pages(node["pages"], out)
         for key, value in node.items():
-            if key == "pages":
+            if key in ("pages", "root"):
                 continue
             if key in ("groups", "tabs", "anchors", "products", "dropdowns"):
                 collect_nav_pages(value, out)

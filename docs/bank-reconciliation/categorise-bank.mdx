@@ -1,0 +1,34 @@
+---
+title: "Categorise bank data"
+description: "Fill Date, Counterparty, Category, Credit, and Debit and seed reference tabs"
+---
+
+Fills the reconciliation columns from the raw CSV and seeds Categories and Counterparty reference tabs. Does not update Summary or match invoices.
+
+Day-to-day, you usually do **not** run this alone — [Reconcile Bank Statement](/bank-reconciliation/reconcile-bank-statement) already includes Categorise. See [Bank reconciliation](/bank-reconciliation).
+
+## Run this skill
+
+Paste into chat:
+
+```
+Categorise this month’s bank transactions
+```
+
+## Expected output
+
+When run alone, the agent reports:
+
+- Sheet link
+- Credit and Debit totals (matching the CSV)
+- Category counts and whether reference tabs were seeded or updated
+- Any guesses (new counterparties, unsure categories)
+- A suggestion to run Match invoices next
+
+## Prerequisites
+
+- Import has already pasted the raw bank CSV for the month
+
+## Next step
+
+[Match invoices](/bank-reconciliation/match-invoices), or prefer [Reconcile Bank Statement](/bank-reconciliation/reconcile-bank-statement) for the full chain.

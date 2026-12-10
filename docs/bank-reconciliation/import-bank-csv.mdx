@@ -1,0 +1,34 @@
+---
+title: "Import bank CSV"
+description: "Prepare month folders and sheet, then paste the bank CSV into raw import columns"
+---
+
+Prepares the month’s Google Drive folders, creates or opens the reconciliation sheet from the shared template, and pastes the bank CSV into the raw import columns only. Does not fill Date, Counterparty, Category, Credit, or Debit.
+
+Day-to-day, you usually do **not** run this alone — [Reconcile Bank Statement](/bank-reconciliation/reconcile-bank-statement) already includes Import. See [Bank reconciliation](/bank-reconciliation).
+
+## Run this skill
+
+Paste into chat (swap the month as needed):
+
+```
+Import my bank statement CSV for November
+```
+
+## Expected output
+
+When run alone, the agent reports:
+
+- Sheet link, Extracts CSV used, and imported row count
+- That reconciliation columns were left untouched
+- How many prior-month Unpaid Expense / Unpaid Revenue rows were seeded (new month only)
+- A prompt to run Categorise next
+
+## Prerequisites
+
+- Quick start verified
+- Bank CSV available (or already under Drive Extracts for that month)
+
+## Next step
+
+[Categorise bank data](/bank-reconciliation/categorise-bank), or prefer [Reconcile Bank Statement](/bank-reconciliation/reconcile-bank-statement) for the full chain.

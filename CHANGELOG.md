@@ -10,6 +10,17 @@ in frontmatter (and the same value at the start of its `description`).
 
 ## [Unreleased]
 
+### Docs — skill reference pages
+
+- New Mintlify skill docs under `docs/`: Bank reconciliation master page,
+  detail pages for Reconcile / Apply / Import / Categorise / Match / Find Unpaid,
+  and Custom Skills (Repo update check, Private repo copy). Each detail page
+  lists copy-paste run phrases and expected output. Nav in `docs/docs.json` and
+  root `docs.json` uses nested Skills groups (Guides, Bank reconciliation with
+  Sub-skills submenu, Custom Skills).
+- `scripts/check-docs-links.py`: treat Mintlify group `root` pages as valid
+  navigation paths.
+
 ### Apply spreadsheet updates — Personal Expense one-time vs always
 
 - **Apply spreadsheet updates (1.4.0):** Summary **Personal Expense** checkbox

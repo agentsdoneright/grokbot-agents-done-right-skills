@@ -1,0 +1,34 @@
+---
+title: "Private repo copy"
+description: "Set up Customizable mode with a private GitHub copy for versioned custom skills"
+---
+
+Creates a private, standalone (not a fork) GitHub copy of the public skills repo under the same name, points your local checkout at it, and creates `custom/skills`, `custom/rules`, and `custom/routines` so customisations stay versioned while the shared pack can still update.
+
+Use when you want to customise skills and keep those changes under version control (**Customizable** mode).
+
+## Run this skill
+
+Ask in plain language, for example:
+
+```
+Set up Customizable with a private copy of the skills repo
+```
+
+Or say you want to customise a skill and accept the Customizable upgrade when the agent offers it.
+
+The agent will ask whether to set up **automatically** (GitHub `gh` with `repo` + `workflow` scopes) or **manually** via the GitHub account setup docs.
+
+## Expected output
+
+- Link to your private repo
+- Profile set to `repo.setup: customizable`
+- `custom/{skills,rules,routines}/` created
+- Coaching on saving custom work to the private copy (and that new custom artifacts can auto-save when that setting is on)
+
+If setup is too hard or you decline: you can stay on Quick start and retry later.
+
+## Prerequisites
+
+- Quick start already done (local checkout and `config/profile.yaml`)
+- A GitHub account

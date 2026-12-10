@@ -1,0 +1,66 @@
+---
+title: "Bank reconciliation"
+description: "Monthly bank reconciliation with Google Drive and Sheets — main skills and optional sub-skills"
+---
+
+Bank reconciliation skills help your agent turn a monthly bank CSV into a Google Sheet with categories, matched invoices, and unpaid lists — then keep that sheet in sync after you review it.
+
+## Day-to-day: use the two main skills only
+
+You do **not** need to run Import, Categorise, Match invoices, or Find Unpaid Invoices separately for normal monthly work. Those steps are already covered by the main skills:
+
+- **[Reconcile Bank Statement](/bank-reconciliation/reconcile-bank-statement)** runs Import → Categorise → Match → Find Unpaid in one go.
+- **[Apply spreadsheet updates](/bank-reconciliation/apply-spreadsheet-updates)** syncs your sheet edits after you review categories, counterparties, or Summary checkboxes.
+
+Sub-skill pages are for reference or rare one-off runs — not the default path.
+
+## Sub-skills
+
+These are the steps inside **Reconcile Bank Statement**. You can run any one alone if you need a single step — for example re-matching after you attach PDFs — but day-to-day prefer the main skills above.
+
+- **[Import bank CSV](/bank-reconciliation/import-bank-csv)** — month folders, sheet from template, paste raw CSV only
+- **[Categorise bank data](/bank-reconciliation/categorise-bank)** — Date / Counterparty / Category / Credit / Debit + reference tabs
+- **[Match invoices](/bank-reconciliation/match-invoices)** — match expense/revenue invoices and fill Summary missing tables
+- **[Find Unpaid Invoices](/bank-reconciliation/find-unpaid-invoices)** — refresh Summary unpaid expense and revenue tables
+
+## Main skills
+
+### Reconcile Bank Statement
+
+Preferred one-shot for a statement month. The agent prepares the month folder and sheet, pastes the bank CSV, fills Date / Counterparty / Category / Credit / Debit, matches expense and revenue invoices, refreshes Summary, then fills unpaid tables — and reports once at the end.
+
+Paste into chat:
+
+```
+Run Reconcile Bank Statement
+```
+
+Or name the month:
+
+```
+Reconcile my bank statement for November
+```
+
+Details: [Reconcile Bank Statement](/bank-reconciliation/reconcile-bank-statement).
+
+### Apply spreadsheet updates
+
+Use after you edit Categories or counterparties on the sheet, or tick Summary **No Invoice Needed** / **Personal Expense**. The agent applies checkbox marks, clarifies renames vs new rows, syncs reference tabs, and refreshes Summary missing lists.
+
+Paste into chat:
+
+```
+I have updated the spreadsheet
+```
+
+Or:
+
+```
+I have updated the categories
+```
+
+Details: [Apply spreadsheet updates](/bank-reconciliation/apply-spreadsheet-updates).
+
+## Longer walkthrough
+
+For a step-by-step month walkthrough (export CSV, folders, and what to expect on the sheet), see the [Reconciliation tutorial](/reconciliation-tutorial).

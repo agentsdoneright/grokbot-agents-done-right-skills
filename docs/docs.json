@@ -6,6 +6,41 @@
     "primary": "#16A34A"
   },
   "navigation": {
-    "pages": ["reconciliation-tutorial"]
+    "groups": [
+      {
+        "group": "Skills",
+        "pages": [
+          {
+            "group": "Guides",
+            "pages": ["reconciliation-tutorial"]
+          },
+          {
+            "group": "Bank reconciliation",
+            "root": "bank-reconciliation",
+            "pages": [
+              "bank-reconciliation/reconcile-bank-statement",
+              "bank-reconciliation/apply-spreadsheet-updates",
+              {
+                "group": "Sub-skills",
+                "expanded": true,
+                "pages": [
+                  "bank-reconciliation/import-bank-csv",
+                  "bank-reconciliation/categorise-bank",
+                  "bank-reconciliation/match-invoices",
+                  "bank-reconciliation/find-unpaid-invoices"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Custom Skills",
+            "pages": [
+              "custom-skills/repo-update-check",
+              "custom-skills/private-repo-copy"
+            ]
+          }
+        ]
+      }
+    ]
   }
 }
