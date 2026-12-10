@@ -9,8 +9,10 @@ Bank reconciliation skills help your agent turn a monthly bank CSV into a Google
 
 You do **not** need to run Import, Categorise, Match invoices, or Find Unpaid Invoices separately for normal monthly work. Those steps are already covered by the main skills:
 
-- **[Reconcile Bank Statement](/bank-reconciliation/reconcile-bank-statement)** runs Import → Categorise → Match → Find Unpaid in one go.
-- **[Apply spreadsheet updates](/bank-reconciliation/apply-spreadsheet-updates)** syncs your sheet edits after you review categories, counterparties, or Summary checkboxes.
+| Skill | What it does |
+| --- | --- |
+| [Reconcile Bank Statement](/bank-reconciliation/reconcile-bank-statement) | Runs the full monthly reconciliation in one go: Import bank CSV, Categorise bank data, Match invoices, and Find Unpaid Invoices on the same month sheet, then posts a single summary. |
+| [Apply spreadsheet updates](/bank-reconciliation/apply-spreadsheet-updates) | Use after you edit Categories or counterparties on the sheet, or tick Summary **No Invoice Needed** / **Personal Expense**. Applies checkbox marks to Bank, clarifies rename vs new, syncs reference tabs, and refreshes Summary. |
 
 Sub-skill pages are for reference or rare one-off runs — not the default path.
 
@@ -18,10 +20,12 @@ Sub-skill pages are for reference or rare one-off runs — not the default path.
 
 These are the steps inside **Reconcile Bank Statement**. You can run any one alone if you need a single step — for example re-matching after you attach PDFs — but day-to-day prefer the main skills above.
 
-- **[Import bank CSV](/bank-reconciliation/import-bank-csv)** — month folders, sheet from template, paste raw CSV only
-- **[Categorise bank data](/bank-reconciliation/categorise-bank)** — Date / Counterparty / Category / Credit / Debit + reference tabs
-- **[Match invoices](/bank-reconciliation/match-invoices)** — match expense/revenue invoices and fill Summary missing tables
-- **[Find Unpaid Invoices](/bank-reconciliation/find-unpaid-invoices)** — refresh Summary unpaid expense and revenue tables
+| Sub-skill | What it does |
+| --- | --- |
+| [Import bank CSV](/bank-reconciliation/import-bank-csv) | Prepares the month’s Google Drive folders, creates or opens the reconciliation sheet from the shared template, and pastes the bank CSV into the raw import columns only. Does not fill Date, Counterparty, Category, Credit, or Debit. |
+| [Categorise bank data](/bank-reconciliation/categorise-bank) | Fills the reconciliation columns from the raw CSV and seeds Categories and Counterparty reference tabs. Does not update Summary or match invoices. |
+| [Match invoices](/bank-reconciliation/match-invoices) | Matches expense and revenue invoices (Drive Unfiled, email, or files you attach in chat), sets Bank Source and Invoice links, and fills Summary missing-invoice tables and Expenses by Category. |
+| [Find Unpaid Invoices](/bank-reconciliation/find-unpaid-invoices) | Finds invoices received (expense) and sent (revenue) that are not yet settled by a matching bank Debit or Credit, refreshes Summary Unpaid tables, and settles prior-month unpaid rows when a payment appears (including moving PDFs into the payment month). |
 
 ## Main skills
 
