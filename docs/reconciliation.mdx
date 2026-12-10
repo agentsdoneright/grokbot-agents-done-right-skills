@@ -25,7 +25,7 @@ This guide is the day-to-day bookkeeping walkthrough to reconcile a monthly bank
 
 ```mermaid
 flowchart TD
-  exportCsv[Export_CSV] --> reconcile[Reconcile bank statement]
+  exportCsv[Export CSV] --> reconcile[Reconcile bank statement]
   reconcile --> review[Review spreadsheet]
   review --> apply[Apply spreadsheet updates]
   apply --> missing{Missing invoices}
@@ -124,13 +124,13 @@ The first time a live run needs email for matching or unpaid, the agent asks you
 
 The agent only **reads** mail to find invoice attachments. It never sends, replies to, or changes messages.
 
-## Inter month
+## Mid-month
 
-You do not have to wait until month-end to run this process. 
+You do not have to wait until month-end.
 
-Export a partial-month CSV at any time and run the process to produce the spreadsheet for month. Then later, when you have more bank transactions you can run the process again and the agent updates the same month spreadsheet with the new CSV — replacing the previous import with the latest statement data, then categorising, matching, and refreshing Summary as usual.
+Export a partial-month CSV whenever you like to build that month’s spreadsheet. When more transactions appear, export again and re-run the same process for that month — the agent replaces the previous import with the latest CSV, then categorises, matches invoices, and refreshes Summary as usual.
 
-Repeat as often as you like during the month; each re-run works from the updated file you provide and the month you tell the agent to reconcile.
+Repeat as often as you need during the month. Each run uses the CSV you provide and the month you name.
 
 ## Later months
 
