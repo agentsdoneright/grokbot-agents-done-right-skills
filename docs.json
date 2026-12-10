@@ -17,7 +17,7 @@
           },
           {
             "group": "Guides",
-            "pages": ["docs/reconciliation", "docs/reconciliation-tutorial"]
+            "pages": ["docs/reconciliation"]
           },
           {
             "group": "Bank reconciliation",
