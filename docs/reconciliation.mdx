@@ -11,7 +11,7 @@ This guide is the day-to-day bookkeeping walkthrough to reconcile a monthly bank
 
 ## Before you start
 
-- Quick start is already done — see [Introduction](/introduction) and [Quickstart](../pages/quickstart) if you still need setup.
+- Quick start is already done — see [Quickstart](../pages/quickstart).
 - Google Drive is connected.
 - You have last month’s bank statement as a CSV (or it is already under Accounts extracts on Drive).
 - Gmail is **not** required until the agent needs email for invoice matching or unpaid — that moment is called out later in this guide.
@@ -20,7 +20,7 @@ This guide is the day-to-day bookkeeping walkthrough to reconcile a monthly bank
 
 | Who | What |
 | --- | --- |
-| **You** | Export the CSV, paste skill prompts, review and edit the sheet, supply missing invoice PDFs |
+| **You** | Export the CSV, review and edit the sheet, supply missing invoices |
 | **Agent** | Prepare the month folder and sheet, import and categorise, match invoices, fill unpaid, apply your sheet edits when asked |
 
 ```mermaid
@@ -29,9 +29,8 @@ flowchart TD
   reconcile --> review[Review spreadsheet]
   review --> apply[Apply spreadsheet updates]
   apply --> missing{Missing invoices}
-  missing -->|yes| attach[Unfiled or chat upload]
-  attach --> rematch[Rerun Match or Reconcile]
-  rematch --> review
+  missing -->|yes| attach[Upload invoices]
+  attach --> done[Month closed]
   missing -->|no| done[Month closed]
 ```
 
@@ -39,23 +38,23 @@ flowchart TD
 
 Export last month’s transactions from your bank as a CSV and save the file on your computer.
 
-The agent looks for that file under your Drive Accounts tree, typically:
-
-`Accounts / {year} / extracts / {YYYYMM}`
-
-You can place the CSV there yourself, or give it to the agent when you start the reconcile.
-
 <Info>
   A **CSV** (Comma-Separated Values) file is a plain-text spreadsheet: each row is a transaction, and columns such as date, amount, and description are separated by commas. Banks use CSV so you can open the statement in Sheets or Excel and so the agent can import the data into your reconciliation workbook.
 </Info>
 
-Automating monthly bank pulls is possible later with tightly restricted access. For day-to-day work, export by hand — simpler and safer.
+Automating monthly bank pulls is possible later with tightly restricted access. It is recommended to export by hand — simpler and safer.
+
+If you do decide automating the exporting of the bank statement from you bank then the agent looks for that file under your Drive Accounts tree:
+
+`Accounts / {year} / extracts / {YYYYMM}`
+
+So, set up your automation routine to place the exported CSV file there.
 
 ## Step 2 — Run Reconcile Bank Statement
 
-Ask for the full monthly run in one go. The agent runs Import → Categorise → Match invoices → Find Unpaid on the same month sheet, then posts **one** summary at the end.
+Ask for the full monthly run in one go. The agent runs Import → Categorise → Match invoices → Find Unpaid on the same month sheet, then posts a summary at the end.
 
-Paste into chat:
+Upload the CSV file into the chat and paste:
 
 ```
 Run Reconcile Bank Statement
@@ -73,7 +72,11 @@ Or just:
 Reconcile for November
 ```
 
-**What the agent does:** prepares the year/month folders if needed, creates or opens the month reconciliation sheet from the shared template, pastes the bank CSV, fills Date / Counterparty / Category / Credit / Debit, matches expense and revenue invoices where it can, refreshes Summary, and fills unpaid tables.
+**What the agent does:** prepares the year/month folders if needed, creates or opens the month reconciliation sheet from the shared template, imports the bank CSV, fills Date / Counterparty / Category / Credit / Debit, matches expense and revenue invoices where it can, refreshes Summary, and fills unpaid tables.
+
+<Note>
+  The skill can map common bank CSV layouts, so the agent can import statements even when column names and data formats vary by bank.
+</Note>
 
 Details and expected output: [Reconcile Bank Statement](/bank-reconciliation/reconcile-bank-statement).
 
