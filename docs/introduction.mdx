@@ -9,21 +9,21 @@ You stay in the loop. The agent prepares the month; you review categories and Su
 
 ## Skills pack in the workspace
 
-The skills pack is checked out into your Grok Bot workspace (`skills/`, `rules/`, and shared config). When a new chat needs bookkeeping, the agent follows `AGENTS.md` and the **Agents Done Right** routing skill so it loads the right instructions instead of inventing a workflow.
+Skills and rules are saved into one folder in your Grok Bot workspace, so you can clean them up later in a single step if you no longer need the pack.
 
 ## Quick start
 
 Before you run skills, complete [Quickstart](../pages/quickstart) in the main Agents Done Right documentation. That creates your workspace profile and checks that Google Drive and Sheets are connected.
 
-How the profile templates skill paths and names is covered on [Profile and skill templates](/introduction/profile-and-templates).
+The options you choose during Quick start customise how the skills run for you — company name, Drive folders, and similar settings. More detail: [Profile and skill templates](/introduction/profile-and-templates).
 
 ## What you need connected
 
 Quick start verifies **Google Drive** and **Sheets** — enough for month folders, the reconciliation sheet, and activity logs.
 
-**Gmail** is not part of setup. The agent asks for Gmail later when you run a live skill that searches email:
+**Gmail** is part of live reconciliation,  not setup. When the agent matches bank lines to invoices or looks for unpaid bills, it can search your mailbox for invoice emails and attachments if the PDF is not already on Drive. It only **reads** mail — it never sends, replies to, or changes messages. The agent asks you to connect Gmail the first time a live skill needs it:
 
-- [Reconcile Bank Statement](/bank-reconciliation/reconcile-bank-statement)
+- [Reconcile Bank Statement](/bank-reconciliation/reconcile-bank-statement) (includes matching and unpaid)
 - [Match invoices](/bank-reconciliation/match-invoices)
 - [Find Unpaid Invoices](/bank-reconciliation/find-unpaid-invoices)
 
