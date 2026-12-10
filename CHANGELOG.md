@@ -12,6 +12,10 @@ in frontmatter (and the same value at the start of its `description`).
 
 ### Docs — skill reference pages
 
+- Skills pack **Introduction** (`docs/introduction.mdx`) as the first Skills nav
+  page: what the pack is, Quick start CTA, connectors, day-to-day vs sub-skills,
+  how to ask the agent, profile / `{…}` templating, Customizable in brief, and
+  next links.
 - New Mintlify skill docs under `docs/`: Bank reconciliation master page,
   detail pages for Reconcile / Apply / Import / Categorise / Match / Find Unpaid,
   and Custom Skills (Repo update check, Private repo copy). Each detail page

@@ -10,6 +10,7 @@
       {
         "group": "Skills",
         "pages": [
+          "docs/introduction",
           {
             "group": "Guides",
             "pages": ["docs/reconciliation-tutorial"]
