@@ -31,6 +31,8 @@ in frontmatter (and the same value at the start of its `description`).
   template version gate; Categorise Invoice Required / Type defaults; Apply Bank
   SoT and skip-on-ambiguous; Repo update Not-now / merge choices; Private repo
   name clash / no public push.
+- Notes intro on each skill detail page links to the skill Markdown on the public
+  GitHub repo.
 - `scripts/check-docs-links.py`: treat Mintlify group `root` pages as valid
   navigation paths.
 

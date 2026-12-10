@@ -38,6 +38,8 @@ When run alone, the agent reports:
 
 ## Notes
 
+These notes summarise how the skill operates for operators. For the full agent instructions, see [match-invoices](https://github.com/agentsdoneright/grokbot-agents-done-right-skills/blob/main/skills/bank-reconciliation/match-invoices.md).
+
 ### Search order
 
 **Expense:** Unfiled → current-month Expenses → previous-month Expenses → email → Manual (chat attach). **Revenue:** month Revenue folder → Unfiled → previous-month Revenue → email → Manual. Each matched Bank row gets a **Source** of `Drive`, `Email`, or `Manual`, plus an Invoice link when found.
