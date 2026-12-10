@@ -42,13 +42,15 @@ Export last month’s transactions from your bank as a CSV and save the file on 
   A **CSV** (Comma-Separated Values) file is a plain-text spreadsheet: each row is a transaction, and columns such as date, amount, and description are separated by commas. Banks use CSV so you can open the statement in Sheets or Excel and so the agent can import the data into your reconciliation workbook.
 </Info>
 
-Automating monthly bank pulls is possible later with tightly restricted access. It is recommended to export by hand — simpler and safer.
+Automating monthly bank pulls is possible later with tightly restricted access. It is recommended or now that you export by hand — simpler and safer.
 
-If you do decide automating the exporting of the bank statement from you bank then the agent looks for that file under your Drive Accounts tree:
 
-`Accounts / {year} / extracts / {YYYYMM}`
+<Tip>
+  If you later automate exporting the statement from your bank, have the automation place the CSV where the agent expects it under your Drive Accounts tree:
 
-So, set up your automation routine to place the exported CSV file there.
+  `Accounts / {year} / extracts / {YYYYMM}`
+</Tip>
+
 
 ## Step 2 — Run Reconcile Bank Statement
 
@@ -121,6 +123,14 @@ If rows still need invoices:
 The first time a live run needs email for matching or unpaid, the agent asks you to connect **Gmail**. That is separate from Quick start (Drive and Sheets only).
 
 The agent only **reads** mail to find invoice attachments. It never sends, replies to, or changes messages.
+
+## Inter month
+
+You do not have to wait until month-end to run this process. 
+
+Export a partial-month CSV at any time and run the process to produce the spreadsheet for month. Then later, when you have more bank transactions you can run the process again and the agent updates the same month spreadsheet with the new CSV — replacing the previous import with the latest statement data, then categorising, matching, and refreshing Summary as usual.
+
+Repeat as often as you like during the month; each re-run works from the updated file you provide and the month you tell the agent to reconcile.
 
 ## Later months
 
