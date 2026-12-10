@@ -1,17 +1,17 @@
 ---
 title: "Profile and skill templates"
-description: "How Quick start profile values and {…} placeholders drive skill runs in the Agents Done Right pack"
+description: "Skills in the Agents Done Right pack are templates"
 ---
 
 Quick start writes a small settings file the agent reads when skills run. This page explains what that file holds and how skill Markdown substitutes those values. Start with the [Introduction](/introduction) if you have not set up yet; complete [Quickstart](../../pages/quickstart) first.
 
 ## Profile in the workspace
 
-Quick start writes `config/profile.yaml`. The agent must not invent those values, and the file must not be committed (it holds tenant settings).
+Quick start writes `config/profile.yaml`. 
 
 In plain language the profile covers:
 
-- Your first name, company name, and Google account
+- Your first name, company name, and Google account name
 - Drive layout (root folder, Accounts and Logs, year/month and extracts folders, sheet title pattern)
 - Activity logging destination and a local scratch folder (`workspace.local_path`)
 - Repo setup (`quick_start` or `customizable`) and whether new custom files auto-save (`custom.auto_save_new`)
