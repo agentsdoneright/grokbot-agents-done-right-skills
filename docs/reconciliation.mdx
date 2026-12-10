@@ -24,15 +24,15 @@ This guide is the day-to-day bookkeeping walkthrough to reconcile a monthly bank
 | **Agent** | Prepare the month folder and sheet, import and categorise, match invoices, fill unpaid, apply your sheet edits when asked |
 
 ```mermaid
-flowchart LR
-  exportCsv[Export_CSV] --> reconcile[Reconcile_Bank_Statement]
-  reconcile --> review[Review_sheet]
-  review --> apply[Apply_spreadsheet_updates]
-  apply --> missing{Missing_invoices}
-  missing -->|yes| attach[Unfiled_or_chat_upload]
-  attach --> rematch[Re_run_Match_or_Reconcile]
+flowchart TD
+  exportCsv[Export_CSV] --> reconcile[Reconcile bank statement]
+  reconcile --> review[Review spreadsheet]
+  review --> apply[Apply spreadsheet updates]
+  apply --> missing{Missing invoices}
+  missing -->|yes| attach[Unfiled or chat upload]
+  attach --> rematch[Rerun Match or Reconcile]
   rematch --> review
-  missing -->|no| done[Month_closed]
+  missing -->|no| done[Month closed]
 ```
 
 ## Step 1 — Export the bank CSV
@@ -53,7 +53,7 @@ Automating monthly bank pulls is possible later with tightly restricted access. 
 
 ## Step 2 — Run Reconcile Bank Statement
 
-Ask for the full monthly run in one go. The agent runs Import → Categorise → Match invoices → Find Unpaid on the same month sheet, then posts **one** summary at the end (no mid-step handoffs).
+Ask for the full monthly run in one go. The agent runs Import → Categorise → Match invoices → Find Unpaid on the same month sheet, then posts **one** summary at the end.
 
 Paste into chat:
 
@@ -61,15 +61,19 @@ Paste into chat:
 Run Reconcile Bank Statement
 ```
 
-Or name the month:
+Or name the month (if you are not doing the next sequential month):
 
 ```
 Reconcile my bank statement for November
 ```
 
-**What the agent does:** prepares the year/month folders if needed, creates or opens the month reconciliation sheet from the shared template, pastes the bank CSV, fills Date / Counterparty / Category / Credit / Debit, matches expense and revenue invoices where it can, refreshes Summary, and fills unpaid tables.
+Or just:
 
-**What you do:** wait for the handback (sheet link, counts, and plain-language notes). Do not invent amounts or invoices in chat — review the sheet next.
+```
+Reconcile for November
+```
+
+**What the agent does:** prepares the year/month folders if needed, creates or opens the month reconciliation sheet from the shared template, pastes the bank CSV, fills Date / Counterparty / Category / Credit / Debit, matches expense and revenue invoices where it can, refreshes Summary, and fills unpaid tables.
 
 Details and expected output: [Reconcile Bank Statement](/bank-reconciliation/reconcile-bank-statement).
 
@@ -78,17 +82,16 @@ Details and expected output: [Reconcile Bank Statement](/bank-reconciliation/rec
 Open the month spreadsheet from the handback link and check:
 
 - The sheet and statement month look right
-- Credit and Debit totals match your bank statement
-- New or odd category and counterparty names
+- 
 - Matched rows have a sensible **Source** (`Drive`, `Email`, or `Manual`) and an invoice link where expected
-- Summary **Missing Expense Invoices** / **Missing Revenue Invoices** (matching Bank rows are often light red)
-- Summary unpaid tables — anything that looks wrong or already paid
-
-Edit Category or Counterparty names on the sheet when they need correcting. Tick Summary **No Invoice Needed** or **Personal Expense** where those apply. You stay the source of truth for judgement calls; the agent should not invent invoices or amounts.
+- Edit Category or Counterparty names on the sheet when they need correcting
+- Tick Summary **No Invoice Needed** or **Personal Expense** where those apply
+- Summary **Missing Expense Invoices** / **Missing Revenue Invoices** — bank statement rows that don't have matching invoices
+- Summary **Unpaid Expense Invoices** / **Unpaid Revenue Invoices** — any invoices you have received or sent that remain unpaid
 
 ## Step 4 — Apply spreadsheet updates
 
-After you finish editing categories or counterparties, or ticking Summary checkboxes, tell the agent so it can sync reference tabs and refresh Summary.
+Update the spreadsheet how you please and then tell the agent so it can sync reference tabs and refresh Summary.
 
 Paste into chat:
 
@@ -96,38 +99,19 @@ Paste into chat:
 I have updated the spreadsheet
 ```
 
-Or:
-
-```
-I have updated the categories
-```
-
-Summary **No Invoice Needed** and **Personal Expense** checkboxes are passive — they do nothing until this skill runs. The agent applies those marks, clarifies rename vs new category/counterparty, syncs the reference tabs, and refreshes missing-invoice lists and highlights.
-
 Details: [Apply spreadsheet updates](/bank-reconciliation/apply-spreadsheet-updates).
 
 ## Step 5 — Finish missing invoices
 
 If rows still need invoices:
 
-1. Drop the PDFs into **Unfiled Expense Invoices** or **Unfiled Revenue Invoices** under Accounts, **or** upload them in the agent chat.
-2. Re-run [Match invoices](/bank-reconciliation/match-invoices) on the **same** spreadsheet (or run **Reconcile Bank Statement** again if you prefer a full pass).
-3. Expect **Source** `Drive` for Unfiled moves and `Manual` for chat uploads.
+1. Upload them in the agent chat and click enter.
 4. Re-check Summary missing lists and light-red Bank rows.
 
-When you have more files later, repeat this loop on the same month sheet.
+<Tip>
+  You can add files to **Unfiled Expense Invoices** and **Unfiled Revenue Invoices** at any time during the month — not only when a reconcile is in progress. Some operators automate downloads from vendor portals into those folders; others photograph a receipt on a phone and upload it there so the next Match (or Reconcile) can pick it up.
+</Tip>
 
-## Step 6 — Unpaid and cross-month
-
-**Find Unpaid Invoices** already ran as part of Reconcile. It lists expense and revenue invoices that are not yet settled by a matching bank Debit or Credit, and refreshes the Summary unpaid tables.
-
-When a payment for a prior-month unpaid invoice appears on this month’s bank, the agent can clear that prior unpaid row and move the PDF into this month’s Expenses or Revenue folder.
-
-For an unpaid-only refresh later (without re-importing the CSV), run [Find Unpaid Invoices](/bank-reconciliation/find-unpaid-invoices) alone:
-
-```
-Find my unpaid invoices
-```
 
 ## First Gmail connect
 
@@ -146,6 +130,4 @@ Day-to-day, prefer the two main skills above. Run a sub-skill alone only when yo
 ## Common stuck points
 
 - **CSV not on Drive** — put it under Accounts extracts for that year/month, or give the file to the agent before Import can finish.
-- **Invoice only on a vendor portal** — flag that row and stop inventing a document; upload the PDF yourself when you have it.
-- **Gmail not granted yet** — connect when the agent asks; matching and unpaid email search cannot invent mailbox results.
 - **Personal / no-invoice vs truly missing** — use Summary **Personal Expense** and **No Invoice Needed** (then Apply) for rows that should not stay on the missing list; leave real gaps until you attach a PDF.
