@@ -10,7 +10,11 @@
       {
         "group": "Skills",
         "pages": [
-          "docs/introduction",
+          {
+            "group": "Introduction",
+            "root": "docs/introduction",
+            "pages": ["docs/introduction/profile-and-templates"]
+          },
           {
             "group": "Guides",
             "pages": ["docs/reconciliation-tutorial"]

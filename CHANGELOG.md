@@ -13,9 +13,13 @@ in frontmatter (and the same value at the start of its `description`).
 ### Docs — skill reference pages
 
 - Skills pack **Introduction** (`docs/introduction.mdx`) as the first Skills nav
-  page: what the pack is, Quick start CTA, connectors, day-to-day vs sub-skills,
-  how to ask the agent, profile / `{…}` templating, Customizable in brief, and
-  next links.
+  group: Sheets-on-Drive month state (no user database), no programming for
+  day-to-day, version-controlled pack, stay-in-the-loop Reconcile then Apply,
+  Quick start CTA, connectors, day-to-day vs sub-skills, how to ask, Customizable
+  in brief, and next links.
+- Nested **Profile and skill templates**
+  (`docs/introduction/profile-and-templates.mdx`) for `config/profile.yaml` and
+  `{…}` placeholders (moved off the Introduction page).
 - New Mintlify skill docs under `docs/`: Bank reconciliation master page,
   detail pages for Reconcile / Apply / Import / Categorise / Match / Find Unpaid,
   and Custom Skills (Repo update check, Private repo copy). Each detail page

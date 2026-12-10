@@ -1,11 +1,11 @@
 ---
 title: "Introduction"
-description: "Agents Done Right skills pack for Grok Bot — Quick start, connectors, day-to-day skills, and how the workspace profile templates skill runs"
+description: "Agents Done Right skills pack for Grok Bot"
 ---
 
-## What this is
+This skills pack contains bookkeeping helpers for Grok Bot. Each month’s working state lives in a **Google Sheet on Drive**, with month folders for bank extracts and invoices — so you do **not** run a database. Day-to-day use needs **no programming**: you ask the agent in chat and review the sheet. The pack itself is **version-controlled**, so skills can update (and later be customised) without putting your books in git.
 
-These docs cover the **Agents Done Right** skills for Grok Bot: bookkeeping helpers that run as agent skills — bank reconciliation, unpaid invoices, pack updates, and customisation.
+You stay in the loop. The agent prepares the month; you review categories and Summary checkboxes on the sheet, then ask it to apply your edits. Most months are [Reconcile Bank Statement](/bank-reconciliation/reconcile-bank-statement) then [Apply spreadsheet updates](/bank-reconciliation/apply-spreadsheet-updates).
 
 ## Skills pack in the workspace
 
@@ -15,9 +15,11 @@ The skills pack is checked out into your Grok Bot workspace (`skills/`, `rules/`
 
 Before you run skills, complete [Quickstart](../pages/quickstart) in the main Agents Done Right documentation. That creates your workspace profile and checks that Google Drive and Sheets are connected.
 
+How the profile templates skill paths and names is covered on [Profile and skill templates](/introduction/profile-and-templates).
+
 ## What you need connected
 
-Quick start verifies **Google Drive** and **Sheets**.
+Quick start verifies **Google Drive** and **Sheets** — enough for month folders, the reconciliation sheet, and activity logs.
 
 **Gmail** is not part of setup. The agent asks for Gmail later when you run a live skill that searches email:
 
@@ -40,23 +42,6 @@ Sub-skills (Import, Categorise, Match, Find Unpaid) are optional one-offs when y
 
 Skills start when you paste plain language into the Grok Bot chat — there is no separate skills UI. Each skill page lists copy-paste prompts under **Run this skill**.
 
-## Profile in the workspace
-
-Quick start writes `config/profile.yaml`. The agent must not invent those values, and the file must not be committed (it holds tenant settings).
-
-In plain language the profile covers:
-
-- Your first name, company name, and Google account
-- Drive layout (root folder, Accounts and Logs, year/month and extracts folders, sheet title pattern)
-- Activity logging destination and a local scratch folder (`workspace.local_path`)
-- Repo setup (`quick_start` or `customizable`) and whether new custom files auto-save (`custom.auto_save_new`)
-
-## How profile templates skills
-
-Skill Markdown under `skills/` uses `{…}` placeholders such as `{company.name}`, `{drive.root_path}`, and `{google_account}`. When a skill runs, the agent substitutes values from your profile (and shared URLs / template pins from `config/product.yaml`).
-
-Opening the raw skill files in the workspace or on GitHub shows those placeholders and the full instructions the agent follows.
-
 ## Customizable in one breath
 
 Stay on Quick start until you want to customise. Then set up Customizable so edits live under `custom/` and stay versioned while the shared pack can still update — see [Custom Skills](/custom-skills).
@@ -64,5 +49,6 @@ Stay on Quick start until you want to customise. Then set up Customizable so edi
 ## Where to go next
 
 - [Bank reconciliation](/bank-reconciliation) — day-to-day Reconcile and Apply
+- [Profile and skill templates](/introduction/profile-and-templates) — workspace profile and `{…}` placeholders
 - [Custom Skills](/custom-skills) — pack updates and Customizable setup
 - [Reconciliation tutorial](/reconciliation-tutorial) — guided walkthrough with live books
