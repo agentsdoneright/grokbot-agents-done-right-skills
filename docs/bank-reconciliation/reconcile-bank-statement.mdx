@@ -7,11 +7,11 @@ This skill runs bank reconciliation through these actions:
 
 | Action | Description |
 | --- | --- |
-| Import bank CSV | Prepares the month’s Drive folders and sheet, then pastes your bank statement CSV into the raw import columns. |
-| Categorise bank data | Fills Date, Counterparty, Category, Credit, and Debit from the CSV and seeds the Categories and Counterparty reference tabs. |
-| Find invoices | Searches Unfiled Drive folders and email (inbox and Sent) for expense and revenue invoice PDFs. |
-| Match invoices | Links matched invoices to bank rows, sets Source (`Drive`, `Email`, or `Manual`), extracts sales tax from each invoice and fills the VAT (sales tax) column, and fills Summary missing-invoice tables. |
-| List missing and unpaid | Refreshes Summary with rows still missing invoices and unpaid expense / revenue invoices (including cross-month settlements when a payment appears). |
+| Import bank CSV | Prepares the month’s Drive folders and sheet, then **imports** your bank statement CSV into the raw import columns. |
+| Categorise bank data | Fills Date, Counterparty, Category, Credit, and Debit and seeds the Categories and Counterparty reference tabs. |
+| Find invoices | Searches **Unfiled** folders on Google Drive and **email** (inbox and Sent) for expense and revenue invoice PDFs. |
+| Match invoices | Links **matched invoices** to bank rows, sets Source (`Drive`, `Email`, or `Manual`), extracts sales tax from each invoice and fills the VAT (sales tax) column, and fills Summary missing-invoice tables. |
+| List missing and unpaid | Refreshes Summary tab with rows still **missing** invoices and **unpaid** invoices. |
 
 The skill is comprised of these sub-skills:
 
