@@ -17,8 +17,8 @@
         "pages": ["docs/reconciliation"]
       },
       {
-        "group": "Bank reconciliation",
-        "root": "docs/bank-reconciliation",
+        "group": "Bookkeeping",
+        "root": "docs/bookkeeping",
         "pages": [
           "docs/bank-reconciliation/reconcile-bank-statement",
           "docs/bank-reconciliation/apply-spreadsheet-updates",
