@@ -1,11 +1,24 @@
 ---
 title: "Reconcile Bank Statement"
-description: "One-shot Import → Categorise → Match → Find Unpaid for a statement month"
+description: "Reconcile a bank statement with invoices"
 ---
 
-Run the full monthly bank reconciliation in one go. The agent runs Import bank CSV, Categorise bank data, Match invoices, and Find Unpaid Invoices on the same month sheet, then posts a single summary.
+This skill runs bank reconciliation through these actions:
 
-For normal months, prefer this over running Import, Categorise, Match, or Find Unpaid separately (see [Bank reconciliation](/bank-reconciliation#sub-skills)).
+| Action | Description |
+| --- | --- |
+| Import bank CSV | Prepares the month’s Drive folders and sheet, then pastes your bank statement CSV into the raw import columns. |
+| Categorise bank data | Fills Date, Counterparty, Category, Credit, and Debit from the CSV and seeds the Categories and Counterparty reference tabs. |
+| Find invoices | Searches Unfiled Drive folders and email (inbox and Sent) for expense and revenue invoice PDFs. |
+| Match invoices | Links matched invoices to bank rows, sets Source (`Drive`, `Email`, or `Manual`), extracts sales tax from each invoice and fills the VAT (sales tax) column, and fills Summary missing-invoice tables. |
+| List missing and unpaid | Refreshes Summary with rows still missing invoices and unpaid expense / revenue invoices (including cross-month settlements when a payment appears). |
+
+The skill is comprised of these sub-skills:
+
+- [Import bank CSV](/bank-reconciliation/import-bank-csv)
+- [Categorise bank data](/bank-reconciliation/categorise-bank)
+- [Match invoices](/bank-reconciliation/match-invoices)
+- [Find Unpaid Invoices](/bank-reconciliation/find-unpaid-invoices)
 
 ## Run this skill
 

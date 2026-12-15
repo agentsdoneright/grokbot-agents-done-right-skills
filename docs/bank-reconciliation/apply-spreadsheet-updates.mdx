@@ -1,9 +1,9 @@
 ---
 title: "Apply spreadsheet updates"
-description: "Sync sheet edits and Summary checkbox marks after you review the month workbook"
+description: "Tell the agent you have updated the spreadsheet"
 ---
 
-Use this after you edit Categories or counterparties on the reconciliation sheet, or tick Summary **No Invoice Needed** / **Personal Expense**. The agent applies checkbox marks to Bank, clarifies rename vs new, syncs reference tabs, and refreshes Summary.
+Use this after you change the reconciliation spreadsheet — for example categories, counterparties, or Summary checkboxes. The agent applies your edits and keeps the sheet’s reference data and Summary in sync.
 
 This is a main day-to-day skill alongside [Reconcile Bank Statement](/bank-reconciliation/reconcile-bank-statement). See [Bank reconciliation](/bank-reconciliation).
 
@@ -25,13 +25,12 @@ Other phrases the agent recognises include “Apply spreadsheet updates” and �
 
 ## Expected output
 
-In chat:
+On the reconciliation spreadsheet:
 
-- Sheet link and statement month
-- How many **No Invoice Needed** marks became Bank Notes
-- How many **Personal Expense** marks set Bank Category (one-time), and whether you chose always vs one-time for the mapping
-- What was renamed or added; ordinary mapping fixes
-- That Summary missing lists and light-red Bank highlights were refreshed
+- **Bank Transactions** — checked **No Invoice Needed** rows get `No invoice needed (operator)` in **Notes** (and lose their light-red missing-invoice highlight); checked **Personal Expense** rows get **Category** set to **Personal Expense**
+- **Reference tabs** — Categories, Counterparties, and related lookup tabs updated for renames and new labels you edited on the sheet
+- **Summary** — Missing Expense / Missing Revenue tables rewritten to match the Bank rows that still need invoices; Expenses by Category totals refreshed
+- Light-red fills on Bank rows stay aligned with those Summary missing lists
 
 ## Prerequisites
 
